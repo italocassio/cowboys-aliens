@@ -585,9 +585,9 @@ function update(dt){
   var interval=Math.max(420,1500-state.wave*95);
   if(state.spawnTimer<=0 && !state.bossActive){state.spawnTimer=interval; var n=state.wave>=4?2:1; for(var i=0;i<n;i++) spawnEnemy(false);}
   else if(state.spawnTimer<=0){state.spawnTimer=1800; if(Math.random()<0.6) spawnEnemy(false);}
-  Object.keys(state.owned).forEach(function(k){ var o=state.owned[k]; o.timer-=dt; if(o.timer<=0){o.timer=BALL_TYPES[k].cd; fireBall(k);} });
+  for(var k in state.owned){ var o=state.owned[k]; o.timer-=dt; if(o.timer<=0){o.timer=BALL_TYPES[k].cd; fireBall(k);} }
   for(var bi=state.balls.length-1;bi>=0;bi--){ var b=state.balls[bi]; b.life-=dt;
-    b.trail.push({x:b.x,y:b.y}); if(b.trail.length>7)b.trail.shift();
+    if(b.trail.length>=7){var tp=b.trail.shift(); tp.x=b.x; tp.y=b.y; b.trail.push(tp);} else b.trail.push({x:b.x,y:b.y});
     b.x+=b.vx*s; b.y+=b.vy*s;
     if(b.x<b.r+3){b.x=b.r+3;b.vx=Math.abs(b.vx);} if(b.x>W-b.r-3){b.x=W-b.r-3;b.vx=-Math.abs(b.vx);}
     if(b.y<b.r+3){b.y=b.r+3;b.vy=Math.abs(b.vy);}
@@ -638,9 +638,16 @@ function update(dt){
       if(state.xp>=state.xpNext){state.xp-=state.xpNext; state.level++; state.xpNext=Math.round(state.xpNext*1.45)+3; levelUp();}
     }
   }
-  state.parts=state.parts.filter(function(pt){pt.life-=dt; if(pt.vx){pt.x+=pt.vx*dt/1000;pt.y+=pt.vy*dt/1000;} return pt.life>0;});
-  state.texts=state.texts.filter(function(t){t.life-=dt; t.y-=dt*0.03; return t.life>0;});
-  state.lasers=state.lasers.filter(function(l){l.life-=dt; return l.life>0;});
+  // remoção in-place (sem criar arrays novos por frame), preservando a ordem de desenho
+  var pj=0, pa=state.parts;
+  for(var pi=0;pi<pa.length;pi++){ var pt=pa[pi]; pt.life-=dt; if(pt.vx){pt.x+=pt.vx*dt/1000;pt.y+=pt.vy*dt/1000;} if(pt.life>0) pa[pj++]=pt; }
+  pa.length=pj;
+  var tj=0, ta=state.texts;
+  for(var ti=0;ti<ta.length;ti++){ var tx=ta[ti]; tx.life-=dt; tx.y-=dt*0.03; if(tx.life>0) ta[tj++]=tx; }
+  ta.length=tj;
+  var lj=0, la=state.lasers;
+  for(var li=0;li<la.length;li++){ var ls=la[li]; ls.life-=dt; if(ls.life>0) la[lj++]=ls; }
+  la.length=lj;
   state.shake=Math.max(0,state.shake-dt*0.03);
   updateHUD();
 }
@@ -695,44 +702,77 @@ function revivePlayer(){
   });
 }
 
+// ---- Cache de render: fundo estático e halos (evita gradientes e shadowBlur por frame) ----
+var BG_PAD=12, bgCache=null, glowCache={}, DASH_MAGNET=[4,5];
+// Fundo inteiro (céu, estrelas, sol, mesas, chão, cactos, linha do xerife) pré-renderizado uma vez.
+// O offscreen tem margem de BG_PAD em cada lado para cobrir o deslocamento do screen shake.
+function buildBackground(){
+  var cv=document.createElement('canvas'); cv.width=W+BG_PAD*2; cv.height=H+BG_PAD*2;
+  var c=cv.getContext('2d'); if(!c) return null;
+  c.translate(BG_PAD,BG_PAD);
+  // Sunset canyon sky
+  var grad=c.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'#150a2e'); grad.addColorStop(0.28,'#5b21b6'); grad.addColorStop(0.48,'#9a3412'); grad.addColorStop(0.60,'#431407'); grad.addColorStop(1,'#1c0a02');
+  c.fillStyle=grad; c.fillRect(-12,-12,W+24,H+24);
+  // stars
+  c.fillStyle='rgba(255,255,255,.75)';
+  var stars=[[30,28],[90,60],[150,22],[230,44],[310,26],[380,64],[60,110],[350,110],[200,80],[120,140]];
+  stars.forEach(function(st){c.fillRect(st[0],st[1],2,2);});
+  // sun low on horizon
+  var sg=c.createRadialGradient(W/2,300,10,W/2,300,120); sg.addColorStop(0,'rgba(255,210,63,.5)'); sg.addColorStop(1,'rgba(255,122,24,0)');
+  c.fillStyle=sg; c.beginPath(); c.arc(W/2,300,120,0,6.29); c.fill();
+  c.fillStyle='#fb8500'; c.beginPath(); c.arc(W/2,306,44,0,6.29); c.fill();
+  c.fillStyle='#ffd23f'; c.beginPath(); c.arc(W/2,306,32,0,6.29); c.fill();
+  // mesas silhouettes
+  c.fillStyle='rgba(20,7,2,.88)';
+  c.fillRect(-12,238,118,92); c.fillRect(6,222,78,20);
+  c.fillRect(314,226,118,104); c.fillRect(332,210,80,20);
+  c.fillRect(-12,318,W+24,14);
+  // desert ground texture
+  c.strokeStyle='rgba(255,183,3,0.07)'; c.lineWidth=1;
+  for(var y=340;y<H;y+=30){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+  c.fillStyle='rgba(0,0,0,.28)';
+  c.beginPath(); c.ellipse(52,470,16,6,0,0,6.29); c.fill();
+  c.beginPath(); c.ellipse(368,520,20,7,0,0,6.29); c.fill();
+  c.beginPath(); c.ellipse(90,590,14,5,0,0,6.29); c.fill();
+  // cacti silhouettes
+  c.font='26px serif'; c.fillStyle='#0f2a12';
+  c.fillText('🌵',18,430); c.fillText('🌵',382,452); c.fillText('🌵',356,606);
+  // defense line
+  c.fillStyle='rgba(230,57,70,0.16)'; c.fillRect(0,H*0.52,W,3);
+  c.fillStyle='rgba(255,233,184,0.8)'; c.font='700 9px Oswald, system-ui'; c.fillText('— SUA LINHA, XERIFE —',10,H*0.52-6);
+  return cv;
+}
+// A fonte Oswald pode chegar depois do primeiro frame: regenera o fundo quando carregar.
+function invalidateBackground(){ bgCache=null; if(state && !state.running) draw(); }
+try{ if(document.fonts){
+  if(document.fonts.load) document.fonts.load('700 9px Oswald').then(invalidateBackground,function(){});
+  if(document.fonts.ready) document.fonts.ready.then(invalidateBackground);
+} }catch(e){}
+// Halo barato: sprite radial pré-renderizado por cor/raio (substitui shadowBlur por entidade).
+// O sprite é gerado uma única vez com o próprio shadowBlur (forma fora do canvas, só a sombra entra).
+function glowSprite(color,r,blur){
+  var key=color+'|'+r+'|'+blur, g=glowCache[key];
+  if(g) return g;
+  var ext=Math.ceil(r+blur*1.5), S=ext*2, cv=document.createElement('canvas');
+  cv.width=S; cv.height=S;
+  var c=cv.getContext('2d');
+  c.shadowColor=color; c.shadowBlur=blur; c.shadowOffsetX=S;
+  c.fillStyle=color; c.beginPath(); c.arc(ext-S,ext,r,0,6.29); c.fill();
+  g={cv:cv,o:ext}; glowCache[key]=g; return g;
+}
+function drawGlow(color,r,blur,x,y){ var g=glowSprite(color,r,blur); ctx.drawImage(g.cv,x-g.o,y-g.o); }
+
 function draw(){
   ctx.save();
   if(state.shake) ctx.translate((Math.random()-0.5)*state.shake,(Math.random()-0.5)*state.shake);
-  // Sunset canyon sky
-  var grad=ctx.createLinearGradient(0,0,0,H);
-  grad.addColorStop(0,'#150a2e'); grad.addColorStop(0.28,'#5b21b6'); grad.addColorStop(0.48,'#9a3412'); grad.addColorStop(0.60,'#431407'); grad.addColorStop(1,'#1c0a02');
-  ctx.fillStyle=grad; ctx.fillRect(-12,-12,W+24,H+24);
-  // stars
-  ctx.fillStyle='rgba(255,255,255,.75)';
-  var stars=[[30,28],[90,60],[150,22],[230,44],[310,26],[380,64],[60,110],[350,110],[200,80],[120,140]];
-  stars.forEach(function(st){ctx.fillRect(st[0],st[1],2,2);});
-  // sun low on horizon
-  var sg=ctx.createRadialGradient(W/2,300,10,W/2,300,120); sg.addColorStop(0,'rgba(255,210,63,.5)'); sg.addColorStop(1,'rgba(255,122,24,0)');
-  ctx.fillStyle=sg; ctx.beginPath(); ctx.arc(W/2,300,120,0,6.29); ctx.fill();
-  ctx.fillStyle='#fb8500'; ctx.beginPath(); ctx.arc(W/2,306,44,0,6.29); ctx.fill();
-  ctx.fillStyle='#ffd23f'; ctx.beginPath(); ctx.arc(W/2,306,32,0,6.29); ctx.fill();
-  // mesas silhouettes
-  ctx.fillStyle='rgba(20,7,2,.88)';
-  ctx.fillRect(-12,238,118,92); ctx.fillRect(6,222,78,20);
-  ctx.fillRect(314,226,118,104); ctx.fillRect(332,210,80,20);
-  ctx.fillRect(-12,318,W+24,14);
-  // desert ground texture
-  ctx.strokeStyle='rgba(255,183,3,0.07)'; ctx.lineWidth=1;
-  for(var y=340;y<H;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
-  ctx.fillStyle='rgba(0,0,0,.28)';
-  ctx.beginPath(); ctx.ellipse(52,470,16,6,0,0,6.29); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(368,520,20,7,0,0,6.29); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(90,590,14,5,0,0,6.29); ctx.fill();
-  // cacti silhouettes
-  ctx.font='26px serif'; ctx.fillStyle='#0f2a12';
-  ctx.fillText('🌵',18,430); ctx.fillText('🌵',382,452); ctx.fillText('🌵',356,606);
-  // defense line
-  ctx.fillStyle='rgba(230,57,70,0.16)'; ctx.fillRect(0,H*0.52,W,3);
-  ctx.fillStyle='rgba(255,233,184,0.8)'; ctx.font='700 9px Oswald, system-ui'; ctx.fillText('— SUA LINHA, XERIFE —',10,H*0.52-6);
+  if(!bgCache) bgCache=buildBackground();
+  if(bgCache) ctx.drawImage(bgCache,-BG_PAD,-BG_PAD);
   // XP stars (gems) as sheriff stars
-  state.gems.forEach(function(g){ ctx.save(); ctx.translate(g.x,g.y);
-    ctx.fillStyle='#ffb703'; ctx.shadowColor='#ffb703'; ctx.shadowBlur=12;
-    ctx.font='13px serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('★',0,1); ctx.restore(); });
+  if(state.gems.length){ ctx.fillStyle='#ffb703'; ctx.font='13px serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; }
+  for(var gi=0;gi<state.gems.length;gi++){ var g=state.gems[gi];
+    drawGlow('#ffb703',4,12,g.x,g.y); ctx.fillText('★',g.x,g.y+1); }
+  ctx.textBaseline='alphabetic';
   // lasers
   state.lasers.forEach(function(l){ctx.strokeStyle='rgba(250,204,21,.95)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(l.x1,l.y1);ctx.lineTo(l.x2,l.y2);ctx.stroke();});
   // enemies = aliens
@@ -744,11 +784,11 @@ function draw(){
       ctx.beginPath(); ctx.ellipse(0,2,38,13,0,0,6.29); ctx.fill();
       ctx.fillStyle=e.hitFlash>0?'#fff':'#a3e635'; ctx.beginPath(); ctx.ellipse(0,-8,19,12,0,3.14,6.29); ctx.fill();
       ctx.shadowBlur=0; ctx.fillStyle='#111827'; ctx.beginPath(); ctx.arc(0,-9,5,0,6.29); ctx.fill();
-      ctx.fillStyle='#74ff5e'; [-24,-8,8,24].forEach(function(lx){ctx.beginPath();ctx.arc(lx,5,2.6,0,6.29);ctx.fill();});
+      ctx.fillStyle='#74ff5e'; for(var lx=-24;lx<=24;lx+=16){ctx.beginPath();ctx.arc(lx,5,2.6,0,6.29);ctx.fill();}
     } else if(e.type==='bat'){
       // drone alien
-      ctx.fillStyle=e.hitFlash>0?'#fff':e.color; ctx.shadowColor=e.color; ctx.shadowBlur=12;
-      ctx.beginPath(); ctx.ellipse(0,0,e.r+3,e.r*0.62,0,0,6.29); ctx.fill(); ctx.shadowBlur=0;
+      drawGlow(e.color,Math.round(e.r*0.9),12,0,0); ctx.fillStyle=e.hitFlash>0?'#fff':e.color;
+      ctx.beginPath(); ctx.ellipse(0,0,e.r+3,e.r*0.62,0,0,6.29); ctx.fill();
       ctx.fillStyle='#d9f99d'; ctx.beginPath(); ctx.arc(0,-2,4.5,0,6.29); ctx.fill();
       ctx.fillStyle='#111'; ctx.beginPath(); ctx.arc(0,-2,2.2,0,6.29); ctx.fill();
     } else {
@@ -756,8 +796,8 @@ function draw(){
       ctx.strokeStyle=e.hitFlash>0?'#fff':e.color; ctx.lineWidth=2;
       ctx.beginPath(); ctx.moveTo(-5,-e.r+2); ctx.lineTo(-9,-e.r-6); ctx.moveTo(5,-e.r+2); ctx.lineTo(9,-e.r-6); ctx.stroke();
       ctx.fillStyle=e.hitFlash>0?'#fff':e.color; ctx.beginPath(); ctx.arc(-9,-e.r-7,2.4,0,6.29); ctx.arc(9,-e.r-7,2.4,0,6.29); ctx.fill();
-      ctx.shadowColor=e.color; ctx.shadowBlur=12;
-      ctx.beginPath(); ctx.ellipse(0,1,e.r*0.82,e.r*1.05,0,0,6.29); ctx.fill(); ctx.shadowBlur=0;
+      drawGlow(e.color,Math.round(e.r*0.9),12,0,1);
+      ctx.beginPath(); ctx.ellipse(0,1,e.r*0.82,e.r*1.05,0,0,6.29); ctx.fill();
       ctx.fillStyle='#0a1a05';
       ctx.beginPath(); ctx.ellipse(-e.r*0.32,-1,3.4,5,0.5,0,6.29); ctx.fill();
       ctx.beginPath(); ctx.ellipse(e.r*0.32,-1,3.4,5,-0.5,0,6.29); ctx.fill();
@@ -773,9 +813,11 @@ function draw(){
   });
   // bullets / balls
   state.balls.forEach(function(b){
-    b.trail.forEach(function(tr,i){ctx.globalAlpha=i/7*0.28;ctx.fillStyle=BALL_TYPES[b.type].color;ctx.beginPath();ctx.arc(tr.x,tr.y,b.r*0.7,0,6.29);ctx.fill();});
-    ctx.globalAlpha=1; ctx.fillStyle=BALL_TYPES[b.type].color; ctx.shadowColor=BALL_TYPES[b.type].color; ctx.shadowBlur=14;
-    ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.29);ctx.fill(); ctx.shadowBlur=0;
+    var bcol=BALL_TYPES[b.type].color, tl=b.trail;
+    ctx.fillStyle=bcol;
+    for(var ti=1;ti<tl.length;ti++){ctx.globalAlpha=ti/7*0.28;ctx.beginPath();ctx.arc(tl[ti].x,tl[ti].y,b.r*0.7,0,6.29);ctx.fill();}
+    ctx.globalAlpha=1; drawGlow(bcol,b.r,14,b.x,b.y);
+    ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.29);ctx.fill();
     ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(b.x-2,b.y-3,2.4,0,6.29);ctx.fill();
   });
   // particles
@@ -786,8 +828,8 @@ function draw(){
   // player cowboy
   var p=state.player;
   ctx.save(); ctx.translate(p.x,p.y);
-  ctx.fillStyle='#8a5a2b'; ctx.shadowColor='#ffb703'; ctx.shadowBlur=14;
-  ctx.beginPath(); ctx.arc(0,0,p.r,0,6.29); ctx.fill(); ctx.shadowBlur=0;
+  ctx.fillStyle='#8a5a2b'; drawGlow('#ffb703',p.r,14,0,0);
+  ctx.beginPath(); ctx.arc(0,0,p.r,0,6.29); ctx.fill();
   ctx.fillStyle='#f5d7a1'; ctx.beginPath(); ctx.arc(0,2,8.5,0,6.29); ctx.fill();
   // hat
   ctx.fillStyle='#5b3410'; ctx.fillRect(-13,-8,26,4);
@@ -796,7 +838,7 @@ function draw(){
   // eyes + bandana
   ctx.fillStyle='#111'; ctx.beginPath(); ctx.arc(-3,1,1.4,0,6.29); ctx.arc(3,1,1.4,0,6.29); ctx.fill();
   ctx.fillStyle='#d62828'; ctx.fillRect(-8,6,16,4);
-  ctx.strokeStyle='rgba(255,183,3,.55)'; ctx.setLineDash([4,5]); ctx.beginPath(); ctx.arc(0,0,p.magnet*0.28,0,6.29); ctx.stroke(); ctx.restore();
+  ctx.strokeStyle='rgba(255,183,3,.55)'; ctx.setLineDash(DASH_MAGNET); ctx.beginPath(); ctx.arc(0,0,p.magnet*0.28,0,6.29); ctx.stroke(); ctx.restore();
   // floating texts
   state.texts.forEach(function(t){ctx.globalAlpha=Math.min(1,t.life/400);ctx.fillStyle=t.color;ctx.font='700 '+(t.size||12)+'px Oswald, system-ui';ctx.textAlign='center';ctx.fillText(t.txt,t.x,t.y);ctx.globalAlpha=1;});
   ctx.restore();
