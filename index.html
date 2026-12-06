@@ -46,9 +46,9 @@
   /* === GAME CABINET === */
   .game-shell{width:min(520px,100%,max(280px,calc((100vh - 250px)*0.65625)));width:min(520px,100%,max(280px,calc((100dvh - 250px)*0.65625)));margin:0 auto;background:linear-gradient(180deg,#3a200e,#170b03);border:3px solid #8a5a2b;border-radius:12px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.75), inset 0 0 0 2px #00000088, inset 0 1px 0 #ffcc7a33;position:relative}
   .game-shell::before{content:"★ ★ ★  SALOON DEFENSE  ★ ★ ★";display:block;text-align:center;font-size:10px;letter-spacing:.34em;color:#c99a52;padding:1px 0 8px;font-weight:700}
-  .hud{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:8px}
-  @media(max-width:520px){.hud{grid-template-columns:1fr}.stats{justify-content:space-between}}
-  .bars{display:grid;gap:6px}
+  .hud{display:flex;flex-wrap:wrap;gap:8px 10px;margin-bottom:8px}
+  .hud .stats{flex:1 0 auto;justify-content:space-between}
+  .bars{display:grid;gap:6px;flex:999 1 170px;min-width:0}
   .bar{height:17px;background:#0a0502;border:2px solid #000;border-radius:4px;overflow:hidden;position:relative;box-shadow:inset 0 2px 6px #000}
   .bar i{display:block;height:100%;transition:width .18s}
   .bar.hp i{background:repeating-linear-gradient(90deg,#e63946 0 14px,#c1121f 14px 28px)}
@@ -75,6 +75,15 @@
     .brand{justify-content:center}
     .brand h1{white-space:normal;font-size:21px}
     .actions{justify-content:center}
+  }
+  @media(max-width:520px){   /* celular: cabeçalho compacto (brand + 1 linha de botões) para a arena e o menu subirem na tela */
+    .wrap{padding:6px 8px 14px}
+    .topbar{padding:6px 8px;gap:6px}
+    .badge{width:32px;height:32px;flex-basis:32px;font-size:17px}
+    .brand h1{font-size:19px}
+    .actions{flex-wrap:nowrap;gap:5px}
+    .actions .btn{flex:1 1 0;min-width:0;padding:8px 3px;font-size:10.5px;letter-spacing:.02em;white-space:nowrap}
+    .layout{margin-top:8px}
   }
   .cine::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.72) 100%);z-index:4}
   .cine::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;z-index:5;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.5) 3px 4px)}
@@ -147,9 +156,59 @@
   .ad-video{height:180px;background:#000;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid #374151;margin:14px 0}
   .progressLine{height:6px;background:#1f2937;border-radius:999px;overflow:hidden}
   .progressLine i{display:block;height:100%;background:#ffb703;transition:width .3s}
+  /* === HISTÓRIA — cartões de capítulo, telegramas e falas === */
+  .chapline{margin:0;font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#ffd23f;text-shadow:0 2px 6px #000}
+  .story .card{max-width:400px}
+  .story .card h2{font-size:25px}
+  .story .card p{font-size:13.5px;margin:6px 0;line-height:1.45}
+  .story .card p.kicker{margin:0 0 4px;font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  .story .card p.dateline{margin:0 0 6px;font-family:'Special Elite',monospace;font-size:12px;letter-spacing:.06em;color:var(--muted)}
+  .story .card p.next{font-family:'Special Elite',monospace;font-size:12.5px;color:var(--muted)}
+  .cc-art{font-size:32px;letter-spacing:8px;margin:2px 0 4px}
+  .quote{display:flex;gap:10px;align-items:center;text-align:left;background:linear-gradient(180deg,var(--parch),var(--parch2));color:var(--ink);border:2px solid #8a5a2b;border-radius:6px;padding:9px 11px;margin:10px 0;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+  .quote .who{font-size:26px;flex:0 0 auto}
+  .quote i{display:block;font-family:'Special Elite',monospace;font-style:normal;font-size:13.5px;line-height:1.4}
+  .quote small{display:block;margin-top:3px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7c2d12;font-weight:700}
+  .sym{width:1.3em;height:1.3em;vertical-align:-.32em;color:var(--alien)}
+  .plaque{width:104px;height:104px;margin:6px auto 8px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#9ca3af,#4b5563 55%,#1f2937);border:3px solid #111;box-shadow:0 0 24px rgba(116,255,94,.35),inset 0 2px 0 #ffffff55}
+  .plaque .sym{width:68px;height:68px;filter:drop-shadow(0 0 6px #74ff5e)}
+  .telegram{position:absolute;left:8px;right:8px;top:8px;z-index:2;pointer-events:none;background:linear-gradient(180deg,var(--parch),var(--parch2));color:var(--ink);border:2px solid #8a5a2b;border-radius:3px;padding:5px 9px 6px;font-family:'Special Elite',monospace;font-size:11.5px;line-height:1.35;text-align:left;box-shadow:0 6px 16px rgba(0,0,0,.55);opacity:0;transform:translateY(-14px);transition:opacity .35s,transform .35s}
+  .telegram.show{opacity:.96;transform:none}
+  .telegram b{display:block;font-size:9.5px;letter-spacing:.2em;color:#7c2d12}
+  .telegram.note{background:#f4efe2;color:#3a3a3a;border-color:#6b6b6b;transform:translateY(-14px) rotate(-1deg)}
+  .telegram.note.show{transform:rotate(-1deg)}
+  .telegram.note b{color:#555}
+  .quote img.who{width:46px;height:46px;flex:0 0 46px;border-radius:50%;object-fit:cover;border:2px solid #8a5a2b;background:#2b1a0a}
+  .cc-img{display:block;width:100%;height:112px;object-fit:cover;object-position:50% 45%;border:2px solid #8a5a2b;border-radius:4px;margin:2px 0 6px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+  .cc-img[hidden]{display:none}
+  /* Seletor de capítulo do menu: placa de madeira com borda dourada, setas grandes e bolinhas de progresso */
+  .chapsel{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 6px;padding:5px;background:linear-gradient(180deg,rgba(74,42,18,.95),rgba(26,12,4,.95));border:2px solid var(--gold);border-radius:10px;box-shadow:0 0 0 2px #000a,0 6px 16px rgba(0,0,0,.6),0 0 18px rgba(255,183,3,.28)}
+  .chapmid{flex:1 1 auto;min-width:0;text-align:center}
+  .chapkick{margin:0;font-family:'Special Elite',monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  .chapsel .chapline{margin:1px 0 0;font-family:'Rye',serif;font-size:13.5px;letter-spacing:.01em;line-height:1.15;text-transform:none;color:#fff7e6;text-shadow:0 2px 0 #000}
+  .chapdots{display:flex;justify-content:center;gap:5px;margin-top:4px}
+  .chapdots i{width:8px;height:8px;border-radius:50%;border:1.5px solid #8a5a2b;background:#1a0d05}
+  .chapdots i.on{background:#6b4423}
+  .chapdots i.cur{background:var(--gold);border-color:#fff2c0}
+  .chapbtn{min-width:44px;min-height:44px;padding:0;border:2px solid var(--gold);border-radius:8px;background:linear-gradient(180deg,#5a3418,#2a1408);color:#ffd23f;font-size:18px;cursor:pointer;flex:0 0 44px;box-shadow:0 3px 0 #120801}
+  .chapbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #120801}
+  .chapbtn[hidden]{display:none}
+  .chapbtn:disabled{opacity:.35;cursor:default;border-color:#6b4423}
+  .chapsub:empty{display:none}
+  .chapsub{margin:0 0 4px;font-family:'Special Elite',monospace;font-size:10.5px;letter-spacing:.06em;line-height:1.3;color:#ffe9b8;text-shadow:0 2px 6px #000}
+  .doorart{width:100px;height:120px;margin:6px auto 8px;filter:drop-shadow(0 0 14px rgba(116,255,94,.4))}
+  .doorart svg{display:block;width:100%;height:100%}
+  .diary{width:104px;height:124px;margin:6px auto 8px;padding:4px;border:2px solid #6b4423;border-radius:3px;background:radial-gradient(ellipse at 50% 40%,#efe0b4,#d4b676 70%,#a98245);box-shadow:inset 0 0 22px rgba(80,45,10,.55),0 6px 16px rgba(0,0,0,.5);transform:rotate(-1.5deg)}
+  .diary svg{display:block;width:100%;height:100%}
+  @media(prefers-reduced-motion:reduce){.telegram{transition:none}}
+  @media(max-height:760px){.story .card h2{font-size:21px}.story .card p{font-size:12.5px;margin:4px 0}.cc-art{font-size:26px;margin:0 0 2px}.cc-img{height:96px}.diary{width:88px;height:104px;margin:4px auto 6px}.doorart{width:84px;height:100px;margin:4px auto 6px}.quote img.who{width:40px;height:40px;flex-basis:40px}.quote{padding:7px 9px;margin:8px 0}.quote i{font-size:12.5px}.story .card .btn{padding:10px 16px}}
 </style>
 </head>
 <body>
+<!-- Símbolo da Arca: o mesmo do cabo da Teimosa e da placa da Batedora (HISTORIA.md) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arca-sym" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="20" cy="20" r="17"/><path d="M9 13 H31 L20 32 Z"/><path d="M20 3 V9"/></g><circle cx="20" cy="18.5" r="3.2" fill="currentColor"/></symbol>
+</svg>
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
@@ -183,11 +242,12 @@
 
       <div class="canvas-wrap" id="canvasWrap">
         <canvas id="game" width="420" height="640" aria-label="Arena do jogo — cânion do faroeste"></canvas>
+        <div class="telegram" id="telegram" aria-live="polite"></div>
 
         <!-- ============ CINEMATIC MENU ============ -->
         <div class="overlay" id="startOverlay">
           <div class="cine">
-            <div class="bar-top"><span>★ &nbsp;Uma aventura no oeste&nbsp; ★</span></div>
+            <div class="bar-top"><span>★ &nbsp;Santa Cinza, 1887&nbsp; ★</span></div>
             <div class="sun" aria-hidden="true"></div>
             <div class="beam" aria-hidden="true"></div>
             <div class="ufo" aria-hidden="true">🛸</div>
@@ -196,14 +256,94 @@
             <div class="ground" aria-hidden="true"></div>
             <div class="dust" aria-hidden="true"></div>
             <div class="cine-content">
+              <div class="chapsel" role="group" aria-label="Escolher capítulo"><button class="chapbtn" id="chapPrev" type="button" aria-label="Capítulo anterior" hidden>◀</button><div class="chapmid"><p class="chapkick" id="chapKick">Capítulo 1</p><p class="chapline" id="chapLine">O Pôr do Sol que Não Termina</p><div class="chapdots" id="chapDots" aria-hidden="true"></div></div><button class="chapbtn" id="chapNext" type="button" aria-label="Próximo capítulo" hidden>▶</button></div>
+              <p class="chapsub" id="chapSub"></p>
               <h2 class="title">COWBOY<br><span class="x">✕</span> <span class="aliens">ALIENS</span></h2>
-              <p class="tagline">Defenda o cânion da invasão alienígena.<br>Suas balas nunca param de quicar.</p>
+              <p class="tagline">Ao pôr do sol, as naves descem sobre Santa Cinza.<br>Suas balas nunca param de quicar.</p>
               <button id="startBtn" type="button">▶ &nbsp;SACAR E JOGAR</button>
               <p class="press">— Aperte para jogar —</p>
               <p class="hintline">🤠 Arraste ou use <span class="kbd">←</span> <span class="kbd">→</span> <span class="kbd">↑</span> <span class="kbd">↓</span> / WASD para mover &nbsp;•&nbsp; Pegue ⭐ para evoluir</p>
               <p class="saveline" id="saveLine">🏆 Recorde: 0 &nbsp;•&nbsp; 🪙 Ouro no cofre: 0</p>
             </div>
             <div class="bar-bottom"><span>★ &nbsp;Ao pôr do sol, no cânion&nbsp; ★</span></div>
+          </div>
+        </div>
+
+        <!-- HISTÓRIA — cartão do Capítulo 1 (só pelo menu) -->
+        <div class="overlay story" id="chapterOverlay" hidden>
+          <div class="card">
+            <p class="kicker" id="ccKicker">Capítulo 1</p>
+            <h2 id="ccTitle">O Pôr do Sol que Não Termina</h2>
+            <p class="dateline" id="ccDate">Santa Cinza · 13 de outubro de 1887</p>
+            <img class="cc-img" id="ccImg" src="assets/img/cap1-por-do-sol.jpg" width="560" height="315" alt="Santa Cinza ao pôr do sol, com naves sobre o cânion" onerror="this.hidden=true;document.getElementById('ccArt').hidden=false">
+            <div class="cc-art" id="ccArt" aria-hidden="true" hidden>🛸 🌅 🛸</div>
+            <p id="ccText">Ao pôr do sol, naves descem sobre o Cânion Rubro. Você chegou há 3 dias, sem nome e sem memória, com um revólver sem gatilho. No cabo, um símbolo estranho: <svg class="sym" aria-hidden="true"><use href="#arca-sym"/></svg></p>
+            <div class="quote"><img class="who" src="assets/img/retrato-lua.jpg" width="46" height="46" alt="Lua" onerror="var s=document.createElement('span');s.className='who';s.textContent='👧';this.parentNode.replaceChild(s,this)"><div><i id="ccQuoteTxt">“Você voltou. Deixa que eu guardo seu ouro, moço.”</i><small id="ccQuoteBy">Lua, 9 anos, com a latinha na mão</small></div></div>
+            <button class="btn primary" id="chapterGoBtn" type="button" style="font-size:15px;padding:12px 22px">▶ Defender Santa Cinza</button>
+            <button class="btn" id="chapterBackBtn" type="button" style="display:block;margin:10px auto 0;min-height:44px;font-size:13px;padding:10px 18px;border-color:#ffb703;color:#ffd23f">↩ Voltar ao mapa</button>
+          </div>
+        </div>
+
+        <!-- HISTÓRIA — fim do Capítulo 1 (ao derrubar a primeira Batedora) -->
+        <div class="overlay story" id="chapterEndOverlay" hidden>
+          <div class="card">
+            <p class="kicker">Fim do Capítulo 1</p>
+            <h2>A Placa da Batedora</h2>
+            <div class="plaque" aria-hidden="true"><svg class="sym"><use href="#arca-sym"/></svg></div>
+            <p>A Batedora despenca na rua principal e solta uma placa de metal ainda quente. Gravado nela está o mesmo símbolo do cabo do seu revólver.</p>
+            <div class="quote"><span class="who" aria-hidden="true">🩺</span><div><i>“Ninguém fabrica esse metal na Terra, forasteiro. Onde arrumou esse revólver?”</i><small>Dra. Abigail Ferro</small></div></div>
+            <p class="next">Próximo capítulo: <b>“Você de Novo?”</b>. Começa na sua próxima partida.</p>
+            <button class="btn primary" id="chapterEndBtn" type="button" style="font-size:15px;padding:12px 22px">▶ Continuar a noite</button>
+          </div>
+        </div>
+
+        <!-- HISTÓRIA — fim do Capítulo 2 (ao derrubar a primeira Relojoeira) -->
+        <div class="overlay story" id="chapterEnd2Overlay" hidden>
+          <div class="card">
+            <p class="kicker">Fim do Capítulo 2</p>
+            <h2>A Página de 1847</h2>
+            <div class="diary" aria-hidden="true">
+              <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                <defs><filter id="carvao" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></defs>
+                <g filter="url(#carvao)" fill="none" stroke="#2a2118" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="50" cy="25" rx="27" ry="5" fill="#3b3024" fill-opacity=".85"/>
+                  <path d="M38 24 Q38 7 50 7 Q62 7 62 24" fill="#3b3024" fill-opacity=".85"/>
+                  <path d="M40 28 Q40 45 50 47 Q60 45 60 28" fill="#d8c79a" fill-opacity=".7"/>
+                  <path d="M44 34 h3 M53 34 h3 M46 41 q4 2 8 0"/>
+                  <path d="M37 52 Q50 58 63 52 L73 104 L27 104 Z" fill="#4a3b2a" fill-opacity=".55"/>
+                  <path d="M37 52 L27 86 M63 52 L73 86 M41 104 L39 118 M59 104 L61 118"/>
+                  <text x="50" y="82" text-anchor="middle" font-family="'Special Elite',serif" font-size="16" font-weight="700" fill="#8b1a10" stroke="none">VI</text>
+                </g>
+              </svg>
+            </div>
+            <p>O Padre abre o diário na página de 1847. O homem desenhado tem a sua cara. No peito dele, alguém escreveu um número.</p>
+            <div class="quote"><span class="who" aria-hidden="true">✝️</span><div><i>“Se aquele era o sexto... você é o quê, filho?”</i><small>Padre Tobias Arruda</small></div></div>
+            <p class="next">Próximo capítulo: <b>“Ouro que Sangra”</b>. Começa na sua próxima partida.</p>
+            <button class="btn primary" id="chapterEnd2Btn" type="button" style="font-size:15px;padding:12px 22px">▶ Continuar a noite</button>
+          </div>
+        </div>
+
+        <!-- HISTÓRIA — fim do Capítulo 3 (ao derrubar a primeira Escavadeira) -->
+        <div class="overlay story" id="chapterEnd3Overlay" hidden>
+          <div class="card">
+            <p class="kicker">Fim do Capítulo 3</p>
+            <h2>A Porta com a Marca</h2>
+            <div class="doorart" aria-hidden="true">
+              <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="portaG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ca3af"/><stop offset=".55" stop-color="#4b5563"/><stop offset="1" stop-color="#1f2937"/></linearGradient></defs>
+                <path d="M12 114 V48 Q12 8 50 8 Q88 8 88 48 V114 Z" fill="url(#portaG)" stroke="#111" stroke-width="3"/>
+                <path d="M50 12 V114" stroke="#74ff5e" stroke-width="2.4" opacity=".85"/>
+                <use href="#arca-sym" x="34" y="20" width="32" height="32" style="color:#74ff5e"/>
+                <g fill="rgba(116,255,94,.2)" stroke="#74ff5e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="38" y="68" width="24" height="22" rx="6"/>
+                  <path d="M41 70 V55 M47 68 V50 M53 68 V49 M59 70 V54 M38 80 L29 72" fill="none"/>
+                </g>
+              </svg>
+            </div>
+            <p>No fundo da mina, atrás dos veios de ouro, há uma porta de metal com o símbolo do seu revólver e a marca de uma mão. A sua mão encaixa perfeitamente. A porta abre.</p>
+            <div class="quote"><span class="who" aria-hidden="true">🎩</span><div><i>“Quarenta anos cavando nessa mina, forasteiro. Essa porta nunca abriu pra ninguém. Pra você abriu sem fazer força.”</i><small>Coronel Bento Galvão</small></div></div>
+            <p class="next">Capítulo 4: <b>em breve</b>. Atrás da porta, só escuridão.</p>
+            <button class="btn primary" id="chapterEnd3Btn" type="button" style="font-size:15px;padding:12px 22px">▶ Continuar a noite</button>
           </div>
         </div>
 
@@ -224,6 +364,7 @@
             <h2>Você caiu no tiroteio...</h2>
             <p style="font-family:'Special Elite',monospace;font-size:13px;letter-spacing:.14em;color:#ffb703">— MAS LENDAS NUNCA MORREM —</p>
             <p id="finalStats">Pontos: 0</p>
+            <div class="quote"><img class="who" src="assets/img/retrato-lua.jpg" width="46" height="46" alt="Lua" onerror="var s=document.createElement('span');s.className='who';s.textContent='👧';this.parentNode.replaceChild(s,this)"><div><i id="luaLine"></i><small>Lua, com a latinha</small></div></div>
 
             <div style="background:#0a0502;border:2px solid #ffb703;border-radius:10px;padding:12px;text-align:left;margin:12px 0">
               <p style="margin:0;color:#ffb703;font-weight:700;letter-spacing:.06em;font-size:12px;text-transform:uppercase">📺 Vídeo premiado — escolha do jogador</p>
@@ -238,6 +379,7 @@
             </div>
 
             <button class="btn primary" id="againBtn" type="button" style="font-size:16px;padding:14px 26px;font-family:'Rye',serif;font-weight:400">↻ &nbsp;LEVANTAR E LUTAR DE NOVO</button>
+            <button class="btn" id="menuBtn" type="button" style="width:100%;margin-top:10px;font-size:13px;padding:11px 14px;border-color:#ffb703;color:#ffd23f">🗺 &nbsp;Menu e escolha de capítulo</button>
 
             <div style="margin-top:14px;border-top:1px dashed #6b4423;padding-top:12px">
               <p style="margin:0 0 8px;font-size:13.5px;color:#f3ddb0;line-height:1.45">🤠 Sozinho é difícil segurar a invasão.<br><b style="color:#fff">Chame um amigo pra tentar bater seu recorde!</b></p>
@@ -297,7 +439,8 @@ var hpFill=document.getElementById('hpFill'),hpText=document.getElementById('hpT
     invEl=document.getElementById('invEl'),bestEl=document.getElementById('bestEl');
 var startOverlay=document.getElementById('startOverlay'),levelOverlay=document.getElementById('levelOverlay'),
     overOverlay=document.getElementById('overOverlay'),pauseOverlay=document.getElementById('pauseOverlay'),
-    choicesEl=document.getElementById('choicesEl');
+    choicesEl=document.getElementById('choicesEl'),
+    telegram=document.getElementById('telegram'),chapterOverlay=document.getElementById('chapterOverlay'),chapterEndOverlay=document.getElementById('chapterEndOverlay'),chapterEnd2Overlay=document.getElementById('chapterEnd2Overlay'),chapterEnd3Overlay=document.getElementById('chapterEnd3Overlay');
 
 var BALL_TYPES={
   basic:{name:'Chumbo',color:'#f5ead6',emoji:'🔘',dmg:12,speed:340,cd:900,r:8,desc:'Tiro sólido e confiável de pistoleiro.'},
@@ -397,17 +540,20 @@ var state, keys={}, pointer=null, last=0, raf=null, soundOn=true, audioCtx=null,
    O ouro de cada partida soma no cofre e o recorde só sobe.
    ============================================================ */
 var SAVE_KEY='cowboyAliensSaveV1';
-var profile={gold:0,best:0};   // dados persistidos: ouro total no cofre + recorde
+var profile={gold:0,best:0,chapter:1,eco:null};   // persistido: ouro, recorde, chapter (maior capítulo destravado; opcional, antigo = 1) e eco (opcional: onde morreu {x,y,c}; o último vence)
 var bankedGold=0;              // ouro já salvo antes da partida atual
 var saveTimer=null;
 
 function refreshSaveLine(){
   var el=document.getElementById('saveLine');
   if(el) el.innerHTML='🏆 Recorde: '+profile.best+' &nbsp;•&nbsp; 🪙 Ouro no cofre: '+profile.gold;
+  updateChapterSel();
 }
 function applyLoadedSave(d){
   if(!d) { refreshSaveLine(); return; }
-  var g=parseInt(d.gold,10), b=parseInt(d.best,10);
+  var g=parseInt(d.gold,10), b=parseInt(d.best,10), ch=parseInt(d.chapter,10);
+  if(!isNaN(ch)&&ch>profile.chapter) profile.chapter=ch;
+  if(d.eco){ var ex=+d.eco.x, ey=+d.eco.y; if(isFinite(ex)&&isFinite(ey)) profile.eco={x:ex,y:ey,c:parseInt(d.eco.c,10)||1}; }
   if(!isNaN(g)&&g>profile.gold) profile.gold=g;
   if(!isNaN(b)&&b>profile.best) profile.best=b;
   if(profile.best>best) best=profile.best;
@@ -430,7 +576,7 @@ async function loadPlayerSave(){
   loadLocalSave();
 }
 function persistSave(){
-  var payload={}; payload[SAVE_KEY]={gold:profile.gold,best:profile.best};
+  var payload={}, sv={gold:profile.gold,best:profile.best,chapter:profile.chapter}; if(profile.eco) sv.eco=profile.eco; payload[SAVE_KEY]=sv;
   // Espelho local: funciona fora do Facebook e como cópia de segurança
   try{ localStorage.setItem(SAVE_KEY,JSON.stringify(payload[SAVE_KEY])); }catch(e){}
   // Nuvem da Meta (só grava de verdade dentro do Instant Game)
@@ -445,7 +591,7 @@ function consolidateSave(){
   if(total===profile.gold && nb===profile.best) return false;
   profile.gold=total; profile.best=nb; return true;
 }
-function saveNow(){ if(saveTimer){clearTimeout(saveTimer); saveTimer=null;} if(consolidateSave()) persistSave(); else refreshSaveLine(); }
+function saveNow(force){ if(saveTimer){clearTimeout(saveTimer); saveTimer=null;} if(consolidateSave()||force===true) persistSave(); else refreshSaveLine(); }
 function scheduleSave(){
   if(saveTimer) return;
   saveTimer=setTimeout(function(){ saveTimer=null; if(consolidateSave()) persistSave(); },1200);
@@ -465,18 +611,103 @@ function beep(freq,dur,type,vol){
   }catch(e){}
 }
 
+/* ============================================================
+   ÁUDIO DA HISTÓRIA (pasta assets/) — tudo opcional
+   sfx e voz da Lua: WebAudio com buffers decodificados no carregamento;
+   música: <audio> em loop baixo. Só toca após o 1º gesto (autoplay mobile),
+   respeita soundOn (Mudo), pausa com a aba oculta. Se um arquivo falhar ou
+   a pasta assets/ não existir, o jogo cai nos beeps sintetizados, sem erro.
+   ============================================================ */
+var ASSET_AUDIO={
+  tiro:'assets/sfx/tiro-teimosa.mp3', ricochete:'assets/sfx/ricochete.mp3', morre:'assets/sfx/alien-morre.mp3',
+  estrela:'assets/sfx/estrela-coleta.mp3', nave:'assets/sfx/nave-mae-chegando.mp3', telegrama:'assets/sfx/telegrama.mp3',
+  rebobinar:'assets/sfx/loop-rebobinar.mp3',
+  voz1:'assets/voz/01-voce-voltou.mp3', voz2:'assets/voz/02-ate-hoje.mp3', voz3:'assets/voz/03-caiu-mais-longe.mp3', voz4:'assets/voz/04-guardei-seu-ouro.mp3', voz5:'assets/voz/05-o-sexto.mp3',
+  voz7:'assets/voz/07-perto-do-poco.mp3', voz8:'assets/voz/08-pega-o-brilhinho.mp3'   // cartões dos Caps. 2 e 3 (a 06 fica de fora: spoiler)
+};
+var MUSIC_SRC='assets/musica/tema-principal.mp3';
+var sfxBuf={}, sfxLast={}, sfxActive=0, voiceSrc=null, audioUnlocked=false, music=null, musicBad=false;
+function loadAudioAssets(){
+  var dc=null;
+  try{ var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext; if(OC) dc=new OC(1,1,44100); }catch(e){ dc=null; }
+  if(!dc||typeof XMLHttpRequest==='undefined') return;
+  Object.keys(ASSET_AUDIO).forEach(function(k){
+    try{
+      var x=new XMLHttpRequest(); x.open('GET',ASSET_AUDIO[k]); x.responseType='arraybuffer';
+      x.onload=function(){
+        if((x.status!==200&&x.status!==0)||!x.response) return;
+        try{ dc.decodeAudioData(x.response,function(b){sfxBuf[k]=b;},function(){}); }catch(e){}
+      };
+      x.onerror=function(){};
+      x.send();
+    }catch(e){}
+  });
+}
+// Toca o sfx com volume baixo, intervalo mínimo (gap, ms), duração máxima e no máx. 5 sons simultâneos.
+// Devolve false só quando não há buffer (chamador usa o beep); true se tocou ou foi limitado.
+function sfx(name,vol,gap,maxDur){
+  if(!soundOn) return true;
+  var b=sfxBuf[name];
+  if(!b||!audioUnlocked||!audioCtx) return false;
+  var now=Date.now();
+  if(now-(sfxLast[name]||0)<gap||sfxActive>=5) return true;
+  sfxLast[name]=now;
+  try{
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    var t=audioCtx.currentTime, d=Math.min(b.duration,maxDur||b.duration);
+    var src=audioCtx.createBufferSource(), g=audioCtx.createGain();
+    src.buffer=b; g.gain.setValueAtTime(vol,t); g.gain.setValueAtTime(vol,t+Math.max(0,d-0.08)); g.gain.linearRampToValueAtTime(0.0001,t+d);
+    src.connect(g); g.connect(audioCtx.destination); sfxActive++;
+    src.onended=function(){ sfxActive=Math.max(0,sfxActive-1); };
+    src.start(t); src.stop(t+d);
+  }catch(e){ return false; }
+  return true;
+}
+function stopVoice(){ if(voiceSrc){ try{ voiceSrc.stop(); }catch(e){} voiceSrc=null; } }
+function playVoice(name){
+  if(!name||!soundOn||!audioUnlocked||!audioCtx||!sfxBuf[name]) return;
+  stopVoice();
+  try{
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    var src=audioCtx.createBufferSource(), g=audioCtx.createGain();
+    src.buffer=sfxBuf[name]; g.gain.value=0.9; src.connect(g); g.connect(audioCtx.destination);
+    src.onended=function(){ if(voiceSrc===src) voiceSrc=null; };
+    voiceSrc=src; src.start();
+  }catch(e){ voiceSrc=null; }
+}
+function musicStart(){
+  if(!soundOn||!audioUnlocked||musicBad||document.hidden) return;
+  try{
+    if(!music){ music=new Audio(MUSIC_SRC); music.loop=true; music.volume=0.22; music.addEventListener('error',function(){ musicBad=true; }); }
+    var pr=music.play(); if(pr&&pr.catch) pr.catch(function(){});
+  }catch(e){}
+}
+function musicStop(){ try{ if(music) music.pause(); }catch(e){} }
+function audioGesture(){
+  if(!audioUnlocked){
+    audioUnlocked=true;
+    try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); }catch(e){ audioCtx=null; }
+    musicStart();
+  } else if(music&&music.paused) musicStart();
+}
+['pointerdown','keydown','touchend'].forEach(function(ev){ window.addEventListener(ev,audioGesture,true); });
+document.addEventListener('visibilitychange',function(){ if(document.hidden){ musicStop(); stopVoice(); } else musicStart(); });
+
 function reset(){
   bankedGold=profile.gold;
   state={
     running:false, paused:false, over:false, choosing:false,
     time:0, score:0, gold:0, wave:1, waveTimer:0, spawnTimer:0,
-    player:{x:W/2,y:H-72,r:14,hp:100,maxHp:100,speed:265,magnet:78},
+    player:{x:W/2,y:H-72,r:14,hp:100,maxHp:100,speed:265,magnet:78,tilt:0,walk:0,hurtT:0,recoilT:0},
     balls:[], enemies:[], gems:[], parts:[], texts:[], lasers:[],
     owned:{basic:{lvl:1,timer:0}},
     passives:{dmgMul:1,speedMul:1},
-    level:1, xp:0, xpNext:8, kills:0, shake:0, bossActive:false
+    level:1, xp:0, xpNext:8, kills:0, shake:0, bossActive:false,
+    story:null, storyPending:0, tgT:0, tg1:false,
+    chapter:selChapter, eco:ecoStart(selChapter), clockBoss:null, clk:null, rewindFx:0,
+    nug:[], nugT:4500, pull:0
   };
-  updateHUD(); renderInv();
+  hideTelegram(); updateHUD(); renderInv();
 }
 function renderInv(){
   if(!invEl) return;
@@ -500,42 +731,210 @@ function updateHUD(){
 }
 
 function spawnEnemy(boss){
-  var roll=Math.random();
+  var roll=Math.random(), ch2=state.chapter>=2, ch3=state.chapter>=3;   // Cap. 2: Brutamontes desde a investida 1 (~25%), mais fracos nas 2 primeiras; Cap. 3: Mineiros Esverdeados (~24%)
   var type='slime', hp=22+state.wave*7, sp=26+state.wave*1.6, r=14, col='#4ade80', score=10;
-  if(boss){type='boss';hp=420+state.wave*90;sp=14;r=34;col='#a3e635';score=500;}
+  if(boss){var bk=CHAPTERS[state.chapter].boss, cl=bk==='clock', dr=bk==='drill'; type=dr?'drill':cl?'clock':'boss';hp=420+state.wave*90;if(dr) hp=Math.round(hp*0.85);   // Escavadeira: 15% menos HP, pois fica invulnerável enquanto cava
+    sp=14;r=34;col=dr?'#9a8a6a':cl?'#d9b36a':'#a3e635';score=500;}
   else if(roll<0.18 && state.wave>=2){type='bat';hp=13+state.wave*4;sp=58+state.wave*2;r=11;col='#c084fc';score=15;}
-  else if(roll>0.86 && state.wave>=3){type='brute';hp=70+state.wave*16;sp=19;r=21;col='#65a30d';score=30;}
+  else if(ch3 && roll>=0.18 && roll<0.42){type='miner';hp=34+state.wave*9;sp=24+state.wave*1.2;r=15;col='#6fa84a';score=20;}   // Mineiro Esverdeado: ao morrer, divide-se em duas gosmas
+  else if(roll>(ch2?0.75:0.86) && state.wave>=(ch2?1:3) && (state.wave>1||state.time>8000)){type='brute';hp=70+state.wave*16;if(ch2&&state.wave<3) hp=Math.round(hp*0.7);sp=19;r=21;col='#65a30d';score=30;}
   var x=26+Math.random()*(W-52);
-  state.enemies.push({x:x,y:boss?54:-r,r:r,hp:hp,maxHp:hp,speed:sp,type:type,color:col,score:score,slow:0,poison:0,poisonTick:0,burn:0,hitFlash:0,wob:Math.random()*6.28});
+  var en={x:x,y:boss?54:-r,r:r,hp:hp,maxHp:hp,speed:sp,type:type,color:col,score:score,slow:0,poison:0,poisonTick:0,burn:0,hitFlash:0,wob:Math.random()*6.28};
+  state.enemies.push(en);
+  if(type==='drill'){ en.ph=0; en.pt=DRILL_UP; en.tx=en.x; en.ty=en.y; en.cd=0; en.y=82; }   // y=82: o corpo comprido cabe inteiro na tela
+  if(type==='clock'){ state.clockBoss=en; var sl=[]; for(var si=0;si<10;si++) sl.push({hp:0,n:0,e:[],x:[],y:[]}); state.clk={t:0,idx:0,count:0,next:9000,slots:sl}; }
 }
+function isBoss(e){ return e.type==='boss'||e.type==='clock'||e.type==='drill'; }
+function bossRecoil(e){ e.y=54; e.x=26+Math.random()*(W-52); }   // Batedora/Relojoeira: após dano de contato ou passar da borda, voltam ao topo (mantêm HP e bossActive)
 function fireBall(key){
   var t=BALL_TYPES[key], o=state.owned[key], p=state.player;
   var ang=-Math.PI/2+(Math.random()*0.9-0.45);
   var sp=t.speed*state.passives.speedMul;
   state.balls.push({x:p.x,y:p.y-16,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,r:t.r,type:key,
     dmg:t.dmg*(1+(o.lvl-1)*0.45)*state.passives.dmgMul, pierce:key==='shadow'?999:0, life:9000, trail:[]});
-  beep(key==='bolt'?880:key==='fire'?220:520,0.05,'square',0.025);
+  if(key==='basic') p.recoilT=90;
+  if(!sfx('tiro',0.1,110,0.35)) beep(key==='bolt'?880:key==='fire'?220:520,0.05,'square',0.025);
 }
 function explode(x,y,r,dmg){
   state.parts.push({x:x,y:y,r:r,life:220,max:220,color:'rgba(255,107,26,.38)',ring:true});
   state.enemies.forEach(function(e){ if(Math.hypot(e.x-x,e.y-y)<r+e.r) damageEnemy(e,dmg,x,y); });
 }
 function damageEnemy(e,dmg,hx,hy){
-  if(e.dead) return;
+  if(e.dead||e.ph===1) return;   // ph===1: Escavadeira cavando, invulnerável
   e.hp-=dmg; e.hitFlash=90;
   state.texts.push({x:e.x+(Math.random()*16-8),y:e.y-10,txt:Math.round(dmg),life:520,color:'#fff',size:12});
   if(e.hp<=0) killEnemy(e);
 }
 function killEnemy(e){
   if(e.dead) return; e.dead=true; state.kills++;
-  state.score+=e.score; state.gold+= e.type==='boss'?50: (Math.random()<0.35?1:0);
+  state.score+=e.score; state.gold+= isBoss(e)?50: (Math.random()<0.35?1:0);
   for(var i=0;i<10;i++) state.parts.push({x:e.x,y:e.y,vx:(Math.random()-0.5)*180,vy:(Math.random()-0.5)*180,life:380,max:380,color:e.color,r:3});
-  var n=e.type==='boss'?14:(e.type==='brute'?3:1);
+  var n=isBoss(e)?14:(e.type==='brute'?3:1);
   for(var j=0;j<n;j++) state.gems.push({x:e.x+(Math.random()*24-12),y:e.y+(Math.random()*24-12),vx:(Math.random()-0.5)*60,vy:40+Math.random()*50,r:5,val:1});
-  if(e.type==='boss'){state.bossActive=false; state.shake=10; beep(140,0.35,'sawtooth',0.09); addText(W/2,180,'NAVE-MÃE DESTRUÍDA! +500','#ffb703',20);}
-  else beep(180+Math.random()*80,0.05,'square',0.02);
+  if(isBoss(e)){var kc=CHAPTERS[state.chapter]; state.bossActive=false; state.clockBoss=null; state.clk=null; state.shake=10; beep(140,0.35,'sawtooth',0.09); addText(W/2,180,kc.bossDown,'#ffb703',20);
+    if(profile.chapter<kc.unlocks) state.storyPending=1400;   // 1ª vez: cena de fim de capítulo
+    else sendTelegram(kc.again);}
+  else if(!sfx('morre',0.12,90,0.5)) beep(180+Math.random()*80,0.05,'square',0.02);
+  if(e.type==='miner'){   // Mineiro Esverdeado: duas gosmas saem do corpo
+    for(var mi=0;mi<2;mi++){ var mh=Math.round(8+state.wave*3); state.enemies.push({x:e.x+(mi?12:-12),y:e.y,r:10,hp:mh,maxHp:mh,speed:30+state.wave*1.5,type:'slime',color:'#4ade80',score:5,slow:0,poison:0,poisonTick:0,burn:0,hitFlash:0,wob:Math.random()*6.28}); }
+    addText(e.x,e.y-22,'SE DIVIDIU','#bef264',12);
+  }
 }
 function addText(x,y,txt,color,size){state.texts.push({x:x,y:y,txt:txt,life:1100,color:color||'#fff',size:size||14});}
+
+/* ============================================================
+   HISTÓRIA — capítulos em CHAPTERS (HISTORIA.md); o Cap. 4 entra só com dados (mais overlay de fim e, se preciso, tipo de chefe).
+   Telegramas por investida, cena de fim ao derrubar o 1º chefe do capítulo
+   e falas da Lua na tela de morte. A Lua nunca usa "!" e nunca mente.
+   profile.chapter = maior capítulo destravado (2 = Cap. 1 concluído, 3 = Cap. 2 concluído, 4 = Cap. 3 concluído).
+   ============================================================ */
+var CHAPTERS={
+  1:{title:'O Pôr do Sol que Não Termina', date:'Santa Cinza · 13 de outubro de 1887',
+    img:'assets/img/cap1-por-do-sol.jpg', alt:'Santa Cinza ao pôr do sol, com naves sobre o cânion', art:'🛸 🌅 🛸',
+    text:'Ao pôr do sol, naves descem sobre o Cânion Rubro. Você chegou há 3 dias, sem nome e sem memória, com um revólver sem gatilho. No cabo, um símbolo estranho: <svg class="sym" aria-hidden="true"><use href="#arca-sym"/></svg>',
+    quote:{txt:'“Você voltou. Deixa que eu guardo seu ouro, moço.”', by:'Lua, 9 anos, com a latinha na mão', voice:'voz1'},
+    tg:{
+      1:{from:'DRA. FERRO',txt:'NAVES DESCENDO SOBRE O CÂNION. NINGUÉM AQUI SABE ATIRAR NAQUILO. SÓ VOCÊ. STOP.'},
+      2:{from:'PADRE TOBIAS',txt:'O SOL SE PÕE, FILHO, E VOCÊ NÃO DEITA SOMBRA NENHUMA NO CHÃO. STOP.'},
+      3:{from:'CEL. GALVÃO',txt:'CURIOSO, FORASTEIRO. ELES IGNORAM AS CASAS E DESCEM O CÂNION. STOP.'},
+      4:{from:'LUA',note:true,txt:'fiz um desenho pra você. é uma lua com dentes.'},
+      5:{from:'DRA. FERRO',txt:'NAVE MAIOR DESCENDO. PARECE UMA BATEDORA: VEM NA FRENTE DAS OUTRAS. STOP.'}},
+    rep:{from:'DRA. FERRO',txt:'OUTRA BATEDORA. ESSAS NAVES NÃO DESISTEM. STOP.'},
+    night:[
+      {from:'PADRE TOBIAS',txt:'JÁ DEVIA SER NOITE FECHADA, FILHO. O SOL NÃO SAI DO LUGAR. STOP.'},
+      {from:'CEL. GALVÃO',txt:'PROGRESSO TEM PREÇO, FORASTEIRO. ALGUÉM SEMPRE PAGA. STOP.'},
+      {from:'LUA',note:true,txt:'tô guardando seu ouro direitinho. não precisa contar.'},
+      {from:'DRA. FERRO',txt:'MAIS NAVES NO HORIZONTE. ELAS VÊM ATRÁS DE ALGUMA COISA NO CÂNION. STOP.'}],
+    boss:'batedora', bossAnn:'⚠ NAVE-BATEDORA ⚠', bossRef:'a Nave-Batedora', bossDown:'BATEDORA DERRUBADA! +500',
+    end:'chapterEndOverlay', unlocks:2,
+    again:{from:'DRA. FERRO',txt:'OUTRA PLACA DE METAL. O MESMO SÍMBOLO DO CABO DO SEU REVÓLVER. STOP.'},
+    bg:{sky:['#150a2e','#5b21b6','#9a3412','#431407','#1c0a02'], sunA:.5, moonR:9, moonX:352, moonY:150, moonA:.5, church:false}},
+  2:{title:'Você de Novo?', date:'Santa Cinza · 13 de outubro de 1887',   // mesma data de propósito: é a pista do loop
+    img:'assets/img/cap2-voce-de-novo.jpg', alt:'O Forasteiro e o Padre diante do poço e da igreja, com uma lua enorme no céu', art:'⛪ 🌕 ⟲',
+    text:'Você caiu no tiroteio. E acordou no mesmo pôr do sol, na mesma rua, ouvindo as mesmas palavras. Só uma pessoa na cidade lembra de ontem.',
+    quote:{txt:'“Ontem você caiu perto do poço. Cuidado com o grandão.”', by:'Lua, 9 anos, com a latinha na mão', voice:'voz7'},
+    tg:{
+      1:{from:'PADRE TOBIAS',txt:'VENHA À IGREJA, FILHO. TENHO UMA PÁGINA DE 1847 QUE VOCÊ PRECISA VER. STOP.'},
+      2:{from:'CEL. GALVÃO',txt:'CURIOSO, FORASTEIRO. ELES IGNORAM AS CASAS E DESCEM O CÂNION. STOP.'},
+      3:{from:'PADRE TOBIAS',txt:'NA PÁGINA DE 1847 HÁ UM HOMEM DESENHADO. TEM A SUA CARA, FILHO. E A SUA IDADE. STOP.'},
+      4:{from:'LUA',note:true,txt:'o grandão vem de novo. ele sempre vem.'},
+      5:{from:'DRA. FERRO',txt:'ESSA NAVE MEXE COM OS RELÓGIOS. OS PONTEIROS DA IGREJA ANDAM PRA TRÁS. STOP.'}},
+    rep:{from:'DRA. FERRO',txt:'A RELOJOEIRA VOLTOU. OU NUNCA FOI EMBORA. STOP.'},
+    night:[
+      {from:'DRA. FERRO',txt:'FICA PARADO. SEU PULSO ESTÁ... AO CONTRÁRIO. STOP.'},
+      {from:'LUA',note:true,txt:'você sempre pega a mesma bala primeiro.'},
+      {from:'DRA. FERRO',txt:'O RELÓGIO DA PRAÇA PAROU NAS SEIS E QUINZE. DE NOVO. STOP.'},
+      {from:'CEL. GALVÃO',txt:'PROGRESSO TEM PREÇO, FORASTEIRO. ALGUÉM SEMPRE PAGA. STOP.'}],
+    boss:'clock', bossAnn:'⚠ A RELOJOEIRA ⚠', bossRef:'a Relojoeira', bossDown:'RELOJOEIRA PARADA! +500',
+    end:'chapterEnd2Overlay', unlocks:3,
+    again:{from:'PADRE TOBIAS',txt:'A PÁGINA CONTINUA NO DIÁRIO, FILHO. O HOMEM DO DESENHO AINDA TEM A SUA CARA. STOP.'},
+    bg:{sky:['#0a0518','#2a0f52','#6a230d','#2a0d05','#140802'], sunA:.3, moonR:26, moonX:332, moonY:158, moonA:.88, church:true}},
+  3:{title:'Ouro que Sangra', date:'Santa Cinza · 13 de outubro de 1887',   // a mesma data, de novo
+    img:'assets/img/cap3-ouro-que-sangra.jpg', alt:'Mineiros esverdeados com picaretas nas vigas da Mina da Companhia Estrela Rubra, com veios de ouro verde brilhando', art:'⛏️ 💚 ⛏️',
+    text:'A noite voltou e o tiroteio desceu à Mina Estrela Rubra. O ouro pulsa no escuro e os aliens seguem o brilho. Pegar pepitas paga bem, mas o Enxame sente. Os mineiros já não são os mesmos.',
+    quote:{txt:'“Pega o brilhinho, moço. Eu guardo pra você.”', by:'Lua, 9 anos, com a latinha cada vez mais pesada', voice:'voz8'},
+    tg:{
+      1:{from:'DRA. FERRO',txt:'OURO DA MINA BRILHA NO ESCURO E OS ALIENS SEGUEM O BRILHO. NÃO TOQUE. STOP.'},
+      2:{from:'CEL. GALVÃO',txt:'FIQUE FORA DA MINHA MINA, FORASTEIRO, E EU TE FAÇO RICO. STOP.'},
+      3:{from:'DRA. FERRO',txt:'OS MINEIROS TÊM FEBRE E OLHOS VERDES. QUANDO CAEM, SAI ALGO DELES. STOP.'},
+      4:{from:'LUA',note:true,txt:'pode pegar o ouro, moço. nenhuma pepita se perde. eu guardo.'},
+      5:{from:'DRA. FERRO',txt:'ALGUMA COISA CAVA POR BAIXO DA MINA. O CHÃO TREME ANTES DE ELA SURGIR. STOP.'}},
+    rep:{from:'DRA. FERRO',txt:'A ESCAVADEIRA VOLTOU. LEMBRE: O CHÃO TREME ANTES. STOP.'},
+    night:[
+      {from:'PADRE TOBIAS',txt:'O OURO ILUMINA SOZINHO, FILHO. NENHUMA LAMPARINA PRECISA DE ÓLEO. ISSO ME ASSUSTA. STOP.'},
+      {from:'CEL. GALVÃO',txt:'A COMPANHIA PAGA O DOBRO POR PEPITA ENTREGUE. NÃO FAÇA PERGUNTAS. STOP.'},
+      {from:'LUA',note:true,txt:'a latinha tá pesada, moço. pesada de um jeito bom.'},
+      {from:'DRA. FERRO',txt:'O OURO BATE NO MESMO RITMO DO SEU PULSO, FORASTEIRO. SÓ QUE AO CONTRÁRIO. STOP.'}],
+    boss:'drill', bossAnn:'⚠ A ESCAVADEIRA ⚠', bossRef:'a Escavadeira', bossDown:'ESCAVADEIRA DERRUBADA! +500',
+    nuggets:true,   // mecânica do capítulo: Pepitas vivas
+    end:'chapterEnd3Overlay', unlocks:4,
+    again:{from:'CEL. GALVÃO',txt:'A PORTA NO FUNDO DA MINA É ASSUNTO DA COMPANHIA. NÃO VOLTE LÁ, FORASTEIRO. STOP.'},
+    bg:{sky:['#04020b','#150a35','#3a2a14','#1d1406','#0b0802'], sunA:.1, moonR:44, moonX:306, moonY:146, moonA:.95, church:false, mine:true}}
+};
+var CH_IMPL=Object.keys(CHAPTERS).length;   // capítulos implementados
+var selChapter=1, chapPicked=false, lastCard=0;
+var prevRunWave=0, lastLuaLine='';
+var LUA_VOICE={'Até amanhã. Quer dizer... até hoje.':'voz2','Você caiu mais longe dessa vez.':'voz3','Guardei seu ouro, tá?':'voz4','O sexto também tentava assim.':'voz5'};   // falas sem voz ficam só em texto
+// Maior capítulo jogável: destravado (profile.chapter) e implementado
+function availChapter(){ return Math.max(1,Math.min(profile.chapter,CH_IMPL)); }
+function updateChapterSel(){
+  var av=availChapter(); if(!chapPicked||selChapter>av) selChapter=av;
+  var c=CHAPTERS[selChapter], cl=document.getElementById('chapLine'), kk=document.getElementById('chapKick'), dots=document.getElementById('chapDots'), sub=document.getElementById('chapSub'),
+      pv=document.getElementById('chapPrev'), nx=document.getElementById('chapNext');
+  if(kk) kk.textContent='Capítulo '+selChapter;
+  if(cl) cl.textContent=c.title;
+  if(dots){ var dh=''; for(var di=1;di<=CH_IMPL;di++) dh+='<i class="'+(di===selChapter?'cur':di<=av?'on':'')+'"></i>'; dots.innerHTML=dh; }   // bolinhas: capítulo atual (dourada) e destravados
+  if(sub) sub.textContent=profile.chapter>selChapter?('✓ Concluído'+(selChapter===CH_IMPL?' · próximo capítulo em breve':' · use ▶ para o próximo')):(selChapter<CH_IMPL?lockHint(selChapter):'');
+  // Setas sempre visíveis quando há mais de um capítulo implementado; o seguinte aparece com cadeado até ser destravado
+  if(pv){ pv.hidden=CH_IMPL<2; pv.disabled=selChapter<=1; }
+  if(nx){ nx.hidden=CH_IMPL<2; nx.disabled=selChapter>=CH_IMPL; nx.textContent=selChapter>=av&&selChapter<CH_IMPL?'🔒':'▶'; }
+}
+function lockHint(ch){ return '🔒 Cap. '+(ch+1)+' libera ao derrubar '+CHAPTERS[ch].bossRef+' (investida 5)'; }
+function pickChapter(d){ var n=selChapter+d; if(n<1||n>CH_IMPL) return;
+  if(n>availChapter()){ var sub=document.getElementById('chapSub'); if(sub) sub.textContent='🔒 Capítulo '+n+' · '+CHAPTERS[n].title+' — derrube '+CHAPTERS[selChapter].bossRef+' do Cap. '+selChapter+' para liberar'; beep(160,0.08,'square',0.03); return; }
+  selChapter=n; chapPicked=true; updateChapterSel(); }
+// Eco: fantasma no ponto da última morte (só do Cap. 2 em diante); preso à área do cowboy
+function ecoStart(ch){
+  var e=profile.eco; if(ch<2||!e) return null;
+  return {x:Math.max(18,Math.min(W-18,e.x)), y:Math.max(H*0.52,Math.min(H-20,e.y))};
+}
+// Preenche o cartão de capítulo com os dados de CHAPTERS[n]
+function fillChapterCard(n){
+  var c=CHAPTERS[n], im=document.getElementById('ccImg'), art=document.getElementById('ccArt'), tx=document.getElementById('ccText');
+  function put(id,t){ var e=document.getElementById(id); if(e) e.textContent=t; }
+  put('ccKicker','Capítulo '+n); put('ccTitle',c.title); put('ccDate',c.date); put('ccQuoteTxt',c.quote.txt); put('ccQuoteBy',c.quote.by);
+  if(tx) tx.innerHTML=c.text;
+  if(art){ art.textContent=c.art; art.hidden=true; }
+  if(im){ im.hidden=false; im.alt=c.alt; im.src=c.img; }
+  chapterOverlay.scrollTop=0;
+}
+function sendTelegram(t){
+  if(!telegram||!state) return;
+  telegram.innerHTML='<b>'+(t.note?'BILHETE DA LUA (A CARVÃO)':'TELEGRAMA — '+t.from)+'</b>'+t.txt;
+  telegram.className='telegram'+(t.note?' note':'');
+  void telegram.offsetWidth; // reinicia a transição de entrada
+  telegram.className+=' show';
+  state.tgT=6000;
+  if(!sfx('telegrama',0.35,0,3)){ beep(1250,0.04,'square',0.03); setTimeout(function(){beep(1250,0.04,'square',0.03);},90); setTimeout(function(){beep(1250,0.04,'square',0.03);},180); }
+}
+function hideTelegram(){
+  if(telegram) telegram.className='telegram';
+  if(state) state.tgT=0;
+}
+function storyWave(w){
+  var c=CHAPTERS[state.chapter], t=c.tg[w];
+  if(!t) t=(w%5===0)?c.rep:c.night[(w-6)%c.night.length];
+  sendTelegram(t);
+}
+function openStory(el){ state.story=el; el.hidden=false; hideTelegram(); if(el===chapterOverlay) playVoice(CHAPTERS[state.chapter].quote.voice); }
+function closeStory(){
+  if(!state||!state.story) return;
+  state.story.hidden=true; state.story=null; last=0; stopVoice(); beep(520,0.08,'sine',0.05);
+}
+// Voltar do cartão de capítulo ao menu: a partida criada por trás do cartão é descartada (sem morte, ouro nem save)
+function backToMenu(){
+  if(!state||state.story!==chapterOverlay) return;
+  stopVoice(); chapterOverlay.hidden=true; state.story=null; state.running=false; last=0; lastCard=0;
+  if(raf){cancelAnimationFrame(raf); raf=0;}
+  hideTelegram(); startOverlay.hidden=false; startOverlay.scrollTop=0; updateChapterSel(); draw(); beep(380,0.08,'sine',0.05);
+}
+function pickLuaLine(){
+  var line, pool, i;
+  // Após reviver, a 2ª queda da mesma partida não conta como "mais longe"
+  if(prevRunWave>0 && state.wave>prevRunWave && !FB.hasRevived) line='Você caiu mais longe dessa vez.';
+  else {
+    pool=['Até amanhã. Quer dizer... até hoje.','O sol não saiu do lugar, moço. Pode levantar.','Levanta, moço. A noite nem começou ainda.',
+      state.gold>0?'Guardei seu ouro, tá?':'Não achou ouro hoje? Tudo bem. Eu espero.'];
+    // Só diz o que o jogador já sabe: o loop aparece no Cap. 2; "o sexto" só depois do fim do Cap. 2
+    if(state.chapter>=2) pool.push('Você se levanta sempre do mesmo jeito. Eu gosto.','Deita um pouco, moço. O poço fica frio de noite.');
+    if(state.chapter>=3) pool.push('Pegou as pepitas, moço? Pode deixar comigo.','A latinha tá pesada. Pesada de um jeito bom.');
+    if(profile.chapter>=3) pool.push('O sexto também tentava assim.');
+    for(i=pool.length-1;i>=0;i--) if(pool[i]===lastLuaLine) pool.splice(i,1);
+    line=pool[Math.floor(Math.random()*pool.length)];
+  }
+  lastLuaLine=line; prevRunWave=state.wave;
+  return line;
+}
 
 function levelUp(){
   state.choosing=true;
@@ -570,32 +969,127 @@ function levelUp(){
   levelOverlay.hidden=false;
 }
 
+// Relojoeira: guarda a cada 250ms o HP e as posições dos inimigos (buffer circular de 10 = 2,5s);
+// a cada ~9s o tempo volta 2s. A cura do chefe é limitada a 12% do HP máximo.
+function clockTick(dt,cb){
+  var k=state.clk, i; if(!k) return;
+  k.t+=dt; k.next-=dt;
+  if(k.t>=250){
+    k.t-=250; var sl=k.slots[k.idx%10], n=0; sl.hp=cb.hp;
+    for(i=0;i<state.enemies.length;i++){ var e=state.enemies[i]; if(e===cb||e.dead) continue; sl.e[n]=e; sl.x[n]=e.x; sl.y[n]=e.y; n++; }
+    sl.n=n; k.idx++; if(k.count<10) k.count++;
+  }
+  if(k.next<=0 && k.count>=2){
+    k.next=9000;
+    var back=Math.min(8,k.count-1), rs=k.slots[((k.idx-1-back)%10+10)%10];
+    var heal=Math.min(rs.hp-cb.hp,cb.maxHp*0.12); if(heal>0) cb.hp+=heal;
+    for(i=0;i<rs.n;i++){ var e2=rs.e[i]; if(!e2.dead){ e2.x=rs.x[i]; e2.y=rs.y[i]; } }
+    k.count=0; state.rewindFx=420; state.shake=Math.max(state.shake,5);
+    addText(W/2,230,'⟲ O TEMPO VOLTOU','#ffd98a',20);
+    if(!sfx('rebobinar',0.4,0,3)) beep(200,0.3,'sawtooth',0.06);
+  }
+}
+// Cap. 3 — Pepitas vivas: moedas de ouro no chão. Pegar dá ouro, mas o Enxame acelera e converge por 2,5s (state.pull);
+// os aliens são atraídos para elas e, se alcançarem uma, ela é devorada. No máximo 2 por vez, somem em 11s.
+function nuggetTick(dt){
+  var p=state.player, ns=state.nug, i;
+  if(state.pull>0) state.pull-=dt;
+  state.nugT-=dt;
+  if(state.nugT<=0){
+    state.nugT=7500+Math.random()*3500;
+    if(ns.length<2){
+      var gx=0, gy=0, tr=0;
+      do{ gx=36+Math.random()*(W-72); gy=H*0.56+Math.random()*(H*0.34); tr++; }while(tr<6&&Math.hypot(gx-p.x,gy-p.y)<80);
+      ns.push({x:gx,y:gy,life:11000});
+      addText(gx,gy-22,'PEPITA VIVA','#bef264',13);
+      state.parts.push({x:gx,y:gy,r:22,life:380,max:380,color:'rgba(190,242,100,.8)',ring:true});
+    }
+  }
+  for(i=ns.length-1;i>=0;i--){
+    var n=ns[i]; n.life-=dt;
+    if(Math.hypot(n.x-p.x,n.y-p.y)<p.r+14){
+      ns.splice(i,1); state.gold+=2; state.score+=15; state.pull=2500;
+      state.parts.push({x:n.x,y:n.y,r:70,life:520,max:520,color:'rgba(190,242,100,.75)',ring:true});
+      for(var pp=0;pp<8;pp++) state.parts.push({x:n.x,y:n.y,vx:(Math.random()-0.5)*170,vy:(Math.random()-0.5)*170,life:380,max:380,color:'#ffb703',r:3});
+      addText(n.x,n.y-20,'+2 OURO','#ffd23f',16); addText(n.x,n.y+2,'O ENXAME SENTIU','#bef264',12);
+      if(!sfx('estrela',0.22,0,0.5)) beep(1040,0.1,'sine',0.05);
+      continue;
+    }
+    if(n.life<=0) ns.splice(i,1);
+  }
+}
+// Escavadeira (chefe do Cap. 3): alterna entre superfície (vulnerável, avança devagar) e cavar (invulnerável).
+// Ao cavar escolhe um ponto, avisa com rachaduras e surge ali causando dano em área.
+var DRILL_UP=5500, DRILL_DIG=2400, DRILL_WARN=1200, DRILL_R=56;
+function drillBurrow(e){
+  e.ph=1; e.pt=DRILL_DIG; e.slow=0; e.poison=0; e.burn=0;
+  var p=state.player;
+  if(Math.random()<0.6){ e.tx=p.x+(Math.random()-0.5)*180; e.ty=p.y+(Math.random()-0.5)*140; } else { e.tx=40+Math.random()*(W-80); e.ty=H*0.3+Math.random()*(H*0.55); }
+  e.tx=Math.max(40,Math.min(W-40,e.tx)); e.ty=Math.max(130,Math.min(H-70,e.ty));
+  state.shake=Math.max(state.shake,4); beep(90,0.3,'sawtooth',0.05);
+}
+function drillTick(e,dt,s){
+  var p=state.player; e.pt-=dt;
+  if(e.ph===1){
+    if(e.pt<=0){   // surge no ponto avisado
+      e.x=e.tx; e.y=e.ty; e.ph=0; e.pt=DRILL_UP; e.cd=800; state.shake=Math.max(state.shake,10);
+      state.parts.push({x:e.x,y:e.y,r:DRILL_R,life:420,max:420,color:'rgba(200,160,100,.85)',ring:true});
+      for(var i=0;i<12;i++) state.parts.push({x:e.x,y:e.y,vx:(Math.random()-0.5)*230,vy:-20-Math.random()*150,life:420,max:420,color:'#8b7355',r:3});
+      if(Math.hypot(p.x-e.x,p.y-e.y)<DRILL_R+p.r){ p.hp-=20; p.hurtT=160; addText(p.x,p.y-26,'-VIDA','#e63946',15); }
+      if(!sfx('nave',0.4,0,1.5)) beep(70,0.3,'sawtooth',0.08);
+    }
+    return;
+  }
+  e.y+=e.speed*s; e.x+=Math.sin(e.wob)*14*s; if(e.cd>0) e.cd-=dt;   // cd: logo após surgir não causa o dano de contato junto com o de área
+  if(e.cd<=0&&Math.hypot(e.x-p.x,e.y-p.y)<e.r+p.r){   // encostou: dano e volta a cavar (não some como os outros chefes)
+    p.hp-=25; p.hurtT=160; state.shake=8; addText(p.x,p.y-26,'-VIDA','#e63946',15); beep(110,0.2,'sawtooth',0.08); drillBurrow(e); return;
+  }
+  if(e.pt<=0||e.y>H*0.72) drillBurrow(e);
+}
 function update(dt){
   var p=state.player, s=dt/1000;
+  if(state.storyPending>0){ state.storyPending-=dt; if(state.storyPending<=0){ state.storyPending=0; var sc=CHAPTERS[state.chapter]; openStory(document.getElementById(sc.end)); if(profile.chapter<sc.unlocks){ profile.chapter=sc.unlocks; chapPicked=false; } persistSave(); return; } }   // chapPicked=false: a próxima partida já abre no capítulo novo
   state.time+=dt; state.waveTimer+=dt;
-  if(state.waveTimer>22000){state.waveTimer=0; state.wave++; addText(W/2,120,'INVESTIDA '+state.wave,'#ffb703',22); beep(320,0.18,'sawtooth',0.06);
-    if(state.wave%5===0 && !state.bossActive){state.bossActive=true; spawnEnemy(true); addText(W/2,80,'⚠ NAVE-MÃE ⚠','#ffb703',20);} }
+  if(state.tgT>0){ state.tgT-=dt; if(state.tgT<=0) hideTelegram(); }
+  if(state.rewindFx>0) state.rewindFx-=dt;
+  if(!state.tg1 && state.time>1800){ state.tg1=true; sendTelegram(CHAPTERS[state.chapter].tg[1]); }
+  if(state.waveTimer>22000){state.waveTimer=0; state.wave++; addText(W/2,120,'INVESTIDA '+state.wave,'#ffb703',22); beep(320,0.18,'sawtooth',0.06); storyWave(state.wave);
+    if(state.wave%5===0 && !state.bossActive){state.bossActive=true; spawnEnemy(true); addText(W/2,96,CHAPTERS[state.chapter].bossAnn,'#ffb703',20); sfx('nave',0.5,0,4);} }
   var mx=0,my=0;
   if(keys.left)mx-=1; if(keys.right)mx+=1; if(keys.up)my-=1; if(keys.down)my+=1;
   if(pointer){ var dx=pointer.x-p.x, dy=pointer.y-p.y; if(Math.hypot(dx,dy)>6){mx=dx/40; my=dy/40;} }
   var len=Math.hypot(mx,my)||1; if(mx||my){mx/=Math.max(1,len);my/=Math.max(1,len);}
   p.x=Math.max(p.r+4,Math.min(W-p.r-4,p.x+mx*p.speed*s));
   p.y=Math.max(H*0.52,Math.min(H-p.r-6,p.y+my*p.speed*s));
+  p.tilt+=(mx*0.12-p.tilt)*Math.min(1,s*10); if(mx||my) p.walk+=dt*0.018; if(p.hurtT>0) p.hurtT-=dt; if(p.recoilT>0) p.recoilT-=dt;
+  var ec=state.eco;
+  if(ec && Math.hypot(ec.x-p.x,ec.y-p.y)<p.r+14){   // primeiro contato com o Eco: bônus único e ele some
+    state.eco=null; p.hp=Math.min(p.maxHp,p.hp+20);
+    for(var eg=0;eg<4;eg++) state.gems.push({x:ec.x+(Math.random()*20-10),y:ec.y+(Math.random()*20-10),vx:(Math.random()-0.5)*50,vy:20+Math.random()*30,r:5,val:1});
+    state.parts.push({x:ec.x,y:ec.y,r:34,life:420,max:420,color:'rgba(143,184,255,.7)',ring:true});
+    for(var ep=0;ep<10;ep++) state.parts.push({x:ec.x,y:ec.y,vx:(Math.random()-0.5)*160,vy:(Math.random()-0.5)*160,life:420,max:420,color:'#8fb8ff',r:3});
+    addText(ec.x,ec.y-26,'ECO DE ONTEM','#9ecbff',16);
+    if(!sfx('rebobinar',0.35,0,2.5)) beep(300,0.25,'sine',0.06);
+  }
   state.spawnTimer-=dt;
   var interval=Math.max(420,1500-state.wave*95);
   if(state.spawnTimer<=0 && !state.bossActive){state.spawnTimer=interval; var n=state.wave>=4?2:1; for(var i=0;i<n;i++) spawnEnemy(false);}
   else if(state.spawnTimer<=0){state.spawnTimer=1800; if(Math.random()<0.6) spawnEnemy(false);}
+  if(CHAPTERS[state.chapter].nuggets) nuggetTick(dt);
   for(var k in state.owned){ var o=state.owned[k]; o.timer-=dt; if(o.timer<=0){o.timer=BALL_TYPES[k].cd; fireBall(k);} }
+  var cb=state.clockBoss; if(cb&&cb.dead){ state.clockBoss=null; state.clk=null; cb=null; }
+  if(cb) clockTick(dt,cb);
   for(var bi=state.balls.length-1;bi>=0;bi--){ var b=state.balls[bi]; b.life-=dt;
     if(b.trail.length>=7){var tp=b.trail.shift(); tp.x=b.x; tp.y=b.y; b.trail.push(tp);} else b.trail.push({x:b.x,y:b.y});
-    b.x+=b.vx*s; b.y+=b.vy*s;
-    if(b.x<b.r+3){b.x=b.r+3;b.vx=Math.abs(b.vx);} if(b.x>W-b.r-3){b.x=W-b.r-3;b.vx=-Math.abs(b.vx);}
-    if(b.y<b.r+3){b.y=b.r+3;b.vy=Math.abs(b.vy);}
+    var bsc=s; if(cb){ var adx=b.x-cb.x, ady=b.y-cb.y; if(adx*adx+ady*ady<14400) bsc=s*0.55; }   // aura lenta da Relojoeira (raio 120)
+    b.x+=b.vx*bsc; b.y+=b.vy*bsc;
+    if(b.x<b.r+3){b.x=b.r+3;b.vx=Math.abs(b.vx);sfx('ricochete',0.07,170,0.3);} if(b.x>W-b.r-3){b.x=W-b.r-3;b.vx=-Math.abs(b.vx);sfx('ricochete',0.07,170,0.3);}
+    if(b.y<b.r+3){b.y=b.r+3;b.vy=Math.abs(b.vy);sfx('ricochete',0.07,170,0.3);}
     if(b.y>H-b.r-2){
-      if(Math.abs(b.x-p.x)<44 && Math.abs(b.y-p.y)<30){ b.vy=-Math.abs(b.vy); b.y=p.y-20; }
+      if(Math.abs(b.x-p.x)<44 && Math.abs(b.y-p.y)<30){ b.vy=-Math.abs(b.vy); b.y=p.y-20; sfx('ricochete',0.07,170,0.3); }
       else { b.y=H-b.r-2; b.vy=-Math.abs(b.vy); }
     }
-    for(var ei=0;ei<state.enemies.length;ei++){ var e=state.enemies[ei]; if(e.dead) continue;
+    for(var ei=0;ei<state.enemies.length;ei++){ var e=state.enemies[ei]; if(e.dead||e.ph===1) continue;   // ph===1: Escavadeira cavando (as balas passam)
       if(Math.hypot(b.x-e.x,b.y-e.y)<b.r+e.r){
         damageEnemy(e,b.dmg,b.x,b.y);
         if(b.type==='fire'){e.burn=2000; explode(b.x,b.y,52,b.dmg*0.5);}
@@ -608,7 +1102,7 @@ function update(dt){
         }
         if(b.pierce>0){b.pierce--;} else {
           var nx=(b.x-e.x)/(b.r+e.r), ny=(b.y-e.y)/(b.r+e.r); var dot=b.vx*nx+b.vy*ny;
-          b.vx-=2*dot*nx; b.vy-=2*dot*ny; b.x+=nx*4; b.y+=ny*4;
+          b.vx-=2*dot*nx; b.vy-=2*dot*ny; b.x+=nx*4; b.y+=ny*4; sfx('ricochete',0.07,170,0.3);
         }
         break;
       }
@@ -620,21 +1114,31 @@ function update(dt){
     en.wob+=dt*0.005; en.hitFlash=Math.max(0,en.hitFlash-dt);
     if(en.poison>0){en.poison-=dt; en.poisonTick-=dt; if(en.poisonTick<=0){en.poisonTick=500; en.hp-=4; if(en.hp<=0){killEnemy(en); continue;}}}
     if(en.burn>0){en.burn-=dt; if(Math.random()<0.06) state.parts.push({x:en.x+(Math.random()*16-8),y:en.y-8,vx:0,vy:-50,life:300,max:300,color:'#ff6b1a',r:3});}
-    var spd=en.speed*(en.slow>0?0.45:1); en.slow=Math.max(0,en.slow-dt);
+    if(en.type==='drill'){ drillTick(en,dt,s); if(p.hp<=0){gameOver(); return;} continue; }
+    var spd=en.speed*(en.slow>0?0.45:1)*(state.pull>0&&!isBoss(en)?1.4:1); en.slow=Math.max(0,en.slow-dt);   // pull: o Enxame acelera após pegar uma pepita
     en.y+=spd*s; en.x+=Math.sin(en.wob)*(en.type==='bat'?22:6)*s;
+    if(state.pull>0&&!isBoss(en)) en.x+=Math.max(-50,Math.min(50,(p.x-en.x)*2))*s;
+    if(state.nug.length&&!isBoss(en)){   // Pepitas vivas atraem os aliens; se um alcança a pepita, ela é devorada
+      var ngT=null, ngD=1e9;
+      for(var ngI=0;ngI<state.nug.length;ngI++){ var ngC=state.nug[ngI], ngX=Math.abs(ngC.x-en.x); if(ngC.y>en.y-6&&ngX<ngD){ngD=ngX;ngT=ngC;} }
+      if(ngT){ en.x+=Math.max(-40,Math.min(40,(ngT.x-en.x)*1.5))*s;
+        if(Math.hypot(ngT.x-en.x,ngT.y-en.y)<en.r+10){ state.nug.splice(state.nug.indexOf(ngT),1); addText(ngT.x,ngT.y-18,'PEPITA DEVORADA','#e63946',13); beep(130,0.15,'sawtooth',0.05); }
+      }
+    }
     if(Math.hypot(en.x-p.x,en.y-p.y)<en.r+p.r){
-      p.hp-= en.type==='boss'?30:12; state.shake=8; en.dead=true; state.enemies.splice(i,1);
+      p.hp-= isBoss(en)?30:12; p.hurtT=160; state.shake=8;
+      if(isBoss(en)) bossRecoil(en); else { en.dead=true; state.enemies.splice(i,1); }   // chefe não some ao encostar: causa o dano e volta ao topo (bossActive só cai ao matá-lo)
       beep(110,0.2,'sawtooth',0.08); addText(p.x,p.y-26,'-VIDA','#e63946',15);
       if(p.hp<=0){gameOver(); return;}
       continue;
     }
-    if(en.y>H+40){ p.hp-=8; state.enemies.splice(i,1); if(p.hp<=0){gameOver(); return;} }
+    if(en.y>H+40){ p.hp-=8; p.hurtT=160; if(isBoss(en)) bossRecoil(en); else state.enemies.splice(i,1); if(p.hp<=0){gameOver(); return;} }
   }
   for(var g=state.gems.length-1;g>=0;g--){ var gm=state.gems[g];
     var d=Math.hypot(gm.x-p.x,gm.y-p.y);
     if(d<p.magnet){gm.x+=(p.x-gm.x)*s*7; gm.y+=(p.y-gm.y)*s*7;}
     else {gm.x+=gm.vx*s; gm.y+=gm.vy*s; gm.vy*=0.98;}
-    if(d<24){ state.gems.splice(g,1); state.xp+=gm.val; state.score+=2; beep(980,0.04,'sine',0.03);
+    if(d<24){ state.gems.splice(g,1); state.xp+=gm.val; state.score+=2; if(!sfx('estrela',0.1,60,0.3)) beep(980,0.04,'sine',0.03);
       if(state.xp>=state.xpNext){state.xp-=state.xpNext; state.level++; state.xpNext=Math.round(state.xpNext*1.45)+3; levelUp();}
     }
   }
@@ -654,15 +1158,19 @@ function update(dt){
 function gameOver(){
   state.over=true; state.running=false;
   var newRecord=best>profile.best;
-  saveNow();
-  document.getElementById('finalStats').innerHTML='🏆 Pontos: <b>'+state.score+'</b> &nbsp;•&nbsp; 🌅 Investidas: <b>'+state.wave+'</b> &nbsp;•&nbsp; 👽 Aliens abatidos: <b>'+state.kills+'</b> &nbsp;•&nbsp; ⭐ Nível: <b>'+state.level+'</b><br>🪙 Ouro saqueado: <b>'+state.gold+'</b> &nbsp;•&nbsp; 💰 Cofre: <b>'+profile.gold+' ouro</b><br>'+(newRecord?'🎉 <b style="color:#ffd23f">Novo recorde: '+profile.best+' pontos!</b> — salvo na sua conta.':'🏆 Recorde: <b>'+profile.best+' pontos</b> — salvo na sua conta.');
+  profile.eco={x:Math.round(state.player.x),y:Math.round(state.player.y),c:state.chapter};   // Eco da próxima partida
+  saveNow(true);
+  document.getElementById('finalStats').innerHTML='🏆 Pontos: <b>'+state.score+'</b> &nbsp;•&nbsp; 🌅 Investidas: <b>'+state.wave+'</b> &nbsp;•&nbsp; 👽 Aliens abatidos: <b>'+state.kills+'</b> &nbsp;•&nbsp; ⭐ Nível: <b>'+state.level+'</b><br>🪙 Ouro saqueado: <b>'+state.gold+'</b> &nbsp;•&nbsp; 💰 Cofre (latinha da Lua): <b>'+profile.gold+' ouro</b><br>'+(newRecord?'🎉 <b style="color:#ffd23f">Novo recorde: '+profile.best+' pontos!</b> — salvo na sua conta.':'🏆 Recorde: <b>'+profile.best+' pontos</b> — salvo na sua conta.');
   var rb=document.getElementById('reviveBtn'); if(rb){ rb.disabled=FB.hasRevived; rb.style.opacity=FB.hasRevived?'.5':'1'; if(FB.hasRevived) rb.querySelector('b').textContent='Reviver já usado nesta partida'; }
+  var ll=document.getElementById('luaLine'), lua=pickLuaLine(); if(ll) ll.textContent='“'+lua+'”';
+  playVoice(LUA_VOICE[lua]);
+  hideTelegram();
   overOverlay.hidden=false; beep(90,0.5,'sawtooth',0.08);
 }
 function shareGame(){
   var statusEl=document.getElementById('shareStatus');
   function setShareStatus(msg){ if(statusEl) statusEl.textContent=msg; }
-  var shareText='Fiz '+state.score+' pontos, cheguei na investida '+state.wave+' e abati '+state.kills+' aliens em Cowboy x Aliens! 🤠👽 Consegue sobreviver mais que eu no cânion?';
+  var shareText='TELEGRAMA DE SANTA CINZA: fiz '+state.score+' pontos e segurei até a investida '+state.wave+' em 1887. A menina disse que eu voltaria. 🤠🌕 Consegue durar mais que eu no cânion?';
   // Caminho oficial dentro do Facebook/Messenger — FBInstant.shareAsync
   if(FB.ready && typeof FBInstant!=='undefined' && FBInstant.shareAsync){
     var img=null;
@@ -695,39 +1203,74 @@ function revivePlayer(){
   showRewardedVideo(function(){
     FB.hasRevived=true;
     state.player.hp=Math.ceil(state.player.maxHp*0.5);
-    state.enemies=state.enemies.filter(function(e){return e.y<180;});
+    state.enemies=state.enemies.filter(function(e){return e.y<180||isBoss(e);});   // chefes ficam (senão bossActive trava a partida); Batedora/Relojoeira baixos voltam ao topo
+    for(var ri=0;ri<state.enemies.length;ri++){ var re=state.enemies[ri]; if((re.type==='boss'||re.type==='clock')&&re.y>=180) bossRecoil(re); }
     state.over=false; state.running=true; overOverlay.hidden=true;
     last=0; if(raf)cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); draw();
-    addText(W/2,150,'REVIVEU! +50% VIDA','#22c55e',20); updateHUD(); beep(760,0.15,'sine',0.07);
+    sfx('rebobinar',0.4,0,3); addText(W/2,150,'REVIVEU! +50% VIDA','#22c55e',20); addText(W/2,176,'A TEIMOSA NÃO DEIXOU VOCÊ IR','#ffd23f',14); updateHUD(); beep(760,0.15,'sine',0.07);
   });
 }
 
 // ---- Cache de render: fundo estático e halos (evita gradientes e shadowBlur por frame) ----
-var BG_PAD=12, bgCache=null, glowCache={}, DASH_MAGNET=[4,5];
+var BG_PAD=12, bgCache=null, bgCh=0, glowCache={}, DASH_MAGNET=[4,5], DASH_AURA=[6,8], DASH_NONE=[];
 // Fundo inteiro (céu, estrelas, sol, mesas, chão, cactos, linha do xerife) pré-renderizado uma vez.
 // O offscreen tem margem de BG_PAD em cada lado para cobrir o deslocamento do screen shake.
-function buildBackground(){
+function buildBackground(chn){
+  var B=CHAPTERS[chn||1].bg;
   var cv=document.createElement('canvas'); cv.width=W+BG_PAD*2; cv.height=H+BG_PAD*2;
   var c=cv.getContext('2d'); if(!c) return null;
   c.translate(BG_PAD,BG_PAD);
   // Sunset canyon sky
   var grad=c.createLinearGradient(0,0,0,H);
-  grad.addColorStop(0,'#150a2e'); grad.addColorStop(0.28,'#5b21b6'); grad.addColorStop(0.48,'#9a3412'); grad.addColorStop(0.60,'#431407'); grad.addColorStop(1,'#1c0a02');
+  grad.addColorStop(0,B.sky[0]); grad.addColorStop(0.28,B.sky[1]); grad.addColorStop(0.48,B.sky[2]); grad.addColorStop(0.60,B.sky[3]); grad.addColorStop(1,B.sky[4]);
   c.fillStyle=grad; c.fillRect(-12,-12,W+24,H+24);
   // stars
   c.fillStyle='rgba(255,255,255,.75)';
   var stars=[[30,28],[90,60],[150,22],[230,44],[310,26],[380,64],[60,110],[350,110],[200,80],[120,140]];
   stars.forEach(function(st){c.fillRect(st[0],st[1],2,2);});
+  // lua: cresce a cada capítulo (pista visual: é a nave-mãe se aproximando)
+  var mg=c.createRadialGradient(B.moonX,B.moonY,B.moonR*0.8,B.moonX,B.moonY,B.moonR*2.6); mg.addColorStop(0,'rgba(240,232,208,'+(B.moonA*0.35)+')'); mg.addColorStop(1,'rgba(240,232,208,0)');
+  c.fillStyle=mg; c.beginPath(); c.arc(B.moonX,B.moonY,B.moonR*2.6,0,6.29); c.fill();
+  c.globalAlpha=B.moonA; c.fillStyle='#ece4cc'; c.beginPath(); c.arc(B.moonX,B.moonY,B.moonR,0,6.29); c.fill();
+  c.fillStyle='rgba(120,108,90,.35)'; c.beginPath(); c.arc(B.moonX-B.moonR*0.3,B.moonY-B.moonR*0.2,B.moonR*0.22,0,6.29); c.arc(B.moonX+B.moonR*0.35,B.moonY+B.moonR*0.3,B.moonR*0.16,0,6.29); c.arc(B.moonX+B.moonR*0.1,B.moonY-B.moonR*0.5,B.moonR*0.12,0,6.29); c.fill();
+  c.globalAlpha=1;
   // sun low on horizon
-  var sg=c.createRadialGradient(W/2,300,10,W/2,300,120); sg.addColorStop(0,'rgba(255,210,63,.5)'); sg.addColorStop(1,'rgba(255,122,24,0)');
+  var sg=c.createRadialGradient(W/2,300,10,W/2,300,120); sg.addColorStop(0,'rgba(255,210,63,'+B.sunA+')'); sg.addColorStop(1,'rgba(255,122,24,0)');
   c.fillStyle=sg; c.beginPath(); c.arc(W/2,300,120,0,6.29); c.fill();
-  c.fillStyle='#fb8500'; c.beginPath(); c.arc(W/2,306,44,0,6.29); c.fill();
-  c.fillStyle='#ffd23f'; c.beginPath(); c.arc(W/2,306,32,0,6.29); c.fill();
+  if(!B.mine){ c.fillStyle='#fb8500'; c.beginPath(); c.arc(W/2,306,44,0,6.29); c.fill();
+  c.fillStyle='#ffd23f'; c.beginPath(); c.arc(W/2,306,32,0,6.29); c.fill(); }
   // mesas silhouettes
   c.fillStyle='rgba(20,7,2,.88)';
   c.fillRect(-12,238,118,92); c.fillRect(6,222,78,20);
   c.fillRect(314,226,118,104); c.fillRect(332,210,80,20);
   c.fillRect(-12,318,W+24,14);
+  if(B.church){   // Cap. 2: a igreja (torre com cruz) e o poço, em silhueta
+    c.fillStyle='rgba(12,4,2,.96)';
+    c.fillRect(122,296,40,24); c.beginPath(); c.moveTo(118,296); c.lineTo(142,278); c.lineTo(166,296); c.fill();
+    c.fillRect(108,262,16,58); c.beginPath(); c.moveTo(106,262); c.lineTo(116,238); c.lineTo(126,262); c.fill();
+    c.fillRect(115,220,2,19); c.fillRect(110,226,12,2);
+    c.fillStyle='#fb8500'; c.fillRect(112,272,4,8); c.fillRect(134,303,4,9); c.fillRect(148,303,4,9);
+    c.fillStyle='rgba(12,4,2,.96)';
+    c.fillRect(266,294,3,26); c.fillRect(287,294,3,26); c.fillRect(264,291,28,3);
+    c.beginPath(); c.moveTo(261,292); c.lineTo(277,279); c.lineTo(293,292); c.fill();
+    c.fillRect(263,312,28,8); c.fillRect(275,294,2,12); c.fillRect(273,305,6,5);
+  }
+  if(B.mine){   // Cap. 3: boca da mina com brilho verde do ouro, moldura de madeira, veios nas rochas e trilhos
+    var mg2=c.createRadialGradient(W/2,306,6,W/2,306,125); mg2.addColorStop(0,'rgba(190,255,110,.55)'); mg2.addColorStop(1,'rgba(60,160,40,0)');
+    c.fillStyle=mg2; c.beginPath(); c.arc(W/2,306,125,0,6.29); c.fill();
+    var ar=c.createRadialGradient(W/2,322,4,W/2,322,56); ar.addColorStop(0,'#c8ff7a'); ar.addColorStop(0.45,'#3f8f2a'); ar.addColorStop(1,'#0a1405');
+    c.fillStyle=ar; c.beginPath(); c.moveTo(W/2-46,332); c.lineTo(W/2-46,300); c.quadraticCurveTo(W/2,262,W/2+46,300); c.lineTo(W/2+46,332); c.fill();
+    c.fillStyle='#3d2010'; c.fillRect(W/2-54,290,10,42); c.fillRect(W/2+44,290,10,42); c.fillRect(W/2-58,280,116,9);
+    c.strokeStyle='rgba(163,230,53,.85)'; c.lineWidth=2; c.lineCap='round'; c.beginPath();
+    c.moveTo(12,252); c.lineTo(30,268); c.lineTo(24,290); c.lineTo(46,310); c.moveTo(30,268); c.lineTo(54,274);
+    c.moveTo(398,238); c.lineTo(378,262); c.lineTo(388,286); c.lineTo(362,312); c.moveTo(378,262); c.lineTo(354,258);
+    c.moveTo(W/2-100,330); c.lineTo(W/2-84,316); c.moveTo(W/2+100,330); c.lineTo(W/2+84,318);
+    c.stroke(); c.lineCap='butt';
+    c.strokeStyle='rgba(120,90,50,.38)'; c.lineWidth=3; c.beginPath();
+    c.moveTo(W/2-12,336); c.lineTo(W/2-60,H); c.moveTo(W/2+12,336); c.lineTo(W/2+60,H);
+    for(var ty=356;ty<H;ty+=34){ var thw=12+(ty-336)*0.16; c.moveTo(W/2-thw-9,ty); c.lineTo(W/2+thw+9,ty); }
+    c.stroke();
+  }
   // desert ground texture
   c.strokeStyle='rgba(255,183,3,0.07)'; c.lineWidth=1;
   for(var y=340;y<H;y+=30){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
@@ -762,17 +1305,36 @@ function glowSprite(color,r,blur){
   g={cv:cv,o:ext}; glowCache[key]=g; return g;
 }
 function drawGlow(color,r,blur,x,y){ var g=glowSprite(color,r,blur); ctx.drawImage(g.cv,x-g.o,y-g.o); }
+// Sprite do Forasteiro (assets/img/forasteiro-sprite.png): reduzido uma vez em 3 variantes (normal, flash de dano, Eco). Sem o arquivo, vale o desenho em primitivas.
+var SPR=50, cowboySpr=null, cowboyImg=new Image(), reduceMotion=false;
+try{ reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+function sprMk(){ var cv=document.createElement('canvas'); cv.width=SPR; cv.height=SPR; var c=cv.getContext('2d'); c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high'; c.drawImage(cowboyImg,0,0,SPR,SPR); return cv; }
+function sprTint(col,a){ var cv=sprMk(), c=cv.getContext('2d'); c.globalCompositeOperation='source-atop'; c.globalAlpha=a; c.fillStyle=col; c.fillRect(0,0,SPR,SPR); return cv; }
+cowboyImg.onload=function(){ try{
+  cowboySpr={n:sprMk(),f:sprTint('#fff',1),e:sprTint('#8fb8ff',0.6)};
+}catch(e){ cowboySpr=null; }
+  if(state && !state.running) draw(); };
+cowboyImg.onerror=function(){};
+cowboyImg.src='assets/img/forasteiro-sprite.png';
 
 function draw(){
   ctx.save();
   if(state.shake) ctx.translate((Math.random()-0.5)*state.shake,(Math.random()-0.5)*state.shake);
-  if(!bgCache) bgCache=buildBackground();
+  if(!bgCache||bgCh!==state.chapter){ bgCache=buildBackground(state.chapter); bgCh=state.chapter; }
   if(bgCache) ctx.drawImage(bgCache,-BG_PAD,-BG_PAD);
   // XP stars (gems) as sheriff stars
   if(state.gems.length){ ctx.fillStyle='#ffb703'; ctx.font='13px serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; }
   for(var gi=0;gi<state.gems.length;gi++){ var g=state.gems[gi];
     drawGlow('#ffb703',4,12,g.x,g.y); ctx.fillText('★',g.x,g.y+1); }
   ctx.textBaseline='alphabetic';
+  // Pepitas vivas (Cap. 3): moeda de ouro com halo verde; pisca nos últimos 3s antes de sumir
+  for(var ni=0;ni<state.nug.length;ni++){ var ng=state.nug[ni], nr=8+(reduceMotion?0:Math.sin(state.time/160)*1.2);
+    ctx.globalAlpha=ng.life<3000&&((ng.life/150)|0)%2?0.35:1;
+    drawGlow('#a3e635',9,16,ng.x,ng.y);
+    ctx.fillStyle='#ffb703'; ctx.beginPath(); ctx.arc(ng.x,ng.y,nr,0,6.29); ctx.fill();
+    ctx.strokeStyle='#bef264'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(ng.x,ng.y,nr+2.5,0,6.29); ctx.stroke();
+    ctx.fillStyle='#ffe58a'; ctx.beginPath(); ctx.arc(ng.x-1.5,ng.y-1.5,nr*0.5,0,6.29); ctx.fill(); }
+  ctx.globalAlpha=1;
   // lasers
   state.lasers.forEach(function(l){ctx.strokeStyle='rgba(250,204,21,.95)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(l.x1,l.y1);ctx.lineTo(l.x2,l.y2);ctx.stroke();});
   // enemies = aliens
@@ -785,6 +1347,54 @@ function draw(){
       ctx.fillStyle=e.hitFlash>0?'#fff':'#a3e635'; ctx.beginPath(); ctx.ellipse(0,-8,19,12,0,3.14,6.29); ctx.fill();
       ctx.shadowBlur=0; ctx.fillStyle='#111827'; ctx.beginPath(); ctx.arc(0,-9,5,0,6.29); ctx.fill();
       ctx.fillStyle='#74ff5e'; for(var lx=-24;lx<=24;lx+=16){ctx.beginPath();ctx.arc(lx,5,2.6,0,6.29);ctx.fill();}
+    } else if(e.type==='clock'){
+      // Relojoeira: mostrador de relógio com ponteiros girando; aura lenta tracejada (raio 120)
+      ctx.strokeStyle='rgba(255,217,138,.35)'; ctx.lineWidth=1.5; ctx.setLineDash(DASH_AURA); ctx.beginPath(); ctx.arc(0,0,120,0,6.29); ctx.stroke(); ctx.setLineDash(DASH_NONE);
+      drawGlow('#f59e0b',30,16,0,0);
+      ctx.fillStyle=e.hitFlash>0?'#fff':'#6b5a3a'; ctx.beginPath(); ctx.ellipse(0,20,44,9,0,0,6.29); ctx.fill();
+      ctx.fillStyle=e.hitFlash>0?'#fff':'#c9a45c'; ctx.beginPath(); ctx.arc(0,-2,34,0,6.29); ctx.fill();
+      ctx.fillStyle='#f4ead0'; ctx.beginPath(); ctx.arc(0,-2,28,0,6.29); ctx.fill();
+      ctx.strokeStyle='#3a2a10'; ctx.lineWidth=2; ctx.beginPath();
+      for(var ci=0;ci<12;ci++){ var ca=ci*0.5236; ctx.moveTo(Math.cos(ca)*23,-2+Math.sin(ca)*23); ctx.lineTo(Math.cos(ca)*27,-2+Math.sin(ca)*27); }
+      ctx.stroke();
+      var ha=state.time/5000, ma=-state.time/700;
+      ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(0,-2); ctx.lineTo(Math.cos(ha)*14,-2+Math.sin(ha)*14); ctx.stroke();
+      ctx.lineWidth=2; ctx.strokeStyle='#7c2d12'; ctx.beginPath(); ctx.moveTo(0,-2); ctx.lineTo(Math.cos(ma)*22,-2+Math.sin(ma)*22); ctx.stroke();
+      ctx.fillStyle='#3a2a10'; ctx.beginPath(); ctx.arc(0,-2,3,0,6.29); ctx.fill();
+      ctx.fillStyle='#fbbf24'; for(var cx2=-30;cx2<=30;cx2+=15){ ctx.beginPath(); ctx.arc(cx2,20,2.2,0,6.29); ctx.fill(); }
+    } else if(e.type==='drill'){
+      if(e.ph===1){
+        // cavando: só o aviso no ponto onde vai surgir (rachaduras + anel de dano, que acende no último segundo)
+        var wx=e.tx-e.x, wy=e.ty-e.y, hot=e.pt<DRILL_WARN;
+        ctx.setLineDash(DASH_AURA); ctx.lineWidth=hot?3:2; ctx.strokeStyle=hot?(((e.pt/110)|0)%2?'rgba(255,90,40,.95)':'rgba(255,175,60,.9)'):'rgba(200,160,100,.5)';
+        ctx.fillStyle=hot?'rgba(120,70,30,.38)':'rgba(120,80,40,.2)';
+        ctx.beginPath(); ctx.arc(wx,wy,DRILL_R,0,6.29); ctx.fill(); ctx.stroke(); ctx.setLineDash(DASH_NONE);
+        ctx.strokeStyle='rgba(25,12,4,.9)'; ctx.lineWidth=2; ctx.beginPath();
+        for(var ri=0;ri<6;ri++){ var ra=ri*1.047+0.3, rl=1+(ri%2)*0.5; ctx.moveTo(wx+Math.cos(ra)*8,wy+Math.sin(ra)*5); ctx.lineTo(wx+Math.cos(ra)*30*rl,wy+Math.sin(ra)*18*rl); }
+        ctx.stroke();
+      } else {
+        // Escavadeira: verme-máquina com segmentos blindados, olho verde e broca
+        var sw=reduceMotion?0:Math.sin(state.time/90)*2, fl=e.hitFlash>0;
+        ctx.fillStyle=fl?'#fff':'#5b4d33'; ctx.beginPath(); ctx.arc(sw,-50,13,0,6.29); ctx.fill();
+        ctx.fillStyle=fl?'#fff':'#6b5a3a'; ctx.beginPath(); ctx.arc(-sw,-32,17,0,6.29); ctx.fill();
+        drawGlow('#a3e635',26,14,0,0);
+        ctx.fillStyle=fl?'#fff':'#8a7a58'; ctx.beginPath(); ctx.arc(0,-2,30,0,6.29); ctx.fill();
+        ctx.strokeStyle='#a3e635'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-22,-12); ctx.lineTo(-10,-20); ctx.lineTo(-4,-14); ctx.moveTo(22,-8); ctx.lineTo(12,-18); ctx.stroke();
+        ctx.fillStyle='#d1d5db'; ctx.beginPath(); ctx.moveTo(-17,22); ctx.lineTo(17,22); ctx.lineTo(0,56); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle='#6b7280'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-10,28); ctx.lineTo(8,34); ctx.moveTo(-6,38); ctx.lineTo(5,43); ctx.stroke();
+        ctx.fillStyle='#0a1a05'; ctx.beginPath(); ctx.arc(0,-6,9,0,6.29); ctx.fill();
+        ctx.fillStyle='#bef264'; ctx.beginPath(); ctx.arc(0,-6,5,0,6.29); ctx.fill();
+        ctx.fillStyle='#111'; ctx.beginPath(); ctx.arc(0,-6,2,0,6.29); ctx.fill();
+      }
+    } else if(e.type==='miner'){
+      // Mineiro Esverdeado: humano infectado, chapéu de mina, olhos verdes brilhando e picareta
+      var mf=e.hitFlash>0;
+      drawGlow('#86efac',Math.round(e.r*0.8),12,0,1);
+      ctx.fillStyle=mf?'#fff':'#5f7f3a'; ctx.beginPath(); ctx.ellipse(0,3,e.r*0.78,e.r*1.0,0,0,6.29); ctx.fill();
+      ctx.fillStyle=mf?'#fff':'#a7c47a'; ctx.beginPath(); ctx.arc(0,-4,e.r*0.5,0,6.29); ctx.fill();
+      ctx.fillStyle=mf?'#fff':'#4a2e12'; ctx.fillRect(-e.r*0.85,-e.r*0.62,e.r*1.7,3); ctx.beginPath(); ctx.ellipse(0,-e.r*0.62,e.r*0.5,e.r*0.36,0,3.14,6.29); ctx.fill();
+      ctx.fillStyle='#d9ff70'; ctx.beginPath(); ctx.arc(-4,-4,2.2,0,6.29); ctx.arc(4,-4,2.2,0,6.29); ctx.fill();
+      ctx.strokeStyle='#9ca3af'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(e.r*0.7,e.r*0.7); ctx.lineTo(e.r*1.05,-e.r*0.65); ctx.moveTo(e.r*1.05-7,-e.r*0.65); ctx.lineTo(e.r*1.05+7,-e.r*0.65); ctx.stroke();
     } else if(e.type==='bat'){
       // drone alien
       drawGlow(e.color,Math.round(e.r*0.9),12,0,0); ctx.fillStyle=e.hitFlash>0?'#fff':e.color;
@@ -807,9 +1417,9 @@ function draw(){
     if(e.slow>0){ctx.strokeStyle='#7dd3fc';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,e.r+4,0,6.29);ctx.stroke();}
     if(e.poison>0){ctx.fillStyle='rgba(163,230,53,.32)';ctx.beginPath();ctx.arc(0,0,e.r+3,0,6.29);ctx.fill();}
     ctx.restore();
-    var w=e.type==='boss'?W-40:e.r*2, bx=e.type==='boss'?20:e.x-e.r, by=e.type==='boss'?12:e.y-e.r-13;
+    var ib=isBoss(e), w=ib?W-40:e.r*2, bx=ib?20:e.x-e.r, by=ib?12:e.y-e.r-13;
     ctx.fillStyle='#000a'; ctx.fillRect(bx,by,w,5);
-    ctx.fillStyle=e.type==='boss'?'#ffb703':'#74ff5e'; ctx.fillRect(bx,by,w*Math.max(0,e.hp/e.maxHp),5);
+    ctx.fillStyle=ib?'#ffb703':'#74ff5e'; ctx.fillRect(bx,by,w*Math.max(0,e.hp/e.maxHp),5);
   });
   // bullets / balls
   state.balls.forEach(function(b){
@@ -825,9 +1435,28 @@ function draw(){
     if(pt.ring){ctx.strokeStyle=pt.color;ctx.globalAlpha=a;ctx.lineWidth=3;ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r*(1.4-a*0.4),0,6.29);ctx.stroke();ctx.globalAlpha=1;}
     else {ctx.globalAlpha=a;ctx.fillStyle=pt.color;ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,6.29);ctx.fill();ctx.globalAlpha=1;}
   });
+  // Eco: silhueta azulada e translúcida do Forasteiro no ponto da última morte
+  var ec=state.eco;
+  if(ec){
+    ctx.save(); ctx.translate(ec.x+Math.sin(state.time/400)*2,ec.y+Math.sin(state.time/260)*3); ctx.globalAlpha=0.32+0.1*Math.sin(state.time/180);
+    if(cowboySpr) ctx.drawImage(cowboySpr.e,-SPR/2,-SPR/2); else {
+    ctx.fillStyle='#8fb8ff'; ctx.beginPath(); ctx.arc(0,0,14,0,6.29); ctx.fill();
+    ctx.fillStyle='#d6e6ff'; ctx.beginPath(); ctx.arc(0,2,8.5,0,6.29); ctx.fill();
+    ctx.fillStyle='#6f93d6'; ctx.fillRect(-13,-8,26,4); ctx.beginPath(); ctx.ellipse(0,-9,8,5,0,3.14,6.29); ctx.fill();
+    ctx.fillStyle='#5b7fd0'; ctx.fillRect(-8,6,16,4); }
+    ctx.restore();
+  }
   // player cowboy
   var p=state.player;
   ctx.save(); ctx.translate(p.x,p.y);
+  if(cowboySpr){   // sprite do Forasteiro (sem sombra, por regra da história); anel do ímã fica fora da inclinação/bob
+    var rm=reduceMotion; ctx.save(); ctx.translate(0,rm?0:Math.sin(p.walk)*1.5+(p.recoilT>0?1.5:0)); if(!rm) ctx.rotate(p.tilt);
+    drawGlow('#ffb703',p.r,14,0,0);
+    ctx.drawImage(p.hurtT>0 && ((p.hurtT/40)|0)%2 ? cowboySpr.f : cowboySpr.n,-SPR/2,-SPR/2);
+    if(p.recoilT>0){ drawGlow('#74ff5e',3,10,17,-23); ctx.fillStyle='#ffd23f'; ctx.beginPath(); ctx.arc(17,-23,2,0,6.29); ctx.fill(); }
+    ctx.restore();
+    ctx.strokeStyle='rgba(255,183,3,.55)'; ctx.setLineDash(DASH_MAGNET); ctx.beginPath(); ctx.arc(0,0,p.magnet*0.28,0,6.29); ctx.stroke(); ctx.restore();
+  } else {
   ctx.fillStyle='#8a5a2b'; drawGlow('#ffb703',p.r,14,0,0);
   ctx.beginPath(); ctx.arc(0,0,p.r,0,6.29); ctx.fill();
   ctx.fillStyle='#f5d7a1'; ctx.beginPath(); ctx.arc(0,2,8.5,0,6.29); ctx.fill();
@@ -838,37 +1467,43 @@ function draw(){
   // eyes + bandana
   ctx.fillStyle='#111'; ctx.beginPath(); ctx.arc(-3,1,1.4,0,6.29); ctx.arc(3,1,1.4,0,6.29); ctx.fill();
   ctx.fillStyle='#d62828'; ctx.fillRect(-8,6,16,4);
-  ctx.strokeStyle='rgba(255,183,3,.55)'; ctx.setLineDash(DASH_MAGNET); ctx.beginPath(); ctx.arc(0,0,p.magnet*0.28,0,6.29); ctx.stroke(); ctx.restore();
+  ctx.strokeStyle='rgba(255,183,3,.55)'; ctx.setLineDash(DASH_MAGNET); ctx.beginPath(); ctx.arc(0,0,p.magnet*0.28,0,6.29); ctx.stroke(); ctx.restore(); }
   // floating texts
   state.texts.forEach(function(t){ctx.globalAlpha=Math.min(1,t.life/400);ctx.fillStyle=t.color;ctx.font='700 '+(t.size||12)+'px Oswald, system-ui';ctx.textAlign='center';ctx.fillText(t.txt,t.x,t.y);ctx.globalAlpha=1;});
+  if(state.rewindFx>0){ ctx.globalAlpha=state.rewindFx/420*0.4; ctx.fillStyle='#c49650'; ctx.fillRect(0,0,W,H); ctx.globalAlpha=1; }   // flash sépia do rebobinar
   ctx.restore();
 }
 function loop(ts){
   if(!state.running) return;
   var dt=Math.min(50,ts-(last||ts)); last=ts;
-  if(!state.paused && !state.choosing && !state.over) update(dt);
+  if(!state.paused && !state.choosing && !state.over && !state.story) update(dt);
   draw();
   raf=requestAnimationFrame(loop);
 }
-function startGame(){
+function startGame(showCard){
+  stopVoice(); if(showCard!==true) sfx('rebobinar',0.4,0,3);   // jogar de novo = a noite volta
   saveNow();
   // Intersticial só ENTRE partidas (nunca na 1ª abertura) e respeitando 30s
   if(state && state.kills>0) showInterstitial('novo jogo após partida');
   FB.hasRevived=false;
   reset(); state.running=true;
   startOverlay.hidden=true; overOverlay.hidden=true; levelOverlay.hidden=true; pauseOverlay.hidden=true;
+  chapterOverlay.hidden=true; chapterEndOverlay.hidden=true; chapterEnd2Overlay.hidden=true; chapterEnd3Overlay.hidden=true; hideTelegram();
   var ao=document.getElementById('adOverlay'); if(ao) ao.hidden=true;
+  if(showCard===true||selChapter!==lastCard){ lastCard=selChapter; fillChapterCard(state.chapter); openStory(chapterOverlay); }   // cartão: pelo menu ou ao mudar de capítulo
   last=0; if(raf)cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); draw();
   beep(520,0.1,'sine',0.06);
 }
 function setPause(v){
-  if(!state.running||state.over) return;
+  if(!state.running||state.over||state.story) return;
   state.paused=v; pauseOverlay.hidden=!v;
   document.getElementById('pauseBtn').textContent=v?'▶ Continuar':'⏸ Pausar';
 }
 
 window.addEventListener('keydown',function(e){
   var k=e.key.toLowerCase();
+  if(k==='escape'&&state&&state.story===chapterOverlay){ backToMenu(); e.preventDefault(); return; }
+  if(state&&state.story&&(k==='enter'||k===' ')){ if(!e.repeat) closeStory(); e.preventDefault(); return; }
   if(k==='arrowleft'||k==='a')keys.left=true; if(k==='arrowright'||k==='d')keys.right=true;
   if(k==='arrowup'||k==='w')keys.up=true; if(k==='arrowdown'||k==='s')keys.down=true;
   if(k==='p') setPause(!state.paused);
@@ -887,18 +1522,30 @@ function bindHold(id,key){ var el=document.getElementById(id);
   ['pointerup','pointerleave','pointercancel'].forEach(function(ev){el.addEventListener(ev,function(){keys[key]=false;});}); }
 bindHold('leftBtn','left'); bindHold('rightBtn','right'); bindHold('upBtn','up'); bindHold('downBtn','down');
 
-document.getElementById('startBtn').onclick=startGame;
-document.getElementById('againBtn').onclick=startGame;
-document.getElementById('restartBtn').onclick=startGame;
+document.getElementById('startBtn').onclick=function(){startGame(true);};
+document.getElementById('againBtn').onclick=function(){startGame(false);};
+document.getElementById('restartBtn').onclick=function(){startGame(false);};
+document.getElementById('chapterGoBtn').onclick=function(){closeStory();};
+document.getElementById('chapterBackBtn').onclick=backToMenu;
+document.getElementById('chapterEndBtn').onclick=function(){closeStory();};
+document.getElementById('chapterEnd2Btn').onclick=function(){closeStory();};
+document.getElementById('chapterEnd3Btn').onclick=function(){closeStory();};
+document.getElementById('menuBtn').onclick=function(){ stopVoice(); overOverlay.hidden=true; startOverlay.hidden=false; startOverlay.scrollTop=0; updateChapterSel(); };   // volta ao menu para trocar de capítulo
+document.getElementById('chapPrev').onclick=function(){pickChapter(-1);};
+document.getElementById('chapNext').onclick=function(){pickChapter(1);};
 var _share=document.getElementById('shareBtn'); if(_share) _share.onclick=shareGame;
 var _rev=document.getElementById('reviveBtn'); if(_rev) _rev.onclick=revivePlayer;
 var _dbl=document.getElementById('doubleGoldBtn'); if(_dbl) _dbl.onclick=function(){ var btn=this; showRewardedVideo(function(){ state.gold*=2; state.score+=100; updateHUD(); document.getElementById('finalStats').innerHTML='🪙 <b>Ouro dobrado pelo vídeo premiado!</b> Novo total: <b>'+state.gold+' ouro</b> • +100 pontos de bônus.'; btn.disabled=true; btn.style.opacity='.5'; }); };
-var _bonus=document.getElementById('bonusGoldBtn'); if(_bonus) _bonus.onclick=function(){ var wasRunning=!!(state&&state.running&&!state.over&&!state.paused&&!state.choosing); if(wasRunning) setPause(true); showRewardedVideo(function(){ if(state){state.gold+=50; state.score+=25; updateHUD();} addText(W/2,140,'+50 OURO — VÍDEO PREMIADO','#22c55e',18); beep(880,0.12,'sine',0.06); if(wasRunning) setPause(false); }); };
+var _bonus=document.getElementById('bonusGoldBtn'); if(_bonus) _bonus.onclick=function(){ var wasRunning=!!(state&&state.running&&!state.over&&!state.paused&&!state.choosing&&!state.story); if(wasRunning) setPause(true); showRewardedVideo(function(){ if(state){state.gold+=50; state.score+=25; updateHUD();} addText(W/2,140,'+50 OURO — VÍDEO PREMIADO','#22c55e',18); beep(880,0.12,'sine',0.06); if(wasRunning) setPause(false); }); };
 var _inter=document.getElementById('interstitialBtn'); if(_inter) _inter.onclick=function(){ showInterstitial('toque manual entre partidas'); };
+// Carrega o save local já na abertura: se o SDK travar no initializeAsync (fora do Facebook), o progresso não some.
+// A nuvem mescla por cima depois (applyLoadedSave só faz os valores subirem).
+loadLocalSave();
 initFBInstant();
+loadAudioAssets();
 document.getElementById('resumeBtn').onclick=function(){setPause(false);};
 document.getElementById('pauseBtn').onclick=function(){ if(startOverlay.hidden===false) return; setPause(!state.paused); };
-document.getElementById('soundBtn').onclick=function(){ soundOn=!soundOn; this.textContent=soundOn?'🔊 Som':'🔇 Mudo'; if(soundOn)beep(660,0.07,'sine',0.05); };
+document.getElementById('soundBtn').onclick=function(){ soundOn=!soundOn; this.textContent=soundOn?'🔊 Som':'🔇 Mudo'; if(soundOn){beep(660,0.07,'sine',0.05); musicStart();} else {musicStop(); stopVoice();} };
 
 reset(); draw();
 })();
