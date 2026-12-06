@@ -82,6 +82,19 @@ Tudo vive dentro de uma IIFE. Ordem das seções:
 - Branch principal: `main`. Mensagens de commit em português, descritivas (veja `git log`).
 - Só faça commit ou push quando o usuário pedir.
 
+## Publicar (GitHub Pages)
+
+O jogo fica no ar em **https://italocassio.github.io/cowboys-aliens/**, servido pela branch `gh-pages` (repositório público, Settings → Pages → *Deploy from a branch* → `gh-pages` / `/ (root)`). A `gh-pages` é um espelho da `main`; o `.nojekyll` na raiz faz o Pages servir os arquivos como estão. Quando o usuário pedir para **"publicar"** (sem citar o Facebook), o pedido já autoriza commit e push e o passo a passo é este:
+
+1. Conferir o que vai subir: `git status --short` e `git diff --stat`. Não subir segredos (`.env`, `.claude/settings.local.json` etc.) e avisar se aparecer algo estranho.
+2. Validar o jogo antes: servir a pasta (`npx serve .` ou `python -m http.server`) e checar que o `index.html` abre sem erro no console (menu → jogar). Se não der para testar, dizer isso no relato.
+3. Commit na `main` com mensagem em português, descritiva, e push: `git add -A && git commit -m "..." && git push origin main`.
+4. Atualizar a `gh-pages` com a `main` e enviar: `git push origin main:gh-pages` (fast-forward; se for recusado por divergência, avisar o usuário antes de usar `--force`).
+5. Esperar 1 a 2 minutos e confirmar no ar: `curl -s https://italocassio.github.io/cowboys-aliens/ | grep -o "<title>[^<]*</title>"` e um asset novo com `curl -s -o /dev/null -w "%{http_code}" <url>` (esperado `200`). O cache do Pages pode atrasar uns minutos.
+6. Relatar ao usuário: hash do commit, link do jogo e o que foi verificado.
+
+Observações: fora do Facebook o jogo roda em **modo teste** (vídeo simulado, save só no `localStorage`). O repositório é público, então `HISTORIA.md` e `assets-historia/` (spoilers dos Caps. 4 a 6) também ficam acessíveis no site (o usuário tornou o repositório público ciente disso, em 06/12/2026). Publicar no **Facebook** é outro fluxo: o ZIP descrito em "Como rodar e testar", subido à mão no painel da Meta.
+
 ## Ferramentas obrigatórias: ai-memory e rtk
 
 Ambas estão instaladas no PC e ligadas por hooks globais em `~/.claude/settings.json`. **Sempre** use as duas, na sessão principal e em todos os agentes (`.claude/agents/*.md`). Todo agente novo precisa repetir a seção "Ferramentas obrigatórias" no próprio arquivo e listar as ferramentas de leitura do ai-memory em `tools`.
@@ -89,6 +102,7 @@ Ambas estão instaladas no PC e ligadas por hooks globais em `~/.claude/settings
 Agentes do projeto:
 - `developer`: lógica do jogo, save, FBInstant/anúncios, áudio, balanceamento e publicação.
 - `art-director`: identidade visual (paleta, tipografia, UI/HUD, overlays, visual do `draw()`), ilustrações, prompts de imagem e orçamento de `assets/img/`. Mexe só no visual; lógica nova vira especificação para o `developer`.
+- `ux-mobile`: UX/UI mobile (usabilidade no celular em retrato, alvos de toque, ergonomia do polegar, controles, fluxo de telas, legibilidade do HUD, safe-area, feedback, onboarding e acessibilidade). Mexe em CSS de layout e na marcação dos overlays; cor, fonte e estilo viram especificação para o `art-director`, e lógica vira especificação para o `developer`.
 
 ### ai-memory (memória de longo prazo)
 - Antes de responder sobre trabalho anterior, retomar uma tarefa ou propor arquitetura, consulte a memória: carregue a skill `ai-memory-retrieval` e use `memory_query` / `memory_read_page` (ou `memory_briefing` para um panorama).

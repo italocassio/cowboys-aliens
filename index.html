@@ -21,70 +21,89 @@
     --line:#6b4423;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;color:var(--text);font-family:'Oswald',system-ui,sans-serif;overflow-x:hidden;background:#0d0704}
-  body{background:
-    radial-gradient(900px 420px at 50% -60px, rgba(251,133,0,.38), transparent 62%),
-    radial-gradient(700px 500px at 85% 110%, rgba(214,40,40,.18), transparent 60%),
-    linear-gradient(180deg,#160b04 0%,#0d0704 55%,#070302 100%)}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(255,183,3,.16) 1px, transparent 1.4px);background-size:26px 26px;mix-blend-mode:screen}
-  button{min-height:44px;font-family:inherit}
-  .wrap{max-width:680px;margin:0 auto;padding:10px 12px 18px;position:relative}
-  /* === MARQUEE / TOP GAME BAR === */
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(180deg,#4a2a12,#241105);border:2px solid #8a5a2b;border-bottom:4px solid #120801;border-radius:10px 10px 4px 4px;padding:8px 12px;box-shadow:0 10px 30px rgba(0,0,0,.65), inset 0 1px 0 #ffcc7a44}
-  .brand{display:flex;align-items:center;gap:11px;min-width:0}
-  .badge{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;font-size:26px;color:#3a2200;background:radial-gradient(circle at 35% 30%,#ffe66d,#ffb703 55%,#b45309);border-radius:50%;border:2px solid #fff2c0;box-shadow:0 0 0 3px #7c4a12,0 0 22px rgba(255,183,3,.65)}
-  .brand h1{margin:0;font-family:'Rye',serif;font-weight:400;font-size:clamp(18px,3.4vw,27px);letter-spacing:.03em;line-height:1;text-shadow:0 2px 0 #000,0 0 18px rgba(255,183,3,.35);white-space:nowrap}
-  .brand h1 em{font-style:normal;color:var(--gold)}
-  .brand p{margin:3px 0 0;color:var(--muted);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
-  .actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-  .btn{appearance:none;border:2px solid #8a5a2b;background:linear-gradient(180deg,#3d2010,#211005);color:#ffe9b8;padding:8px 13px;border-radius:6px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff22,0 4px 0 #120801}
+  html,body{height:100%;margin:0;color:var(--text);font-family:'Oswald',system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;background:#0d0704;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+  button{min-height:44px;font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .07s ease-out,box-shadow .07s ease-out,filter .07s}
+  button:focus-visible{outline:3px solid #fff2c0;outline-offset:2px}
+  button:active:not(:disabled){filter:brightness(1.12)}
+  /* === TELA CHEIA: cenário (fundo) + arena centrada de altura total + HUD flutuante ===
+     --aw = largura da arena (proporção 420:640 intacta; cabe pela largura OU pela altura); --al = faixa lateral de cada lado */
+  :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--vh:100vh;
+    --aw:min(100vw,calc((var(--vh) - var(--sat) - var(--sab))*.65625));--al:calc((100vw - var(--aw))/2);--vbl:clamp(150px,calc(var(--vh) - 250px),340px)}
+  @supports (height:100dvh){:root{--vh:100dvh}}
+  .scenery{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse 70% 34% at 50% 64%,rgba(251,133,0,.5),transparent 72%),linear-gradient(180deg,#0b0620 0%,#2a0f3f 24%,#7a2a14 50%,#c2410c 62%,#431407 74%,#120802 100%)}
+  .scenery i{position:absolute;top:0;bottom:0;width:calc(var(--al) + 30px);background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,0) 55%,rgba(0,0,0,.4)),repeating-linear-gradient(176deg,#6b2f14 0 16px,#4a2010 16px 34px,#33160a 34px 52px,#5a2810 52px 64px)}
+  .scenery .wl{left:0;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 9%,100% 19%,calc(100% - 26px) 31%,calc(100% - 6px) 44%,calc(100% - 20px) 57%,100% 70%,calc(100% - 14px) 83%,calc(100% - 4px) 100%,0 100%)}
+  .scenery .wr{right:0;transform:scaleX(-1);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 9%,100% 19%,calc(100% - 26px) 31%,calc(100% - 6px) 44%,calc(100% - 20px) 57%,100% 70%,calc(100% - 14px) 83%,calc(100% - 4px) 100%,0 100%)}
+  .scenery b{position:absolute;bottom:5%;font-size:44px;font-weight:400;filter:brightness(.32) saturate(.5)}
+  .scenery .c1{left:calc(var(--al)*.35)}.scenery .c2{right:calc(var(--al)*.3);font-size:34px}
+  .wrap{position:fixed;top:0;left:0;right:0;height:var(--vh);z-index:1;display:flex;flex-direction:column;align-items:center;padding-top:var(--sat);overflow:hidden;overflow:clip}
+  .btn{appearance:none;border:2px solid #8a5a2b;background:linear-gradient(180deg,#3d2010,#211005);color:#ffe9b8;padding:8px 13px;border-radius:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff22,0 4px 0 #120801;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.15}
   .btn.primary{background:linear-gradient(180deg,#ffd23f,#fb8500);color:#2b1400;border-color:#ffe9a8;box-shadow:0 4px 0 #7c2d12,0 8px 22px rgba(251,133,0,.45)}
-  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #120801}
-  /* === LAYOUT — coluna única, jogo inteiro na tela sem scroll === */
-  .layout{max-width:560px;margin:12px auto 0}
-  @media(max-width:880px){.brand p{display:none}}
-  /* === GAME CABINET === */
-  .game-shell{width:min(520px,100%,max(280px,calc((100vh - 250px)*0.65625)));width:min(520px,100%,max(280px,calc((100dvh - 250px)*0.65625)));margin:0 auto;background:linear-gradient(180deg,#3a200e,#170b03);border:3px solid #8a5a2b;border-radius:12px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.75), inset 0 0 0 2px #00000088, inset 0 1px 0 #ffcc7a33;position:relative}
-  .game-shell::before{content:"★ ★ ★  SALOON DEFENSE  ★ ★ ★";display:block;text-align:center;font-size:10px;letter-spacing:.34em;color:#c99a52;padding:1px 0 8px;font-weight:700}
-  .hud{display:flex;flex-wrap:wrap;gap:8px 10px;margin-bottom:8px}
-  .hud .stats{flex:1 0 auto;justify-content:space-between}
-  .bars{display:grid;gap:6px;flex:999 1 170px;min-width:0}
-  .bar{height:17px;background:#0a0502;border:2px solid #000;border-radius:4px;overflow:hidden;position:relative;box-shadow:inset 0 2px 6px #000}
+  .btn.gold{border-color:#ffb703;color:#ffd23f}
+  .btn.share{border-color:#74ff5e;color:#d9ffd0;background:linear-gradient(180deg,#1a3a12,#0d2008);box-shadow:0 4px 0 #071503,0 8px 22px rgba(116,255,94,.28)}
+  .btn.cta{display:flex;width:100%;min-height:56px;padding:12px 18px;font-size:16px;letter-spacing:.05em;border-radius:14px;box-shadow:0 6px 0 #7c2d12,0 12px 26px rgba(251,133,0,.4)}
+  .btn.block{display:flex;width:100%;min-height:48px;font-size:13.5px;padding:10px 16px}
+  .btn.sep{margin-top:14px}
+  .btn:active{transform:translateY(3px) scale(.985);box-shadow:0 1px 0 #120801}
+  .btn.primary:active{box-shadow:0 1px 0 #7c2d12}
+  .btn.cta:active{transform:translateY(5px) scale(.985);box-shadow:0 1px 0 #7c2d12}
+  .btn:disabled{opacity:.55}
+  .layout,.game-shell,.hud,.bars,.fab{display:contents}
+  .bar{position:fixed;z-index:10;height:22px;background:rgba(10,5,2,.62);border:2px solid rgba(0,0,0,.85);border-radius:6px;overflow:hidden;box-shadow:inset 0 2px 6px #000,0 2px 8px rgba(0,0,0,.5);pointer-events:none}
   .bar i{display:block;height:100%;transition:width .18s}
   .bar.hp i{background:repeating-linear-gradient(90deg,#e63946 0 14px,#c1121f 14px 28px)}
   .bar.xp i{background:repeating-linear-gradient(90deg,#ffb703 0 14px,#fb8500 14px 28px)}
-  .bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-shadow:0 1px 3px #000,0 0 6px #000}
-  .stats{display:flex;gap:7px;align-items:start}
-  .chip{background:#0a0502;border:2px solid #6b4423;border-radius:6px;padding:6px 9px;text-align:center;min-width:62px;box-shadow:inset 0 0 12px #000}
-  .chip b{display:block;font-size:17px;line-height:1;color:var(--gold);font-family:'Special Elite',monospace}
-  .chip small{color:var(--muted);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
-  .canvas-wrap{position:relative;border-radius:8px;overflow:hidden;background:#1a0d05;border:3px solid #000;box-shadow:0 0 0 2px #8a5a2b, inset 0 0 40px #000}
+  .bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.04em;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 6px #000}
+  .stats{position:fixed;z-index:10;display:flex;gap:4px;pointer-events:none}
+  .chip{flex:1 1 0;min-width:0;height:28px;padding:0 7px;display:flex;align-items:center;justify-content:center;gap:5px;background:rgba(10,5,2,.62);border:1px solid rgba(138,90,43,.7);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+  .chip::before{content:var(--ic);font-size:13px;line-height:1}
+  .chip:nth-child(1){--ic:'🎯'}.chip:nth-child(2){--ic:'🛸'}.chip:nth-child(3){--ic:'🪙'}
+  .chip b{display:block;font-size:15px;line-height:1;color:var(--gold);font-family:'Special Elite',monospace;text-shadow:0 1px 2px #000}
+  .chip small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ibtn{position:fixed;z-index:10;width:46px;height:46px;min-height:46px;padding:0;font-size:20px;letter-spacing:0;border-radius:14px;background:linear-gradient(180deg,rgba(61,32,16,.88),rgba(33,16,5,.88))}
+  #bonusGoldBtn{position:fixed;z-index:10;min-height:44px;width:104px;padding:0 6px;font-size:12.5px;letter-spacing:.03em;background:linear-gradient(180deg,rgba(61,32,16,.88),rgba(33,16,5,.88))}
+  /* retrato / tela mais alta que larga: HUD compacto sobre os cantos da arena */
+  .bar.hp{left:calc(var(--al) + 8px);top:calc(var(--sat) + 8px);width:min(200px,calc(var(--aw) - 128px))}
+  .bar.xp{left:calc(var(--al) + 8px);top:calc(var(--sat) + 34px);width:min(200px,calc(var(--aw) - 128px));height:18px}
+  .stats{left:calc(var(--al) + 8px);top:calc(var(--sat) + 56px);width:min(240px,calc(var(--aw) - 128px))}
+  #soundBtn{top:calc(var(--sat) + 8px);right:calc(var(--al) + 8px)}
+  #pauseBtn{top:calc(var(--sat) + 8px);right:calc(var(--al) + 62px)}
+  #bonusGoldBtn{top:calc(var(--sat) + 60px);right:calc(var(--al) + 8px)}
+  .telegram{top:112px!important}
+  .canvas-wrap{position:relative;flex:none;width:var(--aw);overflow:hidden;background:#1a0d05;box-shadow:0 0 0 2px #000,0 0 40px 10px rgba(0,0,0,.75)}
   canvas{display:block;width:100%;height:auto;aspect-ratio:420/640;touch-action:none}
+  /* D-pad: só em celular alto (sobra altura embaixo da arena); nas demais telas o arrastar na arena basta */
+  .controls{display:none;flex:1 1 0;min-height:0;width:100%;max-height:190px;margin:auto 0;padding:8px max(12px,var(--sar)) 8px max(12px,var(--sal));grid-template-columns:1fr .7fr 1fr;grid-template-rows:1fr 1fr;gap:8px;position:relative;z-index:2}
+  .controls .touch{padding:0;min-height:0;display:grid;place-items:center}
+  #leftBtn{grid-column:1;grid-row:1/3}#rightBtn{grid-column:3;grid-row:1/3}#upBtn{grid-column:2;grid-row:1}#downBtn{grid-column:2;grid-row:2}
+  @media (max-aspect-ratio:54/100){.controls{display:grid}}
+  /* tela larga (aspecto ≥ 1): HUD nas laterais, sobre o cenário; barras de vida e XP verticais encostadas na arena */
+  @media (min-aspect-ratio:1/1){
+    .bar.hp,.bar.xp{top:auto;bottom:calc(var(--sab) + 14px);width:var(--vbl);height:26px;transform-origin:0 100%;transform:translateX(26px) rotate(-90deg)}
+    .bar.hp{left:calc(var(--al) - 34px)}
+    .bar.xp{left:calc(100vw - var(--al) + 8px)}
+    .stats{left:max(12px,var(--sal));top:calc(var(--sat) + 12px);width:min(170px,calc(var(--al) - 24px));flex-direction:column;gap:6px}
+    .chip{flex:none;height:36px}
+    .chip b{font-size:17px}
+    #bonusGoldBtn{top:calc(var(--sat) + 140px);right:auto;left:max(12px,var(--sal));width:min(170px,calc(var(--al) - 24px))}
+    #soundBtn{top:calc(var(--sat) + 12px);right:max(12px,var(--sar))}
+    #pauseBtn{top:calc(var(--sat) + 12px);right:calc(max(12px,var(--sar)) + 54px)}
+    .telegram{top:8px!important}
+  }
+  @media (min-aspect-ratio:1/1) and (min-width:1100px){
+    .chip small{position:static;width:auto;height:auto;clip:auto;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+    .chip b{margin-left:auto}
+  }
   /* === OVERLAYS BASE === */
-  .overlay{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:14px;background:rgba(10,4,1,.88);text-align:center;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:3}
+  .overlay{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:calc(14px + var(--sat)) max(14px,var(--sar)) calc(14px + var(--sab)) max(14px,var(--sal));background:rgba(10,4,1,.92);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);text-align:center;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:30}
   .overlay[hidden]{display:none}
   .card{max-width:520px;width:100%;margin:auto 0;position:relative;z-index:2}
   .card h2{font-family:'Rye',serif;font-weight:400;margin:0 0 8px;font-size:29px;line-height:1.12;text-shadow:0 3px 0 #000}
   .card p{color:#f3ddb0;line-height:1.5;margin:8px 0;font-size:15px;font-weight:400}
   /* === CINEMATIC MENU === */
-  #startOverlay{padding:0;background:#000;display:block;overflow-y:auto}
+  #startOverlay{padding:0;background:#000;display:block;overflow-y:auto;-webkit-backdrop-filter:none;backdrop-filter:none}
   #startOverlay[hidden]{display:none}
   .cine{position:relative;min-height:100%;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#0b0620 0%,#3b1154 26%,#9a3412 52%,#ea580c 63%,#431407 78%,#1c0a02 100%)}
-  @media(max-width:640px){
-    .topbar{flex-direction:column;align-items:stretch;text-align:center}
-    .brand{justify-content:center}
-    .brand h1{white-space:normal;font-size:21px}
-    .actions{justify-content:center}
-  }
-  @media(max-width:520px){   /* celular: cabeçalho compacto (brand + 1 linha de botões) para a arena e o menu subirem na tela */
-    .wrap{padding:6px 8px 14px}
-    .topbar{padding:6px 8px;gap:6px}
-    .badge{width:32px;height:32px;flex-basis:32px;font-size:17px}
-    .brand h1{font-size:19px}
-    .actions{flex-wrap:nowrap;gap:5px}
-    .actions .btn{flex:1 1 0;min-width:0;padding:8px 3px;font-size:10.5px;letter-spacing:.02em;white-space:nowrap}
-    .layout{margin-top:8px}
-  }
   .cine::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.72) 100%);z-index:4}
   .cine::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;z-index:5;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.5) 3px 4px)}
   .bar-top,.bar-bottom{height:34px;background:#000;flex:0 0 34px;position:relative;z-index:6;display:flex;align-items:center;justify-content:center}
@@ -104,7 +123,7 @@
   .dust{position:absolute;inset:0;z-index:3;pointer-events:none;background-image:radial-gradient(rgba(255,220,150,.75) 1.2px,transparent 1.8px),radial-gradient(rgba(255,220,150,.5) 1px,transparent 1.6px);background-size:110px 90px,170px 140px;animation:dust 9s linear infinite}
   @keyframes dust{from{background-position:0 0,0 0}to{background-position:90px -24px,-70px -18px}}
   @media(prefers-reduced-motion:reduce){.sun,.ufo,.beam,.dust,.press{animation:none!important}}
-  .cine-content{position:relative;z-index:6;margin-top:auto;padding:12px 16px 16px;text-align:center}
+  .cine-content{position:relative;z-index:6;margin-top:auto;align-self:center;width:100%;max-width:500px;padding:12px 16px 16px;text-align:center}
   .studio{font-family:'Special Elite',monospace;font-size:10.5px;letter-spacing:.34em;color:#ffe9b8;text-transform:uppercase;text-shadow:0 2px 6px #000}
   .cine h2.title{font-family:'Rye',serif;font-weight:400;font-size:clamp(38px,10.5vw,58px);line-height:.98;margin:8px 0 2px;color:#fff7e6;text-shadow:0 3px 0 #7c2d12,0 6px 0 #000,0 0 34px rgba(255,183,3,.55);letter-spacing:.01em}
   .cine h2.title .x{color:var(--gold);font-size:.62em;vertical-align:.28em;text-shadow:0 3px 0 #7c2d12,0 0 22px rgba(116,255,94,.7)}
@@ -112,8 +131,9 @@
   .tagline{font-family:'Special Elite',monospace;color:#ffe9b8;font-size:clamp(12.5px,3vw,15px);line-height:1.45;margin:8px auto 0;max-width:420px;text-shadow:0 2px 6px #000}
   .wanted{display:inline-block;margin-top:10px;background:linear-gradient(180deg,var(--parch),var(--parch2));color:var(--ink);border:2px solid #8a5a2b;box-shadow:0 8px 20px rgba(0,0,0,.55);padding:7px 14px;transform:rotate(-1.2deg);font-family:'Special Elite',monospace;font-size:12px;line-height:1.4}
   .wanted b{letter-spacing:.18em}
-  #startBtn{margin-top:14px;font-family:'Rye',serif;font-weight:400;font-size:clamp(17px,4.6vw,21px);letter-spacing:.04em;padding:15px 30px;border-radius:8px;border:3px solid #fff0b3;background:linear-gradient(180deg,#ffd23f,#fb8500 58%,#d62828 130%);color:#2b0f00;box-shadow:0 6px 0 #451a03,0 14px 34px rgba(251,133,0,.55);cursor:pointer}
-  #startBtn:active{transform:translateY(3px)}
+  #startBtn{margin-top:14px;font-family:'Rye',serif;font-weight:400;font-size:clamp(17px,4.6vw,21px);letter-spacing:.04em;padding:15px 30px;min-height:60px;width:100%;max-width:360px;border-radius:14px;border:3px solid #fff0b3;background:linear-gradient(180deg,#ffd23f,#fb8500 58%,#d62828 130%);color:#2b0f00;box-shadow:0 6px 0 #451a03,0 14px 34px rgba(251,133,0,.55);cursor:pointer}
+  #startBtn:active{transform:translateY(5px) scale(.985);box-shadow:0 1px 0 #451a03,0 6px 16px rgba(251,133,0,.4)}
+  .tch{display:none}
   .press{margin:10px 0 0;font-size:11px;letter-spacing:.36em;color:#fff;animation:blink 1.15s steps(2) infinite;font-weight:700;text-shadow:0 2px 6px #000}
   @keyframes blink{50%{opacity:.15}}
   .credits{margin:8px 0 0;font-size:10px;letter-spacing:.18em;color:#e7c88f;text-transform:uppercase;line-height:1.7}
@@ -122,36 +142,27 @@
   .how{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 2px;text-align:left}
   .how div{background:rgba(10,4,1,.78);border:1px solid #ffb70355;border-left:4px solid var(--gold);padding:9px 11px;font-size:12.5px;line-height:1.45;color:#f3ddb0;border-radius:4px;backdrop-filter:blur(2px)}
   .how b{color:#fff;letter-spacing:.05em;text-transform:uppercase;font-size:12px}
-  @media(max-width:520px){
-    .bar-top,.bar-bottom{height:26px;flex-basis:26px}
-    .sun{width:120px;height:120px;margin-left:-60px;top:24%}
-    .ufo{font-size:31px;top:8%}
-    .beam{height:78px;top:calc(8% + 27px)}
-    .cine-content{padding:8px 11px 12px}
-    .how{gap:6px}.how div{padding:7px 9px;font-size:11.5px}
-    .wanted{font-size:11px;padding:6px 10px}
-    .credits{display:none}
-  }
   /* choices / other overlays */
   .choices{display:grid;gap:10px;margin-top:14px}
-  .choice{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:linear-gradient(180deg,#3d2010,#211005);border:2px solid #8a5a2b;color:var(--text);border-radius:8px;padding:12px;cursor:pointer;box-shadow:0 4px 0 #120801}
-  .choice:hover{border-color:var(--gold)}
-  .choice .ico{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;font-size:22px;border:2px solid #0006}
+  .choice{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:linear-gradient(180deg,#3d2010,#211005);border:2px solid #8a5a2b;color:var(--text);border-radius:12px;padding:11px 12px;min-height:72px;cursor:pointer;box-shadow:0 5px 0 #120801}
+  @media(hover:hover){.choice:hover{border-color:var(--gold)}}
+  .choice:active{transform:translateY(4px) scale(.985);box-shadow:0 1px 0 #120801;border-color:var(--gold)}
+  .choice .ico{width:50px;height:50px;flex:0 0 50px;border-radius:50%;display:grid;place-items:center;font-size:22px;border:2px solid #0006}
   .choice b{display:block;font-size:15px;letter-spacing:.03em}
   .choice span{color:var(--muted);font-size:13px;line-height:1.4;display:block;margin-top:2px}
-  .controls{display:flex;gap:8px;justify-content:space-between;margin-top:10px}
-  .touch{flex:1;padding:13px;border-radius:8px;border:2px solid #8a5a2b;background:linear-gradient(180deg,#3d2010,#211005);color:#ffe9b8;font-size:19px;cursor:pointer;user-select:none;-webkit-user-select:none;box-shadow:0 4px 0 #120801}
-  @media(min-width:881px){.touch{display:none}}
-  .footer{color:#a97f46;font-size:12px;text-align:center;padding:13px 6px 0;line-height:1.6;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  .touch{flex:1;padding:13px;border-radius:14px;border:2px solid #8a5a2b;background:linear-gradient(180deg,#3d2010,#211005);color:#ffe9b8;font-size:24px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 5px 0 #120801}
+  .touch:active{transform:translateY(4px) scale(.97);box-shadow:0 1px 0 #120801;border-color:var(--gold);color:#fff2c0}
+    .footer{color:#a97f46;font-size:12px;text-align:center;padding:13px 6px 0;line-height:1.6;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
   .kbd{background:#00000033;border:1px solid #00000044;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:11.5px;color:inherit;font-family:'Special Elite',monospace}
   .panel .kbd{background:#fff6;border-color:#7c4a1255;color:#2b1a0a}
   /* === MONETIZAÇÃO — VÍDEO PREMIADO === */
-  .ad-btn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#0a0502;color:#fff;border:2px solid #ffb703;border-radius:8px;padding:11px 12px;cursor:pointer;margin-top:8px}
+  .ad-btn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#0a0502;color:#fff;border:2px solid #ffb703;border-radius:12px;padding:11px 12px;min-height:60px;cursor:pointer;margin-top:8px;box-shadow:0 4px 0 #3a2a05}
+  .ad-btn:active:not(:disabled){transform:translateY(3px) scale(.985);box-shadow:0 1px 0 #3a2a05}
   .ad-btn b{font-size:13.5px;line-height:1.2}
   .ad-btn span{font-size:12px;color:#d8b98a;line-height:1.35;display:block}
   .ad-btn:disabled{opacity:.55;cursor:not-allowed}
   .ad-btn .play{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#ffb703;color:#111;display:grid;place-items:center;font-size:18px}
-  #adOverlay{background:rgba(0,0,0,.94);z-index:20}
+  #adOverlay{background:rgba(0,0,0,.94);z-index:40}
   .ad-box{background:#111827;border:2px solid #ffb703;border-radius:12px;padding:22px 18px;max-width:420px;width:100%;text-align:center;color:#fff}
   .ad-video{height:180px;background:#000;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid #374151;margin:14px 0}
   .progressLine{height:6px;background:#1f2937;border-radius:999px;overflow:hidden}
@@ -201,7 +212,54 @@
   .diary{width:104px;height:124px;margin:6px auto 8px;padding:4px;border:2px solid #6b4423;border-radius:3px;background:radial-gradient(ellipse at 50% 40%,#efe0b4,#d4b676 70%,#a98245);box-shadow:inset 0 0 22px rgba(80,45,10,.55),0 6px 16px rgba(0,0,0,.5);transform:rotate(-1.5deg)}
   .diary svg{display:block;width:100%;height:100%}
   @media(prefers-reduced-motion:reduce){.telegram{transition:none}}
-  @media(max-height:760px){.story .card h2{font-size:21px}.story .card p{font-size:12.5px;margin:4px 0}.cc-art{font-size:26px;margin:0 0 2px}.cc-img{height:96px}.diary{width:88px;height:104px;margin:4px auto 6px}.doorart{width:84px;height:100px;margin:4px auto 6px}.quote img.who{width:40px;height:40px;flex-basis:40px}.quote{padding:7px 9px;margin:8px 0}.quote i{font-size:12.5px}.story .card .btn{padding:10px 16px}}
+  @media(max-height:760px){.story .card h2{font-size:21px}.story .card p{font-size:12.5px;margin:4px 0}.cc-art{font-size:26px;margin:0 0 2px}.cc-img{height:96px}.diary{width:88px;height:104px;margin:4px auto 6px}.doorart{width:84px;height:100px;margin:4px auto 6px}.quote img.who{width:40px;height:40px;flex-basis:40px}.quote{padding:7px 9px;margin:8px 0}.quote i{font-size:12.5px}}
+  /* entrada suave dos overlays (fade + "pop" do cartão) */
+  @keyframes ovIn{from{opacity:0}to{opacity:1}}
+  @keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+  .overlay:not([hidden]){animation:ovIn .2s ease-out}
+  .overlay:not([hidden]) .card,.overlay:not([hidden]) .ad-box{animation:cardIn .28s cubic-bezier(.2,.9,.3,1.15)}
+  @media(prefers-reduced-motion:reduce){.overlay:not([hidden]),.overlay:not([hidden]) .card,.overlay:not([hidden]) .ad-box{animation:none}button{transition:none}}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .row2 .btn{min-height:48px;padding:8px 10px;font-size:13px}
+  .adbox{background:#0a0502;border:2px solid #ffb703;border-radius:12px;padding:10px 12px 12px;text-align:left;margin:12px 0}
+  .adbox-h{margin:0;color:#ffb703;font-weight:700;letter-spacing:.06em;font-size:12px;text-transform:uppercase}
+  .over-sub{font-family:'Special Elite',monospace;font-size:13px;letter-spacing:.14em;color:#ffb703}
+  .sharetxt{margin:12px 0 0;font-size:13px;color:#f3ddb0;line-height:1.4}
+  #shareStatus{margin:8px 0 0;font-size:12.5px;color:#d8b98a;min-height:16px;line-height:1.4}
+
+  /* === Menu / overlays: ajustes por tamanho === */
+  .bar-top{height:calc(26px + var(--sat));flex-basis:auto;padding-top:var(--sat)}
+  .bar-bottom{height:calc(26px + var(--sab));flex-basis:auto;padding-bottom:var(--sab)}
+  .cine-content{padding-bottom:max(14px,var(--sab))}
+  .press{display:none}
+  .kb{display:inline}
+  @media (pointer:coarse){.kb{display:none}.tch{display:inline}}
+  .hintline{font-size:13.5px;font-weight:500}
+  .chapsub{font-size:12px}.chapkick{font-size:11px}
+  .chapsel{padding:6px;gap:8px}
+  .chapbtn{min-width:48px;min-height:48px;flex-basis:48px;border-radius:12px;font-size:20px}
+  .story .card{max-width:420px}
+  .cc-img{height:128px}
+  .card h2{font-size:26px}
+  .card p{font-size:14px}
+  #againBtn{font-size:15px;letter-spacing:.02em}
+  @media (min-width:521px){
+    .cine h2.title{font-size:clamp(48px,10vh,84px)}
+    .tagline{font-size:clamp(14px,2.2vh,17px)}
+    .sun{width:clamp(170px,26vh,260px);height:clamp(170px,26vh,260px);margin-left:calc(clamp(170px,26vh,260px)/-2)}
+    .mesa.a{width:clamp(150px,20vw,320px);height:clamp(74px,12vh,150px)}.mesa.b{width:clamp(180px,24vw,380px);height:clamp(96px,16vh,190px)}
+  }
+  @media (max-width:520px){
+    .bar-top,.bar-bottom{flex-basis:auto}
+    .sun{width:120px;height:120px;margin-left:-60px;top:24%}
+    .ufo{font-size:31px;top:8%}
+    .beam{height:78px;top:calc(8% + 27px)}
+    .cine-content{padding:8px max(14px,var(--sar)) max(14px,var(--sab)) max(14px,var(--sal))}
+    .credits{display:none}
+  }
+  @media (max-height:700px){ .sharetxt,.tagline{display:none} .cc-img{height:96px} .card h2{font-size:23px} .over-card-emoji{font-size:28px!important} .adbox{margin:8px 0} }
+  @media (min-height:781px){ .cc-img{height:150px} }
+  @media (max-height:420px){ .hintline{display:none} }
 </style>
 </head>
 <body>
@@ -209,22 +267,13 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="arca-sym" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="20" cy="20" r="17"/><path d="M9 13 H31 L20 32 Z"/><path d="M20 3 V9"/></g><circle cx="20" cy="18.5" r="3.2" fill="currentColor"/></symbol>
 </svg>
+<div class="scenery" aria-hidden="true"><i class="wl"></i><i class="wr"></i><b class="c1">🌵</b><b class="c2">🌵</b></div>
 <div class="wrap">
-  <header class="topbar">
-    <div class="brand">
-      <div class="badge" aria-hidden="true">★</div>
-      <div>
-        <h1>COWBOY <em>×</em> ALIENS</h1>
-        <p>Arcade • Faroeste Espacial</p>
-      </div>
-    </div>
-    <div class="actions">
-      <button class="btn" id="bonusGoldBtn" type="button" style="border-color:#ffb703;color:#ffd23f">▶ +50 Ouro</button>
-      <button class="btn" id="soundBtn" type="button">🔊 Som</button>
-      <button class="btn" id="pauseBtn" type="button">⏸ Pausar</button>
-      <button class="btn primary" id="restartBtn" type="button">↻ Novo jogo</button>
-    </div>
-  </header>
+  <div class="fab">
+    <button class="btn ibtn" id="pauseBtn" type="button" aria-label="Pausar" title="Pausar (P)">⏸</button>
+    <button class="btn ibtn" id="soundBtn" type="button" aria-label="Som ligado" title="Som">🔊</button>
+    <button class="btn gold" id="bonusGoldBtn" type="button" aria-label="Ganhar 50 de ouro assistindo a um vídeo">▶ +50 Ouro</button>
+  </div>
 
   <div class="layout">
     <section class="game-shell" aria-label="Jogo Cowboy x Aliens">
@@ -262,7 +311,7 @@
               <p class="tagline">Ao pôr do sol, as naves descem sobre Santa Cinza.<br>Suas balas nunca param de quicar.</p>
               <button id="startBtn" type="button">▶ &nbsp;SACAR E JOGAR</button>
               <p class="press">— Aperte para jogar —</p>
-              <p class="hintline">🤠 Arraste ou use <span class="kbd">←</span> <span class="kbd">→</span> <span class="kbd">↑</span> <span class="kbd">↓</span> / WASD para mover &nbsp;•&nbsp; Pegue ⭐ para evoluir</p>
+              <p class="hintline">🤠 <span class="tch">Arraste o dedo na arena para mover</span><span class="kb">Arraste ou use <span class="kbd">←</span> <span class="kbd">→</span> <span class="kbd">↑</span> <span class="kbd">↓</span> / WASD para mover</span> &nbsp;•&nbsp; Pegue ⭐ para evoluir</p>
               <p class="saveline" id="saveLine">🏆 Recorde: 0 &nbsp;•&nbsp; 🪙 Ouro no cofre: 0</p>
             </div>
             <div class="bar-bottom"><span>★ &nbsp;Ao pôr do sol, no cânion&nbsp; ★</span></div>
@@ -279,8 +328,8 @@
             <div class="cc-art" id="ccArt" aria-hidden="true" hidden>🛸 🌅 🛸</div>
             <p id="ccText">Ao pôr do sol, naves descem sobre o Cânion Rubro. Você chegou há 3 dias, sem nome e sem memória, com um revólver sem gatilho. No cabo, um símbolo estranho: <svg class="sym" aria-hidden="true"><use href="#arca-sym"/></svg></p>
             <div class="quote"><img class="who" src="assets/img/retrato-lua.jpg" width="46" height="46" alt="Lua" onerror="var s=document.createElement('span');s.className='who';s.textContent='👧';this.parentNode.replaceChild(s,this)"><div><i id="ccQuoteTxt">“Você voltou. Deixa que eu guardo seu ouro, moço.”</i><small id="ccQuoteBy">Lua, 9 anos, com a latinha na mão</small></div></div>
-            <button class="btn primary" id="chapterGoBtn" type="button" style="font-size:15px;padding:12px 22px">▶ Defender Santa Cinza</button>
-            <button class="btn" id="chapterBackBtn" type="button" style="display:block;margin:10px auto 0;min-height:44px;font-size:13px;padding:10px 18px;border-color:#ffb703;color:#ffd23f">↩ Voltar ao mapa</button>
+            <button class="btn primary cta" id="chapterGoBtn" type="button">▶ Defender Santa Cinza</button>
+            <button class="btn gold block sep" id="chapterBackBtn" type="button">↩ Voltar ao mapa</button>
           </div>
         </div>
 
@@ -293,7 +342,7 @@
             <p>A Batedora despenca na rua principal e solta uma placa de metal ainda quente. Gravado nela está o mesmo símbolo do cabo do seu revólver.</p>
             <div class="quote"><span class="who" aria-hidden="true">🩺</span><div><i>“Ninguém fabrica esse metal na Terra, forasteiro. Onde arrumou esse revólver?”</i><small>Dra. Abigail Ferro</small></div></div>
             <p class="next">Próximo capítulo: <b>“Você de Novo?”</b>. Começa na sua próxima partida.</p>
-            <button class="btn primary" id="chapterEndBtn" type="button" style="font-size:15px;padding:12px 22px">▶ Continuar a noite</button>
+            <button class="btn primary cta" id="chapterEndBtn" type="button">▶ Continuar a noite</button>
           </div>
         </div>
 
@@ -319,7 +368,7 @@
             <p>O Padre abre o diário na página de 1847. O homem desenhado tem a sua cara. No peito dele, alguém escreveu um número.</p>
             <div class="quote"><span class="who" aria-hidden="true">✝️</span><div><i>“Se aquele era o sexto... você é o quê, filho?”</i><small>Padre Tobias Arruda</small></div></div>
             <p class="next">Próximo capítulo: <b>“Ouro que Sangra”</b>. Começa na sua próxima partida.</p>
-            <button class="btn primary" id="chapterEnd2Btn" type="button" style="font-size:15px;padding:12px 22px">▶ Continuar a noite</button>
+            <button class="btn primary cta" id="chapterEnd2Btn" type="button">▶ Continuar a noite</button>
           </div>
         </div>
 
@@ -343,31 +392,31 @@
             <p>No fundo da mina, atrás dos veios de ouro, há uma porta de metal com o símbolo do seu revólver e a marca de uma mão. A sua mão encaixa perfeitamente. A porta abre.</p>
             <div class="quote"><span class="who" aria-hidden="true">🎩</span><div><i>“Quarenta anos cavando nessa mina, forasteiro. Essa porta nunca abriu pra ninguém. Pra você abriu sem fazer força.”</i><small>Coronel Bento Galvão</small></div></div>
             <p class="next">Capítulo 4: <b>em breve</b>. Atrás da porta, só escuridão.</p>
-            <button class="btn primary" id="chapterEnd3Btn" type="button" style="font-size:15px;padding:12px 22px">▶ Continuar a noite</button>
+            <button class="btn primary cta" id="chapterEnd3Btn" type="button">▶ Continuar a noite</button>
           </div>
         </div>
 
         <!-- LEVEL UP -->
-        <div class="overlay" id="levelOverlay" hidden>
+        <div class="overlay" id="levelOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="levelTitle">
           <div class="card">
-            <div style="font-size:36px">⭐🔫</div>
-            <h2>Subiu de nível, pistoleiro!</h2>
+            <div style="font-size:36px" aria-hidden="true">⭐🔫</div>
+            <h2 id="levelTitle">Subiu de nível, pistoleiro!</h2>
             <p>Escolha uma munição ou melhoria no armeiro:</p>
             <div class="choices" id="choicesEl"></div>
           </div>
         </div>
 
         <!-- GAME OVER -->
-        <div class="overlay" id="overOverlay" hidden>
+        <div class="overlay" id="overOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="overTitle">
           <div class="card">
-            <div style="font-size:42px">⚰️🛸</div>
-            <h2>Você caiu no tiroteio...</h2>
-            <p style="font-family:'Special Elite',monospace;font-size:13px;letter-spacing:.14em;color:#ffb703">— MAS LENDAS NUNCA MORREM —</p>
+            <div class="over-card-emoji" style="font-size:42px" aria-hidden="true">⚰️🛸</div>
+            <h2 id="overTitle">Você caiu no tiroteio...</h2>
+            <p class="over-sub">— MAS LENDAS NUNCA MORREM —</p>
             <p id="finalStats">Pontos: 0</p>
             <div class="quote"><img class="who" src="assets/img/retrato-lua.jpg" width="46" height="46" alt="Lua" onerror="var s=document.createElement('span');s.className='who';s.textContent='👧';this.parentNode.replaceChild(s,this)"><div><i id="luaLine"></i><small>Lua, com a latinha</small></div></div>
 
-            <div style="background:#0a0502;border:2px solid #ffb703;border-radius:10px;padding:12px;text-align:left;margin:12px 0">
-              <p style="margin:0;color:#ffb703;font-weight:700;letter-spacing:.06em;font-size:12px;text-transform:uppercase">📺 Vídeo premiado — escolha do jogador</p>
+            <div class="adbox">
+              <p class="adbox-h">📺 Vídeo premiado — escolha do jogador</p>
               <button class="ad-btn" id="reviveBtn" type="button">
                 <span class="play">▶</span>
                 <span><b>Reviver com 50% de vida</b><span>Assista ao vídeo até o fim e volte pro cânion na mesma investida. 1x por partida.</span></span>
@@ -378,14 +427,13 @@
               </button>
             </div>
 
-            <button class="btn primary" id="againBtn" type="button" style="font-size:16px;padding:14px 26px;font-family:'Rye',serif;font-weight:400">↻ &nbsp;LEVANTAR E LUTAR DE NOVO</button>
-            <button class="btn" id="menuBtn" type="button" style="width:100%;margin-top:10px;font-size:13px;padding:11px 14px;border-color:#ffb703;color:#ffd23f">🗺 &nbsp;Menu e escolha de capítulo</button>
-
-            <div style="margin-top:14px;border-top:1px dashed #6b4423;padding-top:12px">
-              <p style="margin:0 0 8px;font-size:13.5px;color:#f3ddb0;line-height:1.45">🤠 Sozinho é difícil segurar a invasão.<br><b style="color:#fff">Chame um amigo pra tentar bater seu recorde!</b></p>
-              <button class="btn" id="shareBtn" type="button" style="width:100%;font-size:15px;padding:13px 18px;border-color:#74ff5e;color:#d9ffd0;background:linear-gradient(180deg,#1a3a12,#0d2008);box-shadow:0 4px 0 #071503,0 8px 22px rgba(116,255,94,.28)">📣 &nbsp;COMPARTILHAR COM AMIGOS</button>
-              <p id="shareStatus" style="margin:8px 0 0;font-size:12.5px;color:#d8b98a;min-height:16px;line-height:1.4"></p>
+            <button class="btn primary cta" id="againBtn" type="button" style="font-family:'Rye',serif;font-weight:400">↻ &nbsp;LEVANTAR E LUTAR DE NOVO</button>
+            <div class="row2">
+              <button class="btn gold" id="menuBtn" type="button">🗺 &nbsp;Menu e capítulos</button>
+              <button class="btn share" id="shareBtn" type="button">📣 &nbsp;Chamar amigos</button>
             </div>
+            <p class="sharetxt">🤠 Sozinho é difícil segurar a invasão. <b style="color:#fff">Chame um amigo pra bater seu recorde!</b></p>
+            <p id="shareStatus" role="status" aria-live="polite"></p>
           </div>
         </div>
 
@@ -407,11 +455,12 @@
         </div>
 
         <!-- PAUSE -->
-        <div class="overlay" id="pauseOverlay" hidden>
+        <div class="overlay" id="pauseOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
           <div class="card">
-            <h2>⏸ Pausa na varanda</h2>
+            <h2 id="pauseTitle">⏸ Pausa na varanda</h2>
             <p>Tome um gole. Os aliens esperam — por enquanto.</p>
-            <button class="btn primary" id="resumeBtn" type="button" style="padding:13px 24px">▶ Voltar pro tiroteio</button>
+            <button class="btn primary cta" id="resumeBtn" type="button">▶ Voltar pro tiroteio</button>
+            <button class="btn gold block" id="pauseRestartBtn" type="button" style="margin-top:36px">↻ Recomeçar partida</button>
           </div>
         </div>
       </div>
@@ -425,7 +474,6 @@
     </section>
 
   </div>
-  <p class="footer">Arraste na arena • Setas / WASD • P = pausar</p>
 </div>
 
 <script>
@@ -675,14 +723,35 @@ function playVoice(name){
     voiceSrc=src; src.start();
   }catch(e){ voiceSrc=null; }
 }
+// A música é só do MENU: menuMusic=true com o menu aberto; false no cartão de capítulo, na partida e na tela de morte
+// (silêncio ali para a fala da Lua e o jogo respirarem). Tudo que chama musicStart() respeita essa flag.
+var MUSIC_VOL=0.22, menuMusic=true, musicFadeT=0;
 function musicStart(){
-  if(!soundOn||!audioUnlocked||musicBad||document.hidden) return;
+  if(!menuMusic||!soundOn||!audioUnlocked||musicBad||document.hidden) return;
   try{
-    if(!music){ music=new Audio(MUSIC_SRC); music.loop=true; music.volume=0.22; music.addEventListener('error',function(){ musicBad=true; }); }
+    if(musicFadeT){ clearInterval(musicFadeT); musicFadeT=0; }
+    if(!music){ music=new Audio(MUSIC_SRC); music.loop=true; music.addEventListener('error',function(){ musicBad=true; }); }
+    music.volume=MUSIC_VOL;
     var pr=music.play(); if(pr&&pr.catch) pr.catch(function(){});
   }catch(e){}
 }
-function musicStop(){ try{ if(music) music.pause(); }catch(e){} }
+// fade=true: some em ~0,4s (timer curto, nada por frame); sem fade, pausa na hora
+function musicStop(fade){
+  try{
+    if(musicFadeT){ clearInterval(musicFadeT); musicFadeT=0; }
+    if(!music||music.paused) return;
+    if(fade!==true){ music.pause(); music.volume=MUSIC_VOL; return; }
+    var steps=6;
+    musicFadeT=setInterval(function(){
+      try{
+        steps--;
+        if(steps<=0||!music){ clearInterval(musicFadeT); musicFadeT=0; if(music){ music.pause(); music.volume=MUSIC_VOL; } }
+        else music.volume=MUSIC_VOL*steps/6;
+      }catch(e){ clearInterval(musicFadeT); musicFadeT=0; }
+    },70);
+  }catch(e){}
+}
+function musicMenu(on){ menuMusic=!!on; if(on) musicStart(); else musicStop(true); }
 function audioGesture(){
   if(!audioUnlocked){
     audioUnlocked=true;
@@ -914,7 +983,7 @@ function closeStory(){
 // Voltar do cartão de capítulo ao menu: a partida criada por trás do cartão é descartada (sem morte, ouro nem save)
 function backToMenu(){
   if(!state||state.story!==chapterOverlay) return;
-  stopVoice(); chapterOverlay.hidden=true; state.story=null; state.running=false; last=0; lastCard=0;
+  stopVoice(); musicMenu(true); chapterOverlay.hidden=true; state.story=null; state.running=false; last=0; lastCard=0;
   if(raf){cancelAnimationFrame(raf); raf=0;}
   hideTelegram(); startOverlay.hidden=false; startOverlay.scrollTop=0; updateChapterSel(); draw(); beep(380,0.08,'sine',0.05);
 }
@@ -1481,7 +1550,7 @@ function loop(ts){
   raf=requestAnimationFrame(loop);
 }
 function startGame(showCard){
-  stopVoice(); if(showCard!==true) sfx('rebobinar',0.4,0,3);   // jogar de novo = a noite volta
+  stopVoice(); musicMenu(false); if(showCard!==true) sfx('rebobinar',0.4,0,3);   // jogar de novo = a noite volta
   saveNow();
   // Intersticial só ENTRE partidas (nunca na 1ª abertura) e respeitando 30s
   if(state && state.kills>0) showInterstitial('novo jogo após partida');
@@ -1497,7 +1566,7 @@ function startGame(showCard){
 function setPause(v){
   if(!state.running||state.over||state.story) return;
   state.paused=v; pauseOverlay.hidden=!v;
-  document.getElementById('pauseBtn').textContent=v?'▶ Continuar':'⏸ Pausar';
+  var _pb=document.getElementById('pauseBtn'); _pb.textContent=v?'▶':'⏸'; _pb.setAttribute('aria-label',v?'Continuar':'Pausar');
 }
 
 window.addEventListener('keydown',function(e){
@@ -1524,13 +1593,13 @@ bindHold('leftBtn','left'); bindHold('rightBtn','right'); bindHold('upBtn','up')
 
 document.getElementById('startBtn').onclick=function(){startGame(true);};
 document.getElementById('againBtn').onclick=function(){startGame(false);};
-document.getElementById('restartBtn').onclick=function(){startGame(false);};
+document.getElementById('pauseRestartBtn').onclick=function(){ document.getElementById('pauseBtn').textContent='⏸'; startGame(false); };   // recomeçar a partir da pausa (o botão do topo sumiu no celular)
 document.getElementById('chapterGoBtn').onclick=function(){closeStory();};
 document.getElementById('chapterBackBtn').onclick=backToMenu;
 document.getElementById('chapterEndBtn').onclick=function(){closeStory();};
 document.getElementById('chapterEnd2Btn').onclick=function(){closeStory();};
 document.getElementById('chapterEnd3Btn').onclick=function(){closeStory();};
-document.getElementById('menuBtn').onclick=function(){ stopVoice(); overOverlay.hidden=true; startOverlay.hidden=false; startOverlay.scrollTop=0; updateChapterSel(); };   // volta ao menu para trocar de capítulo
+document.getElementById('menuBtn').onclick=function(){ stopVoice(); musicMenu(true); overOverlay.hidden=true; startOverlay.hidden=false; startOverlay.scrollTop=0; updateChapterSel(); };   // volta ao menu para trocar de capítulo
 document.getElementById('chapPrev').onclick=function(){pickChapter(-1);};
 document.getElementById('chapNext').onclick=function(){pickChapter(1);};
 var _share=document.getElementById('shareBtn'); if(_share) _share.onclick=shareGame;
@@ -1545,7 +1614,7 @@ initFBInstant();
 loadAudioAssets();
 document.getElementById('resumeBtn').onclick=function(){setPause(false);};
 document.getElementById('pauseBtn').onclick=function(){ if(startOverlay.hidden===false) return; setPause(!state.paused); };
-document.getElementById('soundBtn').onclick=function(){ soundOn=!soundOn; this.textContent=soundOn?'🔊 Som':'🔇 Mudo'; if(soundOn){beep(660,0.07,'sine',0.05); musicStart();} else {musicStop(); stopVoice();} };
+document.getElementById('soundBtn').onclick=function(){ soundOn=!soundOn; this.textContent=soundOn?'🔊':'🔇'; this.setAttribute('aria-label',soundOn?'Som ligado':'Som desligado'); if(soundOn){beep(660,0.07,'sine',0.05); musicStart();} else {musicStop(); stopVoice();} };
 
 reset(); draw();
 })();
