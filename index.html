@@ -109,6 +109,7 @@
   @keyframes blink{50%{opacity:.15}}
   .credits{margin:8px 0 0;font-size:10px;letter-spacing:.18em;color:#e7c88f;text-transform:uppercase;line-height:1.7}
   .hintline{margin:10px 0 0;font-size:12.5px;color:#ffe9b8;text-shadow:0 2px 6px #000;line-height:1.55}
+  .saveline{margin:8px 0 0;font-family:'Special Elite',monospace;font-size:12.5px;letter-spacing:.08em;color:#ffd23f;text-shadow:0 2px 6px #000}
   .how{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 2px;text-align:left}
   .how div{background:rgba(10,4,1,.78);border:1px solid #ffb70355;border-left:4px solid var(--gold);padding:9px 11px;font-size:12.5px;line-height:1.45;color:#f3ddb0;border-radius:4px;backdrop-filter:blur(2px)}
   .how b{color:#fff;letter-spacing:.05em;text-transform:uppercase;font-size:12px}
@@ -200,6 +201,7 @@
               <button id="startBtn" type="button">▶ &nbsp;SACAR E JOGAR</button>
               <p class="press">— Aperte para jogar —</p>
               <p class="hintline">🤠 Arraste ou use <span class="kbd">←</span> <span class="kbd">→</span> <span class="kbd">↑</span> <span class="kbd">↓</span> / WASD para mover &nbsp;•&nbsp; Pegue ⭐ para evoluir</p>
+              <p class="saveline" id="saveLine">🏆 Recorde: 0 &nbsp;•&nbsp; 🪙 Ouro no cofre: 0</p>
             </div>
             <div class="bar-bottom"><span>★ &nbsp;Ao pôr do sol, no cânion&nbsp; ★</span></div>
           </div>
@@ -341,7 +343,7 @@ async function preloadInterstitial(){
 }
 async function initFBInstant(){
   setFbBadge();
-  if(typeof FBInstant==='undefined'){ setAdStatus('SDK não detectado neste navegador — modo teste (simulado). Dentro do Facebook/Messenger ele carrega sozinho.'); return; }
+  if(typeof FBInstant==='undefined'){ setAdStatus('SDK não detectado neste navegador — modo teste (simulado). Dentro do Facebook/Messenger ele carrega sozinho.'); loadLocalSave(); return; }
   try{
     await FBInstant.initializeAsync();
     try{ FBInstant.setLoadingProgress(100); }catch(e){}
@@ -349,8 +351,8 @@ async function initFBInstant(){
     FB.ready=true;
     try{ var p=FBInstant.player; if(p && p.getName) FB.playerName=p.getName()||FB.playerName; }catch(e){}
     try{ var ctx=FBInstant.context; if(ctx && ctx.getID) console.log('[FBInstant] context',ctx.getID()); }catch(e){}
-    setFbBadge(); preloadRewarded(); preloadInterstitial();
-  }catch(e){ FB.ready=false; setFbBadge(); setAdStatus('aberto fora do Instant Games — modo teste ativo.'); }
+    setFbBadge(); preloadRewarded(); preloadInterstitial(); loadPlayerSave();
+  }catch(e){ FB.ready=false; setFbBadge(); setAdStatus('aberto fora do Instant Games — modo teste ativo.'); loadLocalSave(); }
 }
 /* Mostra vídeo premiado. Recompensa SÓ no onReward (vídeo concluído). */
 function showRewardedVideo(onReward){
@@ -387,6 +389,69 @@ function showInterstitial(reason){
 
 var state, keys={}, pointer=null, last=0, raf=null, soundOn=true, audioCtx=null, best=0;
 
+/* ============================================================
+   SALVAMENTO DO JOGADOR — ouro (cofre) e recorde de pontos
+   Dentro do Facebook: nuvem da Meta via
+   FBInstant.player.getDataAsync / setDataAsync (por jogador).
+   Fora do Facebook: fallback para localStorage do navegador.
+   O ouro de cada partida soma no cofre e o recorde só sobe.
+   ============================================================ */
+var SAVE_KEY='cowboyAliensSaveV1';
+var profile={gold:0,best:0};   // dados persistidos: ouro total no cofre + recorde
+var bankedGold=0;              // ouro já salvo antes da partida atual
+var saveTimer=null;
+
+function refreshSaveLine(){
+  var el=document.getElementById('saveLine');
+  if(el) el.innerHTML='🏆 Recorde: '+profile.best+' &nbsp;•&nbsp; 🪙 Ouro no cofre: '+profile.gold;
+}
+function applyLoadedSave(d){
+  if(!d) { refreshSaveLine(); return; }
+  var g=parseInt(d.gold,10), b=parseInt(d.best,10);
+  if(!isNaN(g)&&g>profile.gold) profile.gold=g;
+  if(!isNaN(b)&&b>profile.best) profile.best=b;
+  if(profile.best>best) best=profile.best;
+  if(!state||state.gold===0) bankedGold=profile.gold;
+  refreshSaveLine();
+  if(state) updateHUD();
+}
+function loadLocalSave(){
+  try{ var raw=localStorage.getItem(SAVE_KEY); if(raw) applyLoadedSave(JSON.parse(raw)); else refreshSaveLine(); }
+  catch(e){ refreshSaveLine(); }
+}
+async function loadPlayerSave(){
+  // Caminho oficial dentro do Facebook/Messenger — nuvem da Meta
+  if(FB.ready && typeof FBInstant!=='undefined' && FBInstant.player && FBInstant.player.getDataAsync){
+    try{
+      var data=await FBInstant.player.getDataAsync([SAVE_KEY]);
+      if(data && data[SAVE_KEY]){ applyLoadedSave(data[SAVE_KEY]); return; }
+    }catch(e){ /* nuvem indisponível: cai pro aparelho */ }
+  }
+  loadLocalSave();
+}
+function persistSave(){
+  var payload={}; payload[SAVE_KEY]={gold:profile.gold,best:profile.best};
+  // Espelho local: funciona fora do Facebook e como cópia de segurança
+  try{ localStorage.setItem(SAVE_KEY,JSON.stringify(payload[SAVE_KEY])); }catch(e){}
+  // Nuvem da Meta (só grava de verdade dentro do Instant Game)
+  if(FB.ready && typeof FBInstant!=='undefined' && FBInstant.player && FBInstant.player.setDataAsync){
+    try{ FBInstant.player.setDataAsync(payload).catch(function(){}); }catch(e){}
+  }
+  refreshSaveLine();
+}
+function consolidateSave(){
+  if(!state) return false;
+  var total=bankedGold+state.gold, nb=Math.max(profile.best,best);
+  if(total===profile.gold && nb===profile.best) return false;
+  profile.gold=total; profile.best=nb; return true;
+}
+function saveNow(){ if(saveTimer){clearTimeout(saveTimer); saveTimer=null;} if(consolidateSave()) persistSave(); else refreshSaveLine(); }
+function scheduleSave(){
+  if(saveTimer) return;
+  saveTimer=setTimeout(function(){ saveTimer=null; if(consolidateSave()) persistSave(); },1200);
+}
+document.addEventListener('visibilitychange',function(){ if(document.hidden) saveNow(); });
+
 function beep(freq,dur,type,vol){
   if(!soundOn) return;
   try{
@@ -401,6 +466,7 @@ function beep(freq,dur,type,vol){
 }
 
 function reset(){
+  bankedGold=profile.gold;
   state={
     running:false, paused:false, over:false, choosing:false,
     time:0, score:0, gold:0, wave:1, waveTimer:0, spawnTimer:0,
@@ -428,8 +494,9 @@ function updateHUD(){
   hpText.textContent='VIDA '+Math.ceil(p.hp)+' / '+p.maxHp;
   xpFill.style.width=Math.min(100,state.xp/state.xpNext*100)+'%';
   xpText.textContent='NÍVEL '+state.level+' — XP '+state.xp+' / '+state.xpNext;
-  scoreEl.textContent=state.score; waveEl.textContent=state.wave; goldEl.textContent=state.gold;
+  scoreEl.textContent=state.score; waveEl.textContent=state.wave; goldEl.textContent=bankedGold+state.gold;
   if(state.score>best){best=state.score; if(bestEl) bestEl.textContent=best;}
+  if(bankedGold+state.gold!==profile.gold || best>profile.best) scheduleSave();
 }
 
 function spawnEnemy(boss){
@@ -579,7 +646,9 @@ function update(dt){
 }
 function gameOver(){
   state.over=true; state.running=false;
-  document.getElementById('finalStats').innerHTML='🏆 Pontos: <b>'+state.score+'</b> &nbsp;•&nbsp; 🌅 Investidas: <b>'+state.wave+'</b> &nbsp;•&nbsp; 👽 Aliens abatidos: <b>'+state.kills+'</b> &nbsp;•&nbsp; ⭐ Nível: <b>'+state.level+'</b><br>🪙 Ouro saqueado: <b>'+state.gold+'</b>';
+  var newRecord=best>profile.best;
+  saveNow();
+  document.getElementById('finalStats').innerHTML='🏆 Pontos: <b>'+state.score+'</b> &nbsp;•&nbsp; 🌅 Investidas: <b>'+state.wave+'</b> &nbsp;•&nbsp; 👽 Aliens abatidos: <b>'+state.kills+'</b> &nbsp;•&nbsp; ⭐ Nível: <b>'+state.level+'</b><br>🪙 Ouro saqueado: <b>'+state.gold+'</b> &nbsp;•&nbsp; 💰 Cofre: <b>'+profile.gold+' ouro</b><br>'+(newRecord?'🎉 <b style="color:#ffd23f">Novo recorde: '+profile.best+' pontos!</b> — salvo na sua conta.':'🏆 Recorde: <b>'+profile.best+' pontos</b> — salvo na sua conta.');
   var rb=document.getElementById('reviveBtn'); if(rb){ rb.disabled=FB.hasRevived; rb.style.opacity=FB.hasRevived?'.5':'1'; if(FB.hasRevived) rb.querySelector('b').textContent='Reviver já usado nesta partida'; }
   overOverlay.hidden=false; beep(90,0.5,'sawtooth',0.08);
 }
@@ -740,6 +809,7 @@ function loop(ts){
   raf=requestAnimationFrame(loop);
 }
 function startGame(){
+  saveNow();
   // Intersticial só ENTRE partidas (nunca na 1ª abertura) e respeitando 30s
   if(state && state.kills>0) showInterstitial('novo jogo após partida');
   FB.hasRevived=false;
