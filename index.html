@@ -211,6 +211,16 @@
   .doorart svg{display:block;width:100%;height:100%}
   .diary{width:104px;height:124px;margin:6px auto 8px;padding:4px;border:2px solid #6b4423;border-radius:3px;background:radial-gradient(ellipse at 50% 40%,#efe0b4,#d4b676 70%,#a98245);box-shadow:inset 0 0 22px rgba(80,45,10,.55),0 6px 16px rgba(0,0,0,.5);transform:rotate(-1.5deg)}
   .diary svg{display:block;width:100%;height:100%}
+  .cellart{width:120px;height:110px;margin:6px auto 8px;filter:drop-shadow(0 0 14px rgba(116,255,94,.35))}
+  .canart{width:96px;height:106px;margin:4px auto 6px}
+  .cellart svg,.canart svg{display:block;width:100%;height:100%}
+  .dawnart{height:64px;margin:6px 0 8px;border-radius:6px;border:2px solid #8a5a2b;background:radial-gradient(circle at 50% 110%,#fff3b0 0,#ffd23f 14%,#fb8500 30%,rgba(251,133,0,0) 58%),linear-gradient(180deg,#5b8dd6,#f4a261 70%,#e76f51)}
+  .postcred{font-family:'Special Elite',monospace;color:var(--muted)}
+  .postcred.lua{font-size:15px!important;color:#bef264;text-align:center}
+  .quote .who[hidden]{display:none}
+  .telegram.mem{background:#0d1a14;color:#d9ffcf;border-color:#3f8f2a;box-shadow:0 0 18px rgba(116,255,94,.35)}
+  .telegram.mem b{color:#74ff5e}
+  .choice span.mem{font-family:'Special Elite',monospace;color:#9ee28a;font-style:italic}
   @media(prefers-reduced-motion:reduce){.telegram{transition:none}}
   @media(max-height:760px){.story .card h2{font-size:21px}.story .card p{font-size:12.5px;margin:4px 0}.cc-art{font-size:26px;margin:0 0 2px}.cc-img{height:96px}.diary{width:88px;height:104px;margin:4px auto 6px}.doorart{width:84px;height:100px;margin:4px auto 6px}.quote img.who{width:40px;height:40px;flex-basis:40px}.quote{padding:7px 9px;margin:8px 0}.quote i{font-size:12.5px}}
   /* entrada suave dos overlays (fade + "pop" do cartão) */
@@ -327,7 +337,7 @@
             <img class="cc-img" id="ccImg" src="assets/img/cap1-por-do-sol.jpg" width="560" height="315" alt="Santa Cinza ao pôr do sol, com naves sobre o cânion" onerror="this.hidden=true;document.getElementById('ccArt').hidden=false">
             <div class="cc-art" id="ccArt" aria-hidden="true" hidden>🛸 🌅 🛸</div>
             <p id="ccText">Ao pôr do sol, naves descem sobre o Cânion Rubro. Você chegou há 3 dias, sem nome e sem memória, com um revólver sem gatilho. No cabo, um símbolo estranho: <svg class="sym" aria-hidden="true"><use href="#arca-sym"/></svg></p>
-            <div class="quote"><img class="who" src="assets/img/retrato-lua.jpg" width="46" height="46" alt="Lua" onerror="var s=document.createElement('span');s.className='who';s.textContent='👧';this.parentNode.replaceChild(s,this)"><div><i id="ccQuoteTxt">“Você voltou. Deixa que eu guardo seu ouro, moço.”</i><small id="ccQuoteBy">Lua, 9 anos, com a latinha na mão</small></div></div>
+            <div class="quote"><span class="who" id="ccWhoAlt" aria-hidden="true" hidden></span><img class="who" id="ccWho" src="assets/img/retrato-lua.jpg" width="46" height="46" alt="Lua" onerror="this.hidden=true;this.setAttribute('data-bad','1');var s=document.getElementById('ccWhoAlt');s.textContent='👧';s.hidden=false"><div><i id="ccQuoteTxt">“Você voltou. Deixa que eu guardo seu ouro, moço.”</i><small id="ccQuoteBy">Lua, 9 anos, com a latinha na mão</small></div></div>
             <button class="btn primary cta" id="chapterGoBtn" type="button">▶ Defender Santa Cinza</button>
             <button class="btn gold block sep" id="chapterBackBtn" type="button">↩ Voltar ao mapa</button>
           </div>
@@ -391,8 +401,82 @@
             </div>
             <p>No fundo da mina, atrás dos veios de ouro, há uma porta de metal com o símbolo do seu revólver e a marca de uma mão. A sua mão encaixa perfeitamente. A porta abre.</p>
             <div class="quote"><span class="who" aria-hidden="true">🎩</span><div><i>“Quarenta anos cavando nessa mina, forasteiro. Essa porta nunca abriu pra ninguém. Pra você abriu sem fazer força.”</i><small>Coronel Bento Galvão</small></div></div>
-            <p class="next">Capítulo 4: <b>em breve</b>. Atrás da porta, só escuridão.</p>
+            <p class="next">Próximo capítulo: <b>“A Arca”</b>. Começa na sua próxima partida.</p>
             <button class="btn primary cta" id="chapterEnd3Btn" type="button">▶ Continuar a noite</button>
+          </div>
+        </div>
+
+        <!-- HISTÓRIA — fim do Capítulo 4 (ao derrubar o Guardião 6) -->
+        <div class="overlay story" id="chapterEnd4Overlay" hidden>
+          <div class="card">
+            <p class="kicker">Fim do Capítulo 4</p>
+            <h2>A Cela Vazia</h2>
+            <div class="cellart" aria-hidden="true">
+              <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="112" height="102" rx="8" fill="#0b1214" stroke="#334046" stroke-width="3"/>
+                <rect x="22" y="14" width="76" height="70" rx="4" fill="rgba(116,255,94,.12)" stroke="#74ff5e" stroke-width="2"/>
+                <g stroke="#74ff5e" stroke-width="2.4" opacity=".9"><path d="M34 14 V84 M46 14 V84 M58 14 V84 M70 14 V84 M82 14 V84"/></g>
+                <path d="M58 14 V84" stroke="#0b1214" stroke-width="7"/>
+                <text x="60" y="100" text-anchor="middle" font-family="'Special Elite',monospace" font-size="9.5" fill="#bef264">ABERTA HÁ 9 ANOS</text>
+              </svg>
+            </div>
+            <p>O Guardião 6 cai de joelhos e deixa você passar. No coração da nave, a cela brilha verde. As grades estão tortas para fora. Lá dentro não há ninguém.</p>
+            <div class="quote"><span class="who" aria-hidden="true">🛸</span><div><i>“CELA 1: VAZIA. ABERTA HÁ 9 ANOS. PRISIONEIROS A BORDO: 0.”</i><small>A Arca, registro de bordo</small></div></div>
+            <div class="quote"><span class="who" aria-hidden="true">🎩</span><div><i>“Nove anos atrás eu abri o veio mais rico da mina. Coincidência, forasteiro.”</i><small>Coronel Bento Galvão</small></div></div>
+            <p class="next">Próximo capítulo: <b>“A Linha do Xerife”</b>. Começa na sua próxima partida.</p>
+            <button class="btn primary cta" id="chapterEnd4Btn" type="button">▶ Continuar a noite</button>
+          </div>
+        </div>
+
+        <!-- HISTÓRIA — fim do Capítulo 5 (ao derrubar o Coronel) -->
+        <div class="overlay story" id="chapterEnd5Overlay" hidden>
+          <div class="card">
+            <p class="kicker">Fim do Capítulo 5</p>
+            <h2>A Latinha Brilha</h2>
+            <div class="canart" aria-hidden="true">
+              <svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+                <defs><radialGradient id="latG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(190,255,110,.75)"/><stop offset="1" stop-color="rgba(60,160,40,0)"/></radialGradient></defs>
+                <circle cx="50" cy="56" r="50" fill="url(#latG)"/>
+                <rect x="30" y="38" width="40" height="52" rx="5" fill="#8a8f96" stroke="#2a2e33" stroke-width="2.5"/>
+                <ellipse cx="50" cy="38" rx="20" ry="6" fill="#bef264" stroke="#2a2e33" stroke-width="2.5"/>
+                <path d="M33 54 H67 M33 72 H67" stroke="#5d636b" stroke-width="2"/>
+                <circle cx="44" cy="30" r="3" fill="#ffd23f"/><circle cx="56" cy="24" r="2.4" fill="#ffd23f"/><circle cx="50" cy="16" r="2" fill="#ffd23f"/>
+              </svg>
+            </div>
+            <p>O Coronel cai no meio da rua em chamas, rindo.</p>
+            <div class="quote"><span class="who" aria-hidden="true">🎩</span><div><i>“Você acha que fui eu que abri aquela cela? Eu só vendi o ouro, forasteiro. Quem compra... é ela.”</i><small>Coronel Bento Galvão</small></div></div>
+            <p>Da fumaça sai uma menina com uma latinha nas mãos. A latinha brilha verde.</p>
+            <div class="quote"><img class="who" src="assets/img/retrato-lua.jpg" width="46" height="46" alt="Lua" onerror="var s=document.createElement('span');s.className='who';s.textContent='👧';this.parentNode.replaceChild(s,this)"><div><i>“Obrigada por guardar tudo pra mim, moço. Foram muitas noites.”</i><small>Lua</small></div></div>
+            <p class="next">Último capítulo: <b>“Lua”</b>. Começa na sua próxima partida.</p>
+            <button class="btn primary cta" id="chapterEnd5Btn" type="button">▶ Continuar a noite</button>
+          </div>
+        </div>
+
+        <!-- HISTÓRIA — fim do Capítulo 6: a escolha do jogador -->
+        <div class="overlay story" id="chapterEnd6Overlay" hidden>
+          <div class="card">
+            <p class="kicker">Fim do Capítulo 6</p>
+            <h2>A Lua Caiu</h2>
+            <p>A boca no céu se fecha. Lua está de joelhos no topo do cânion, pequena de novo, abraçada na latinha. Todo o ouro que você guardou, noite após noite, está ali dentro.</p>
+            <div class="quote"><img class="who" src="assets/img/retrato-lua.jpg" width="46" height="46" alt="Lua" onerror="var s=document.createElement('span');s.className='who';s.textContent='👧';this.parentNode.replaceChild(s,this)"><div><i>“Eu nunca menti pra você, moço. Eu disse que guardava. Eu guardei.”</i><small>Lua</small></div></div>
+            <div class="quote"><span class="who" aria-hidden="true">🛸</span><div><i>“GUARDIÃO 7: O OURO DO COFRE PODE SELAR A CELA. A NOITE ACABA. O GUARDIÃO ACABA JUNTO.”</i><small>A Arca</small></div></div>
+            <p class="next">O que você faz com o ouro?</p>
+            <button class="btn primary cta" id="endDawnBtn" type="button">🌅 Devolver o ouro · Amanhecer</button>
+            <button class="btn gold block sep" id="endNightBtn" type="button">🌙 Ficar com o ouro · Noite Eterna</button>
+          </div>
+        </div>
+
+        <!-- HISTÓRIA — Final A: Amanhecer (e a cena depois dos créditos) -->
+        <div class="overlay story" id="dawnOverlay" hidden>
+          <div class="card">
+            <p class="kicker">Final · Amanhecer</p>
+            <h2>O Sol Nasce em Santa Cinza</h2>
+            <div class="dawnart" aria-hidden="true"></div>
+            <p>Você derrama o ouro da latinha sobre a cela e a Arca se fecha. Pela primeira vez, o sol nasce. A luz atravessa o seu casaco, depois as suas mãos. O Guardião só existia durante a noite.</p>
+            <div class="quote"><span class="who" aria-hidden="true">✝️</span><div><i>“Vá em paz, filho. Seja lá o que você for.”</i><small>Padre Tobias Arruda</small></div></div>
+            <p class="postcred"><b>1888. Outra cidade.</b> Uma estrela cai num milharal. Um menino encontra um revólver sem gatilho. Fora da tela, uma voz de criança:</p>
+            <p class="postcred lua">“Oi, moço. Você voltou.”</p>
+            <button class="btn primary cta" id="dawnBtn" type="button">↻ Voltar ao pôr do sol</button>
           </div>
         </div>
 
@@ -492,12 +576,12 @@ var startOverlay=document.getElementById('startOverlay'),levelOverlay=document.g
 
 var BALL_TYPES={
   basic:{name:'Chumbo',color:'#f5ead6',emoji:'🔘',dmg:12,speed:340,cd:900,r:8,desc:'Tiro sólido e confiável de pistoleiro.'},
-  fire:{name:'Bala de Fogo',color:'#ff6b1a',emoji:'🔥',dmg:16,speed:330,cd:1200,r:9,desc:'Explode em área e incendeia a horda.'},
-  ice:{name:'Congelante',color:'#7dd3fc',emoji:'❄️',dmg:10,speed:360,cd:1000,r:9,desc:'Congela e deixa os aliens lentos.'},
-  bolt:{name:'Elétrica',color:'#facc15',emoji:'⚡',dmg:11,speed:430,cd:1100,r:8,desc:'Tecnologia alien roubada: pula entre inimigos.'},
-  poison:{name:'Tóxica',color:'#a3e635',emoji:'☠️',dmg:8,speed:320,cd:950,r:9,desc:'Veneno alien: dano contínuo por 3s.'},
-  shadow:{name:'Fantasma',color:'#c084fc',emoji:'👻',dmg:15,speed:380,cd:1250,r:9,desc:'Atravessa os invasores como um espectro.'},
-  vamp:{name:'Vampírica',color:'#f9a8d4',emoji:'🩸',dmg:11,speed:350,cd:1300,r:8,desc:'Rouba vida dos aliens a cada acerto.'}
+  fire:{name:'Bala de Fogo',color:'#ff6b1a',emoji:'🔥',dmg:16,speed:330,cd:1200,r:9,desc:'Explode em área e incendeia a horda.',mem:'Lembro do casco da Arca em chamas, caindo no cânion.'},
+  ice:{name:'Congelante',color:'#7dd3fc',emoji:'❄️',dmg:10,speed:360,cd:1000,r:9,desc:'Congela e deixa os aliens lentos.',mem:'Lembro do frio entre as estrelas.'},
+  bolt:{name:'Elétrica',color:'#facc15',emoji:'⚡',dmg:11,speed:430,cd:1100,r:8,desc:'Tecnologia alien roubada: pula entre inimigos.',mem:'Lembro de corredores acesos. Seis homens andavam neles antes de mim.'},
+  poison:{name:'Tóxica',color:'#a3e635',emoji:'☠️',dmg:8,speed:320,cd:950,r:9,desc:'Veneno alien: dano contínuo por 3s.',mem:'Lembro do cheiro da cela. Verde e doce.'},
+  shadow:{name:'Fantasma',color:'#c084fc',emoji:'👻',dmg:15,speed:380,cd:1250,r:9,desc:'Atravessa os invasores como um espectro.',mem:'Lembro por que não tenho sombra. Nunca tive.'},
+  vamp:{name:'Vampírica',color:'#f9a8d4',emoji:'🩸',dmg:11,speed:350,cd:1300,r:8,desc:'Rouba vida dos aliens a cada acerto.',mem:'Essa não veio da Arca. Veio de dentro da cela.'}
 };
 
 /* ============================================================
@@ -671,7 +755,8 @@ var ASSET_AUDIO={
   estrela:'assets/sfx/estrela-coleta.mp3', nave:'assets/sfx/nave-mae-chegando.mp3', telegrama:'assets/sfx/telegrama.mp3',
   rebobinar:'assets/sfx/loop-rebobinar.mp3',
   voz1:'assets/voz/01-voce-voltou.mp3', voz2:'assets/voz/02-ate-hoje.mp3', voz3:'assets/voz/03-caiu-mais-longe.mp3', voz4:'assets/voz/04-guardei-seu-ouro.mp3', voz5:'assets/voz/05-o-sexto.mp3',
-  voz7:'assets/voz/07-perto-do-poco.mp3', voz8:'assets/voz/08-pega-o-brilhinho.mp3'   // cartões dos Caps. 2 e 3 (a 06 fica de fora: spoiler)
+  voz7:'assets/voz/07-perto-do-poco.mp3', voz8:'assets/voz/08-pega-o-brilhinho.mp3',   // cartões dos Caps. 2 e 3
+  voz6:'assets/voz/06-obrigada-muitas-noites.mp3'   // cena de fim do Cap. 5 (endVoice)
 };
 var MUSIC_SRC='assets/musica/tema-principal.mp3';
 var sfxBuf={}, sfxLast={}, sfxActive=0, voiceSrc=null, audioUnlocked=false, music=null, musicBad=false;
@@ -774,7 +859,8 @@ function reset(){
     level:1, xp:0, xpNext:8, kills:0, shake:0, bossActive:false,
     story:null, storyPending:0, tgT:0, tg1:false,
     chapter:selChapter, eco:ecoStart(selChapter), clockBoss:null, clk:null, rewindFx:0,
-    nug:[], nugT:4500, pull:0
+    nug:[], nugT:4500, pull:0,
+    ebul:[], luaBoss:null   // Caps. 4-6: projéteis inimigos (Guardião 6, Coronel, Latinha) e o chefe final em 3 fases
   };
   hideTelegram(); updateHUD(); renderInv();
 }
@@ -800,21 +886,37 @@ function updateHUD(){
 }
 
 function spawnEnemy(boss){
-  var roll=Math.random(), ch2=state.chapter>=2, ch3=state.chapter>=3;   // Cap. 2: Brutamontes desde a investida 1 (~25%), mais fracos nas 2 primeiras; Cap. 3: Mineiros Esverdeados (~24%)
+  var C=CHAPTERS[state.chapter], roll=Math.random(), ch2=state.chapter>=2, ch3=!!C.miners, bt=C.bats||0.18;   // Cap. 2: Brutamontes desde a investida 1 (~25%), mais fracos nas 2 primeiras; Caps. 3 e 5: Mineiros Esverdeados (~24%); Cap. 6: mais morcegos
   var type='slime', hp=22+state.wave*7, sp=26+state.wave*1.6, r=14, col='#4ade80', score=10;
-  if(boss){var bk=CHAPTERS[state.chapter].boss, cl=bk==='clock', dr=bk==='drill'; type=dr?'drill':cl?'clock':'boss';hp=420+state.wave*90;if(dr) hp=Math.round(hp*0.85);   // Escavadeira: 15% menos HP, pois fica invulnerável enquanto cava
-    sp=14;r=34;col=dr?'#9a8a6a':cl?'#d9b36a':'#a3e635';score=500;}
-  else if(roll<0.18 && state.wave>=2){type='bat';hp=13+state.wave*4;sp=58+state.wave*2;r=11;col='#c084fc';score=15;}
-  else if(ch3 && roll>=0.18 && roll<0.42){type='miner';hp=34+state.wave*9;sp=24+state.wave*1.2;r=15;col='#6fa84a';score=20;}   // Mineiro Esverdeado: ao morrer, divide-se em duas gosmas
+  if(boss){var bk=C.boss, BT={batedora:'boss',clock:'clock',drill:'drill',g6:'g6',colonel:'colonel',lua:'lua'}, BC={boss:'#a3e635',clock:'#d9b36a',drill:'#9a8a6a',g6:'#9ca3af',colonel:'#f5ead6',lua:'#bef264'};
+    type=BT[bk]||'boss'; hp=420+state.wave*90; if(type==='drill') hp=Math.round(hp*0.85);   // Escavadeira: 15% menos HP, pois fica invulnerável enquanto cava
+    sp=14;r=type==='g6'?22:type==='colonel'?26:34;col=BC[type];score=500;}
+  else if(roll<bt && state.wave>=2){type='bat';hp=13+state.wave*4;sp=58+state.wave*2;r=11;col='#c084fc';score=15;}
+  else if(ch3 && roll>=bt && roll<bt+0.24){type='miner';hp=34+state.wave*9;sp=24+state.wave*1.2;r=15;col='#6fa84a';score=20;}   // Mineiro Esverdeado: ao morrer, divide-se em duas gosmas
   else if(roll>(ch2?0.75:0.86) && state.wave>=(ch2?1:3) && (state.wave>1||state.time>8000)){type='brute';hp=70+state.wave*16;if(ch2&&state.wave<3) hp=Math.round(hp*0.7);sp=19;r=21;col='#65a30d';score=30;}
   var x=26+Math.random()*(W-52);
   var en={x:x,y:boss?54:-r,r:r,hp:hp,maxHp:hp,speed:sp,type:type,color:col,score:score,slow:0,poison:0,poisonTick:0,burn:0,hitFlash:0,wob:Math.random()*6.28};
+  if(!boss && C.sides && Math.random()<0.32){   // Cap. 5: a linha rompida, o Enxame também entra pelas laterais
+    var sd=Math.random()<0.5; en.x=sd?W+r:-r; en.y=70+Math.random()*(H*0.42); en.vx=(sd?-1:1)*(70+state.wave*3);
+  }
   state.enemies.push(en);
-  if(type==='drill'){ en.ph=0; en.pt=DRILL_UP; en.tx=en.x; en.ty=en.y; en.cd=0; en.y=82; }   // y=82: o corpo comprido cabe inteiro na tela
+  if(boss) en.y=bossHome(en,en.y);
+  if(type==='g6'){ en.y=bossHome(en,90); en.cd=1600; en.say=7000; addText(W/2,150,'“VOLTA. VOCÊ NÃO SABE O QUE TEM LÁ DENTRO.”','#d1d5db',13); }
+  if(type==='colonel'){ en.y=bossHome(en,100); en.cd=1800; en.dir=1; }
+  if(type==='lua'){ state.luaBoss=en; luaPhase(en,1); }
+  if(type==='drill'){ en.ph=0; en.pt=DRILL_UP; en.tx=en.x; en.ty=en.y; en.cd=0; en.y=bossHome(en,82); }   // y=82: o corpo comprido cabe inteiro na tela
   if(type==='clock'){ state.clockBoss=en; var sl=[]; for(var si=0;si<10;si++) sl.push({hp:0,n:0,e:[],x:[],y:[]}); state.clk={t:0,idx:0,count:0,next:9000,slots:sl}; }
 }
-function isBoss(e){ return e.type==='boss'||e.type==='clock'||e.type==='drill'; }
-function bossRecoil(e){ e.y=54; e.x=26+Math.random()*(W-52); }   // Batedora/Relojoeira: após dano de contato ou passar da borda, voltam ao topo (mantêm HP e bossActive)
+function isBoss(e){ return e.type==='boss'||e.type==='clock'||e.type==='drill'||e.type==='g6'||e.type==='colonel'||e.type==='lua'; }
+// Faixa do topo da arena coberta pelo HUD flutuante (celular em pé), em px lógicos; 0 em telas largas (HUD nas laterais).
+// Os chefes e a barra de vida do chefe ficam abaixo dela. Medida ao iniciar a partida e no resize.
+var topSafe=0;
+function measureTopSafe(){ try{ var r=canvas.getBoundingClientRect(), m=0, els=document.querySelectorAll('.bar,.stats,.fab'); if(!r.height) return;
+  for(var i=0;i<els.length;i++){ var b=els[i].getBoundingClientRect(); if(!b.height||b.right<r.left+4||b.left>r.right-4||b.top>r.top+r.height*0.4) continue; m=Math.max(m,b.bottom-r.top); }
+  topSafe=Math.max(0,Math.min(H*0.3,m/r.height*H)); }catch(e){ topSafe=0; } }
+window.addEventListener('resize',measureTopSafe);
+function bossHome(e,y){ return Math.max(y,topSafe+(topSafe>0?54:0)+e.r+14); }   // +54: a faixa do telegrama, que no celular fica logo abaixo do HUD
+function bossRecoil(e){ e.y=bossHome(e,54); e.x=26+Math.random()*(W-52); }   // Batedora/Relojoeira: após dano de contato ou passar da borda, voltam ao topo (mantêm HP e bossActive)
 function fireBall(key){
   var t=BALL_TYPES[key], o=state.owned[key], p=state.player;
   var ang=-Math.PI/2+(Math.random()*0.9-0.45);
@@ -829,10 +931,10 @@ function explode(x,y,r,dmg){
   state.enemies.forEach(function(e){ if(Math.hypot(e.x-x,e.y-y)<r+e.r) damageEnemy(e,dmg,x,y); });
 }
 function damageEnemy(e,dmg,hx,hy){
-  if(e.dead||e.ph===1) return;   // ph===1: Escavadeira cavando, invulnerável
+  if(e.dead||e.ph===1||e.inv) return;   // ph===1: Escavadeira cavando; inv: Lua menina (fase 1), invulneráveis
   e.hp-=dmg; e.hitFlash=90;
   state.texts.push({x:e.x+(Math.random()*16-8),y:e.y-10,txt:Math.round(dmg),life:520,color:'#fff',size:12});
-  if(e.hp<=0) killEnemy(e);
+  if(e.hp<=0){ if(e.type==='lua'&&e.lp<3) luaPhase(e,e.lp+1); else killEnemy(e); }   // a Lua só morre na 3ª fase
 }
 function killEnemy(e){
   if(e.dead) return; e.dead=true; state.kills++;
@@ -840,7 +942,8 @@ function killEnemy(e){
   for(var i=0;i<10;i++) state.parts.push({x:e.x,y:e.y,vx:(Math.random()-0.5)*180,vy:(Math.random()-0.5)*180,life:380,max:380,color:e.color,r:3});
   var n=isBoss(e)?14:(e.type==='brute'?3:1);
   for(var j=0;j<n;j++) state.gems.push({x:e.x+(Math.random()*24-12),y:e.y+(Math.random()*24-12),vx:(Math.random()-0.5)*60,vy:40+Math.random()*50,r:5,val:1});
-  if(isBoss(e)){var kc=CHAPTERS[state.chapter]; state.bossActive=false; state.clockBoss=null; state.clk=null; state.shake=10; beep(140,0.35,'sawtooth',0.09); addText(W/2,180,kc.bossDown,'#ffb703',20);
+  var lb=state.luaBoss; if(lb&&lb.lp===1&&!isBoss(e)){ lb.hp--; if(lb.hp<=0) luaPhase(lb,2); }   // fase 1 da Lua: só os servos caem; cada um conta
+  if(isBoss(e)){var kc=CHAPTERS[state.chapter]; state.bossActive=false; state.clockBoss=null; state.clk=null; state.luaBoss=null; state.ebul.length=0; state.shake=10; beep(140,0.35,'sawtooth',0.09); addText(W/2,180,kc.bossDown,'#ffb703',20);
     if(profile.chapter<kc.unlocks) state.storyPending=1400;   // 1ª vez: cena de fim de capítulo
     else sendTelegram(kc.again);}
   else if(!sfx('morre',0.12,90,0.5)) beep(180+Math.random()*80,0.05,'square',0.02);
@@ -852,10 +955,10 @@ function killEnemy(e){
 function addText(x,y,txt,color,size){state.texts.push({x:x,y:y,txt:txt,life:1100,color:color||'#fff',size:size||14});}
 
 /* ============================================================
-   HISTÓRIA — capítulos em CHAPTERS (HISTORIA.md); o Cap. 4 entra só com dados (mais overlay de fim e, se preciso, tipo de chefe).
+   HISTÓRIA — capítulos 1 a 6 em CHAPTERS (HISTORIA.md): dados + overlay de fim (end) + tipo de chefe (boss) + flags de mecânica.
    Telegramas por investida, cena de fim ao derrubar o 1º chefe do capítulo
    e falas da Lua na tela de morte. A Lua nunca usa "!" e nunca mente.
-   profile.chapter = maior capítulo destravado (2 = Cap. 1 concluído, 3 = Cap. 2 concluído, 4 = Cap. 3 concluído).
+   profile.chapter = maior capítulo destravado (2 = Cap. 1 concluído ... 7 = Cap. 6 concluído, o jogo zerado).
    ============================================================ */
 var CHAPTERS={
   1:{title:'O Pôr do Sol que Não Termina', date:'Santa Cinza · 13 de outubro de 1887',
@@ -915,10 +1018,73 @@ var CHAPTERS={
       {from:'LUA',note:true,txt:'a latinha tá pesada, moço. pesada de um jeito bom.'},
       {from:'DRA. FERRO',txt:'O OURO BATE NO MESMO RITMO DO SEU PULSO, FORASTEIRO. SÓ QUE AO CONTRÁRIO. STOP.'}],
     boss:'drill', bossAnn:'⚠ A ESCAVADEIRA ⚠', bossRef:'a Escavadeira', bossDown:'ESCAVADEIRA DERRUBADA! +500',
-    nuggets:true,   // mecânica do capítulo: Pepitas vivas
+    nuggets:true, miners:true,   // mecânica do capítulo: Pepitas vivas; inimigo novo: Mineiro Esverdeado
     end:'chapterEnd3Overlay', unlocks:4,
     again:{from:'CEL. GALVÃO',txt:'A PORTA NO FUNDO DA MINA É ASSUNTO DA COMPANHIA. NÃO VOLTE LÁ, FORASTEIRO. STOP.'},
-    bg:{sky:['#04020b','#150a35','#3a2a14','#1d1406','#0b0802'], sunA:.1, moonR:44, moonX:306, moonY:146, moonA:.95, church:false, mine:true}}
+    bg:{sky:['#04020b','#150a35','#3a2a14','#1d1406','#0b0802'], sunA:.1, moonR:44, moonX:306, moonY:146, moonA:.95, church:false, mine:true}},
+  4:{title:'A Arca', date:'Dentro da nave · 13 de outubro de 1887',
+    img:'assets/img/cap4-a-arca.jpg', alt:'O Forasteiro e um pistoleiro mais velho e quebrado diante de uma cela verde no coração da nave', art:'🛸 ⟁ 🛸',
+    text:'Atrás da porta da mina há uma nave inteira enterrada no cânion. As paredes se curvam e as balas quicam em ângulos novos. Uma voz de metal sabe o seu número. Escolha munições novas: cada uma devolve uma lasca de memória.',
+    quote:{txt:'“GUARDIÃO 7. BEM-VINDO DE VOLTA.”', by:'A Arca, voz de bordo', who:'🛸'},
+    tg:{
+      1:{from:'A ARCA',txt:'GUARDIÃO 7 RECONHECIDO. BEM-VINDO DE VOLTA. STOP.'},
+      2:{from:'DRA. FERRO',txt:'AS PAREDES SÃO DO MESMO METAL DA PLACA. AQUI DENTRO AS BALAS NÃO QUICAM RETO. STOP.'},
+      3:{from:'A ARCA',txt:'GUARDIÃO 7: CORPO FABRICADO A BORDO. A ARMA É UM PEDAÇO DESTA NAVE. STOP.'},
+      4:{from:'LUA',note:true,txt:'não demora aí dentro, moço. lá é frio.'},
+      5:{from:'A ARCA',txt:'ALERTA: GUARDIÃO 6 ATIVO. ELE NÃO RECONHECE MAIS NINGUÉM. STOP.'}},
+    rep:{from:'A ARCA',txt:'GUARDIÃO 6 REATIVADO. A NAVE NÃO DEIXA NINGUÉM DESCANSAR. STOP.'},
+    night:[
+      {from:'DRA. FERRO',txt:'SEU CORAÇÃO BATE AO CONTRÁRIO PORQUE NUNCA FOI DE GENTE, FORASTEIRO. STOP.'},
+      {from:'A ARCA',txt:'REGISTRO DE BORDO. PRISIONEIROS: 1. GUARDIÕES PERDIDOS: 6. STOP.'},
+      {from:'LUA',note:true,txt:'eu desenhei a nave também. por dentro.'},
+      {from:'CEL. GALVÃO',txt:'O QUE TEM AÍ DENTRO É PROPRIEDADE DA COMPANHIA, FORASTEIRO. STOP.'}],
+    boss:'g6', bossAnn:'⚠ O GUARDIÃO 6 ⚠', bossRef:'o Guardião 6', bossDown:'GUARDIÃO 6 CAIU! +500',
+    curved:true,   // paredes curvas (as Memórias nas cartas de munição valem do Cap. 4 em diante)
+    end:'chapterEnd4Overlay', unlocks:5,
+    again:{from:'A ARCA',txt:'CELA 1: VAZIA. ABERTA HÁ 9 ANOS. STOP.'},
+    bg:{sky:['#030607','#0a1416','#122326','#0b1517','#05090a'], sunA:0, moonR:52, moonX:312, moonY:122, moonA:.95, ark:true}},
+  5:{title:'A Linha do Xerife', date:'Santa Cinza em chamas · 13 de outubro de 1887',
+    img:'assets/img/cap5-linha-do-xerife.jpg', alt:'O Forasteiro encara o Coronel Galvão, meio tomado pelo Enxame, na rua principal em chamas', art:'🔥 🎩 🔥',
+    text:'Santa Cinza arde. Tudo aponta para o Coronel Galvão: ele não envelhece desde 1847 e foi visto descendo à mina com uma carroça de ouro. A linha de sal do Padre rachou. Agora você pode subir até o topo, mas o Enxame também entra pelos lados.',
+    quote:{txt:'“Progresso tem preço, forasteiro. Alguém sempre paga.”', by:'Coronel Bento Galvão', who:'🎩'},
+    tg:{
+      1:{from:'PADRE TOBIAS',txt:'A LINHA DE SAL RACHOU, FILHO. ELA NUNCA SEGUROU OS ALIENS. SEGURAVA VOCÊ. STOP.'},
+      2:{from:'DRA. FERRO',txt:'GALVÃO NÃO ENVELHECE DESDE 1847. OLHOS VERDES. TUDO APONTA PRA ELE. STOP.'},
+      3:{from:'PADRE TOBIAS',txt:'ELES ENTRAM PELOS LADOS AGORA. A CIDADE INTEIRA VIROU ARENA. STOP.'},
+      4:{from:'LUA',note:true,txt:'tô chegando, moço. segura mais um pouco.'},
+      5:{from:'CEL. GALVÃO',txt:'AO PÔR DO SOL, FORASTEIRO. NA RUA PRINCIPAL. SÓ NÓS DOIS. STOP.'}},
+    rep:{from:'DRA. FERRO',txt:'O CORONEL LEVANTOU DE NOVO. O OURO ESCORRE DELE COMO SANGUE. STOP.'},
+    night:[
+      {from:'CEL. GALVÃO',txt:'PROGRESSO TEM PREÇO. ESTA CIDADE ESTÁ PAGANDO. STOP.'},
+      {from:'DRA. FERRO',txt:'O FOGO NÃO QUEIMA AS NAVES. SÓ AS CASAS. STOP.'},
+      {from:'LUA',note:true,txt:'a latinha tá quase cheia.'},
+      {from:'PADRE TOBIAS',txt:'REZE, FILHO. OU ATIRE. HOJE DÁ NO MESMO. STOP.'}],
+    boss:'colonel', bossAnn:'⚠ O CORONEL ⚠', bossRef:'o Coronel', bossDown:'O CORONEL CAIU! +500',
+    free:true, sides:true, miners:true,   // a linha rompida: o cowboy sobe e o Enxame entra pelas laterais
+    end:'chapterEnd5Overlay', unlocks:6, endVoice:'voz6',
+    again:{from:'LUA',note:true,txt:'a latinha tá cheia, moço. falta pouco.'},
+    bg:{sky:['#140303','#4a0d05','#a52c0a','#3d0f04','#160502'], sunA:.42, moonR:62, moonX:330, moonY:128, moonA:.9, city:true}},
+  6:{title:'Lua', date:'Topo do Cânion Rubro · a última noite',
+    img:'assets/img/cap6-lua.jpg', alt:'Uma lua com dentes ocupa metade do céu sobre o cânion; uma menina ergue uma latinha brilhando diante do Forasteiro', art:'🌕 🦷 🌕',
+    text:'A lua ocupa metade do céu e tem dentes. Todo o ouro que você guardou, noite após noite, foi entregue a alguém. Agora ela tem o bastante para abrir o céu. Atire nos servos primeiro: ela não deixa ninguém chegar perto.',
+    quote:{txt:'“Você voltou. Deixa que eu guardo seu ouro, moço.”', by:'Lua, a Faminta', voice:'voz1'},
+    tg:{
+      1:{from:'PADRE TOBIAS',txt:'A LUA DESCEU, FILHO. NÃO É LUA. NUNCA FOI. STOP.'},
+      2:{from:'DRA. FERRO',txt:'OS MORCEGOS NUNCA PASSARAM PELA CASA DA MENINA. ELES OBEDECEM A ELA. STOP.'},
+      3:{from:'LUA',note:true,txt:'cada pepita que você me deu abriu um pouquinho o céu.'},
+      4:{from:'A ARCA',txt:'SELO EM 3%. GUARDIÃO 7, O OURO DO COFRE AINDA PODE FECHAR A CELA. STOP.'},
+      5:{from:'LUA',note:true,txt:'vem, moço. eu tô aqui em cima.'}},
+    rep:{from:'LUA',note:true,txt:'de novo, moço. a gente sempre volta pra cá.'},
+    night:[
+      {from:'A ARCA',txt:'A NOITE SÓ ACABA SE O SELO FECHAR. STOP.'},
+      {from:'LUA',note:true,txt:'eu nunca menti pra você.'},
+      {from:'PADRE TOBIAS',txt:'O CÉU JÁ SANGROU UMA VEZ SOBRE ESSE CÂNION, FILHO. STOP.'},
+      {from:'DRA. FERRO',txt:'ATIRE NOS SERVOS PRIMEIRO. ELA NÃO DEIXA NINGUÉM CHEGAR PERTO. STOP.'}],
+    boss:'lua', bossAnn:'⚠ LUA ⚠', bossRef:'a Lua', bossDown:'A FAMINTA CAIU! +500',
+    free:true, bats:0.3,   // a linha continua rompida; mais morcegos (obedecem a ela)
+    end:'chapterEnd6Overlay', unlocks:7,
+    again:{from:'LUA',note:true,txt:'até amanhã, moço. quer dizer... até hoje.'},
+    bg:{sky:['#05010d','#1a0735','#2c0e47','#170925','#0a0410'], sunA:0, moonR:150, moonX:210, moonY:40, moonA:1, top:true}}
 };
 var CH_IMPL=Object.keys(CHAPTERS).length;   // capítulos implementados
 var selChapter=1, chapPicked=false, lastCard=0;
@@ -933,7 +1099,7 @@ function updateChapterSel(){
   if(kk) kk.textContent='Capítulo '+selChapter;
   if(cl) cl.textContent=c.title;
   if(dots){ var dh=''; for(var di=1;di<=CH_IMPL;di++) dh+='<i class="'+(di===selChapter?'cur':di<=av?'on':'')+'"></i>'; dots.innerHTML=dh; }   // bolinhas: capítulo atual (dourada) e destravados
-  if(sub) sub.textContent=profile.chapter>selChapter?('✓ Concluído'+(selChapter===CH_IMPL?' · próximo capítulo em breve':' · use ▶ para o próximo')):(selChapter<CH_IMPL?lockHint(selChapter):'');
+  if(sub) sub.textContent=profile.chapter>selChapter?('✓ Concluído'+(selChapter===CH_IMPL?' · a noite agora é sua':' · use ▶ para o próximo')):(selChapter<CH_IMPL?lockHint(selChapter):'');
   // Setas sempre visíveis quando há mais de um capítulo implementado; o seguinte aparece com cadeado até ser destravado
   if(pv){ pv.hidden=CH_IMPL<2; pv.disabled=selChapter<=1; }
   if(nx){ nx.hidden=CH_IMPL<2; nx.disabled=selChapter>=CH_IMPL; nx.textContent=selChapter>=av&&selChapter<CH_IMPL?'🔒':'▶'; }
@@ -952,6 +1118,8 @@ function fillChapterCard(n){
   var c=CHAPTERS[n], im=document.getElementById('ccImg'), art=document.getElementById('ccArt'), tx=document.getElementById('ccText');
   function put(id,t){ var e=document.getElementById(id); if(e) e.textContent=t; }
   put('ccKicker','Capítulo '+n); put('ccTitle',c.title); put('ccDate',c.date); put('ccQuoteTxt',c.quote.txt); put('ccQuoteBy',c.quote.by);
+  var wi=document.getElementById('ccWho'), wa=document.getElementById('ccWhoAlt'), bad=wi&&wi.getAttribute('data-bad');   // quem fala: retrato da Lua ou emoji (Arca, Galvão)
+  if(wi&&wa){ wi.hidden=!!(c.quote.who||bad); wa.hidden=!(c.quote.who||bad); wa.textContent=c.quote.who||'👧'; }
   if(tx) tx.innerHTML=c.text;
   if(art){ art.textContent=c.art; art.hidden=true; }
   if(im){ im.hidden=false; im.alt=c.alt; im.src=c.img; }
@@ -959,8 +1127,8 @@ function fillChapterCard(n){
 }
 function sendTelegram(t){
   if(!telegram||!state) return;
-  telegram.innerHTML='<b>'+(t.note?'BILHETE DA LUA (A CARVÃO)':'TELEGRAMA — '+t.from)+'</b>'+t.txt;
-  telegram.className='telegram'+(t.note?' note':'');
+  telegram.innerHTML='<b>'+(t.mem?'LASCA DE MEMÓRIA':t.note?'BILHETE DA LUA (A CARVÃO)':'TELEGRAMA — '+t.from)+'</b>'+t.txt;
+  telegram.className='telegram'+(t.mem?' mem':t.note?' note':'');
   void telegram.offsetWidth; // reinicia a transição de entrada
   telegram.className+=' show';
   state.tgT=6000;
@@ -975,7 +1143,7 @@ function storyWave(w){
   if(!t) t=(w%5===0)?c.rep:c.night[(w-6)%c.night.length];
   sendTelegram(t);
 }
-function openStory(el){ state.story=el; el.hidden=false; hideTelegram(); if(el===chapterOverlay) playVoice(CHAPTERS[state.chapter].quote.voice); }
+function openStory(el){ var c=CHAPTERS[state.chapter]; state.story=el; el.hidden=false; el.scrollTop=0; hideTelegram(); if(el===chapterOverlay) playVoice(c.quote.voice); else if(el.id===c.end&&c.endVoice) playVoice(c.endVoice); }
 function closeStory(){
   if(!state||!state.story) return;
   state.story.hidden=true; state.story=null; last=0; stopVoice(); beep(520,0.08,'sine',0.05);
@@ -997,6 +1165,9 @@ function pickLuaLine(){
     // Só diz o que o jogador já sabe: o loop aparece no Cap. 2; "o sexto" só depois do fim do Cap. 2
     if(state.chapter>=2) pool.push('Você se levanta sempre do mesmo jeito. Eu gosto.','Deita um pouco, moço. O poço fica frio de noite.');
     if(state.chapter>=3) pool.push('Pegou as pepitas, moço? Pode deixar comigo.','A latinha tá pesada. Pesada de um jeito bom.');
+    if(state.chapter>=4) pool.push('Lá dentro da nave é frio, né, moço.');
+    if(state.chapter>=5) pool.push('Tá quase, moço. A latinha tá quase cheia.');
+    if(state.chapter>=6) pool.push('Pode levantar. Eu espero. Sempre esperei.');
     if(profile.chapter>=3) pool.push('O sexto também tentava assim.');
     for(i=pool.length-1;i>=0;i--) if(pool[i]===lastLuaLine) pool.splice(i,1);
     line=pool[Math.floor(Math.random()*pool.length)];
@@ -1010,7 +1181,7 @@ function levelUp(){
   var pool=[];
   Object.keys(BALL_TYPES).forEach(function(k){
     if(k==='basic') return;
-    if(!state.owned[k]) pool.push({kind:'new',key:k,title:'Nova munição: '+BALL_TYPES[k].name,desc:BALL_TYPES[k].desc,emoji:BALL_TYPES[k].emoji,color:BALL_TYPES[k].color});
+    if(!state.owned[k]) pool.push({kind:'new',key:k,title:'Nova munição: '+BALL_TYPES[k].name,desc:BALL_TYPES[k].desc,emoji:BALL_TYPES[k].emoji,color:BALL_TYPES[k].color,mem:state.chapter>=4?BALL_TYPES[k].mem:''});   // Cap. 4 em diante: Memórias
     else if(state.owned[k].lvl<5) pool.push({kind:'up',key:k,title:BALL_TYPES[k].name+' Nv.'+(state.owned[k].lvl+1),desc:'+45% de dano dessa munição.',emoji:BALL_TYPES[k].emoji,color:BALL_TYPES[k].color});
   });
   pool.push({kind:'pass',key:'dmg',title:'Mira de lenda +15%',desc:'Todas as balas causam mais dano.',emoji:'🎯',color:'#ffb703'});
@@ -1022,9 +1193,11 @@ function levelUp(){
   choicesEl.innerHTML='';
   picks.forEach(function(c){
     var b=document.createElement('button'); b.type='button'; b.className='choice';
-    b.innerHTML='<span class="ico" style="background:'+c.color+'">'+c.emoji+'</span><span><b>'+c.title+'</b><span>'+c.desc+'</span></span>';
+    b.innerHTML='<span class="ico" style="background:'+c.color+'">'+c.emoji+'</span><span><b>'+c.title+'</b><span>'+c.desc+'</span>'+(c.mem?'<span class="mem">“'+c.mem+'”</span>':'')+'</span>';
     b.onclick=function(){
-      if(c.kind==='new') state.owned[c.key]={lvl:1,timer:300};
+      if(c.kind==='new'){ state.owned[c.key]={lvl:1,timer:300};
+        if(c.mem) sendTelegram({mem:true,txt:c.mem});   // a munição nova devolve uma lasca de memória
+        else if(c.key==='vamp'&&state.chapter>=2) sendTelegram({from:'LUA',note:true,txt:'essa bala é bonita, moço. é a minha preferida.'}); }
       else if(c.kind==='up') state.owned[c.key].lvl++;
       else if(c.key==='dmg') state.passives.dmgMul*=1.15;
       else if(c.key==='heal'){state.player.maxHp+=10; state.player.hp=Math.min(state.player.maxHp,state.player.hp+30);}
@@ -1115,6 +1288,87 @@ function drillTick(e,dt,s){
   }
   if(e.pt<=0||e.y>H*0.72) drillBurrow(e);
 }
+/* ============================================================
+   Caps. 4 a 6 — chefes que atiram. Projéteis inimigos em state.ebul: {x,y,vx,vy,col,r,g(gravidade),dmg,bn(quica nas laterais),life}.
+   Guardião 6 (Cap. 4): espelho do jogador, atira as mesmas munições que você tem, e elas quicam nas paredes.
+   O Coronel (Cap. 5): anda de um lado ao outro e arremessa ouro derretido em arco na sua direção.
+   Lua (Cap. 6), 3 fases: 1) menina invulnerável, só os servos caem (LUA_Q abates); 2) a Latinha, redemoinho
+   que puxa e engole as balas e cospe ouro; 3) a Lua Faminta, boca que dá botes marcados e solta morcegos.
+   ============================================================ */
+var G6_LINES=['VOLTA.','VOCÊ NÃO SABE O QUE TEM LÁ DENTRO.','EU TAMBÉM ACHAVA QUE ERA GENTE.','CINCO ANTES DE MIM. NENHUM VOLTOU.'];
+var LUA_Q=12, LUA_LINES=['não atira em mim, moço. eles só tão me protegendo.','você guardou tudo direitinho. todas as noites.','eu lembro de cada vez que você caiu. de cada uma.','os morcegos nunca passaram na minha casa. você reparou.','eu nunca menti pra você, moço.'];
+function hurtPlayer(d){ var p=state.player; p.hp-=d; p.hurtT=160; state.shake=Math.max(state.shake,7); addText(p.x,p.y-26,'-VIDA','#e63946',15); beep(110,0.2,'sawtooth',0.08); }
+function ebulShot(x,y,vx,vy,col,r,g,dmg,bn){ state.ebul.push({x:x,y:y,vx:vx,vy:vy,col:col,r:r,g:g,dmg:dmg,bn:bn,life:4200}); }
+function ebulTick(dt,s){
+  var p=state.player, a=state.ebul, j=0;
+  for(var i=0;i<a.length;i++){ var b=a[i]; b.life-=dt; b.vy+=b.g*s; b.x+=b.vx*s; b.y+=b.vy*s;
+    if(b.bn){ if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx);} else if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx);} }
+    if(Math.hypot(b.x-p.x,b.y-p.y)<b.r+p.r-2){ hurtPlayer(b.dmg); continue; }
+    if(b.life>0&&b.y<H+20&&b.y>-40&&b.x>-30&&b.x<W+30) a[j++]=b; }
+  a.length=j;
+}
+// Contato com o chefe: 30 de dano; Guardião 6 e Coronel voltam ao topo (como a Batedora); a Lua tem recarga de 1,2s
+function bossTouch(e,dt){
+  var p=state.player; if(e.touchT>0){ e.touchT-=dt; return; }
+  if(Math.hypot(e.x-p.x,e.y-p.y)<e.r+p.r-4){ hurtPlayer(30); if(e.type==='lua') e.touchT=1200; else bossRecoil(e); }
+}
+function g6Tick(e,dt,s){
+  var p=state.player;
+  e.x+=Math.max(-80,Math.min(80,(p.x-e.x)*1.2))*s; e.y+=((bossHome(e,88)+Math.sin(state.time/900)*34)-e.y)*Math.min(1,s*2);
+  e.cd-=dt; e.say-=dt;
+  if(e.cd<=0){ e.cd=Math.max(900,1500-state.wave*20);
+    var ks=Object.keys(state.owned), n=Math.min(3,ks.length), base=Math.atan2(p.y-e.y,p.x-e.x);
+    for(var i=0;i<n;i++){ var a=base+(i-(n-1)/2)*0.24, t=BALL_TYPES[ks[(Math.random()*ks.length)|0]]; ebulShot(e.x,e.y+14,Math.cos(a)*215,Math.sin(a)*215,t.color,6,0,9,true); }
+    if(!sfx('tiro',0.12,110,0.35)) beep(420,0.05,'square',0.025);
+  }
+  if(e.say<=0){ e.say=7000; addText(e.x,e.y-38,G6_LINES[(Math.random()*G6_LINES.length)|0],'#d1d5db',12); }
+  bossTouch(e,dt);
+}
+function colonelTick(e,dt,s){
+  var p=state.player;
+  e.x+=e.dir*(44+state.wave*2)*s; if(e.x<50){e.x=50;e.dir=1;} if(e.x>W-50){e.x=W-50;e.dir=-1;}
+  e.y+=((bossHome(e,112)+Math.sin(state.time/1300)*40)-e.y)*Math.min(1,s*1.5);
+  e.cd-=dt;
+  if(e.cd<=0){ e.cd=Math.max(1100,1900-state.wave*25);
+    for(var i=-1;i<=1;i++){ var T=1.25+Math.random()*0.2, G=340, tx=p.x+i*46; ebulShot(e.x+12,e.y-6,(tx-e.x)/T,(p.y-e.y)/T-0.5*G*T,'#ffb703',7,G,10,false); }   // arco balístico que cai em volta do cowboy
+    beep(180,0.12,'sawtooth',0.04);
+  }
+  bossTouch(e,dt);
+}
+function luaPhase(e,n){
+  var base=420+state.wave*90; e.lp=n; e.inv=n===1; e.r=n===1?16:n===2?30:56; e.poison=0; e.burn=0; e.slow=0; e.hitFlash=0; e.cd=1500; e.say=0; e.lg=0; e.touchT=0;
+  if(n===1){ e.hp=e.maxHp=LUA_Q; e.r=16; e.x=W/2; e.y=bossHome(e,72); }
+  else if(n===2){ e.hp=e.maxHp=Math.round(base*0.5); e.y=bossHome(e,118); state.shake=10; addText(W/2,200,'A LATINHA SE ABRIU','#bef264',20); sendTelegram({from:'LUA',note:true,txt:'agora é a minha vez de guardar você, moço.'}); }
+  else { e.hp=e.maxHp=Math.round(base*1.6); e.x=W/2; e.y=bossHome(e,96); state.shake=14; state.ebul.length=0; addText(W/2,210,'A LUA FAMINTA','#bef264',22); sfx('nave',0.5,0,4); }
+  for(var i=0;i<14;i++) state.parts.push({x:e.x,y:e.y,vx:(Math.random()-0.5)*220,vy:(Math.random()-0.5)*220,life:500,max:500,color:n===3?'#bef264':'#ffd23f',r:3});
+}
+function luaTick(e,dt,s){
+  var p=state.player; e.cd-=dt; e.say-=dt;
+  if(e.lp===1){   // a menina não ataca: fala, e o Enxame a protege
+    e.x=W/2+Math.sin(state.time/1400)*60; e.y=bossHome(e,72)+Math.sin(state.time/700)*4;
+    if(e.say<=0){ e.say=6500; e.li=((e.li||0)+1)%LUA_LINES.length; sendTelegram({from:'LUA',note:true,txt:LUA_LINES[e.li]}); }
+    return;
+  }
+  if(e.lp===2){   // a Latinha: cospe ouro em arco
+    e.x=W/2+Math.sin(state.time/1800)*110; e.y=bossHome(e,118)+Math.sin(state.time/900)*10;
+    if(e.cd<=0){ e.cd=2100; for(var i=-1;i<=1;i++){ var T=1.3, G=320, tx=p.x+i*52; ebulShot(e.x,e.y,(tx-e.x)/T,(p.y-e.y)/T-0.5*G*T,'#ffd23f',6,G,9,false); } }
+    bossTouch(e,dt); return;
+  }
+  // fase 3: a boca mira (lg 1, ~0,9s com a coluna marcada), dá o bote para baixo (lg 2) e volta (lg 3) soltando morcegos
+  if(e.lg===0){ e.x+=(W/2+Math.sin(state.time/2000)*90-e.x)*Math.min(1,s*1.5); e.y+=(bossHome(e,96)-e.y)*Math.min(1,s*2);
+    if(e.cd<=0){ e.lg=1; e.lt=900; e.tx=Math.max(60,Math.min(W-60,p.x)); } }
+  else if(e.lg===1){ e.lt-=dt; e.x+=(e.tx-e.x)*Math.min(1,s*4); if(e.lt<=0){ e.lg=2; e.touchT=0; } }
+  else if(e.lg===2){ e.y+=560*s; if(e.y>=H*0.62){ e.lg=3; state.shake=Math.max(state.shake,8); } }
+  else { e.y-=220*s; if(e.y<=bossHome(e,96)){ e.y=bossHome(e,96); e.lg=0; e.cd=3600;
+    for(var b=0;b<3;b++){ var bh=13+state.wave*4; state.enemies.push({x:e.x+(b-1)*44,y:e.y+40,r:11,hp:bh,maxHp:bh,speed:58+state.wave*2,type:'bat',color:'#c084fc',score:15,slow:0,poison:0,poisonTick:0,burn:0,hitFlash:0,wob:Math.random()*6.28}); } } }
+  bossTouch(e,dt);
+}
+// Cap. 4: as paredes da Arca são curvas; ao quicar, a bala entorta (para baixo no alto das laterais, para o centro no teto)
+function arcBounce(b,k){
+  var sp=Math.hypot(b.vx,b.vy);
+  if(k===1) b.vy+=sp*(0.5-b.y/H)*0.7; else b.vx+=sp*(0.5-b.x/W)*0.6;
+  var n=Math.hypot(b.vx,b.vy)||1; b.vx*=sp/n; b.vy*=sp/n;
+}
 function update(dt){
   var p=state.player, s=dt/1000;
   if(state.storyPending>0){ state.storyPending-=dt; if(state.storyPending<=0){ state.storyPending=0; var sc=CHAPTERS[state.chapter]; openStory(document.getElementById(sc.end)); if(profile.chapter<sc.unlocks){ profile.chapter=sc.unlocks; chapPicked=false; } persistSave(); return; } }   // chapPicked=false: a próxima partida já abre no capítulo novo
@@ -1129,7 +1383,8 @@ function update(dt){
   if(pointer){ var dx=pointer.x-p.x, dy=pointer.y-p.y; if(Math.hypot(dx,dy)>6){mx=dx/40; my=dy/40;} }
   var len=Math.hypot(mx,my)||1; if(mx||my){mx/=Math.max(1,len);my/=Math.max(1,len);}
   p.x=Math.max(p.r+4,Math.min(W-p.r-4,p.x+mx*p.speed*s));
-  p.y=Math.max(H*0.52,Math.min(H-p.r-6,p.y+my*p.speed*s));
+  var CH=CHAPTERS[state.chapter], free=!!CH.free;   // Caps. 5 e 6: a linha do xerife rompeu, o cowboy sobe até o topo
+  p.y=Math.max(free?44:H*0.52,Math.min(H-p.r-6,p.y+my*p.speed*s));
   p.tilt+=(mx*0.12-p.tilt)*Math.min(1,s*10); if(mx||my) p.walk+=dt*0.018; if(p.hurtT>0) p.hurtT-=dt; if(p.recoilT>0) p.recoilT-=dt;
   var ec=state.eco;
   if(ec && Math.hypot(ec.x-p.x,ec.y-p.y)<p.r+14){   // primeiro contato com o Eco: bônus único e ele some
@@ -1142,7 +1397,9 @@ function update(dt){
   }
   state.spawnTimer-=dt;
   var interval=Math.max(420,1500-state.wave*95);
-  if(state.spawnTimer<=0 && !state.bossActive){state.spawnTimer=interval; var n=state.wave>=4?2:1; for(var i=0;i<n;i++) spawnEnemy(false);}
+  var lb=state.luaBoss, bth=state.bossActive&&!(lb&&lb.lp===1);   // na fase 1 da Lua o Enxame vem no ritmo normal (são os servos a derrubar)
+  if(state.ebul.length){ ebulTick(dt,s); if(p.hp<=0){gameOver(); return;} }
+  if(state.spawnTimer<=0 && !bth){state.spawnTimer=interval; var n=state.wave>=4?2:1; for(var i=0;i<n;i++) spawnEnemy(false);}
   else if(state.spawnTimer<=0){state.spawnTimer=1800; if(Math.random()<0.6) spawnEnemy(false);}
   if(CHAPTERS[state.chapter].nuggets) nuggetTick(dt);
   for(var k in state.owned){ var o=state.owned[k]; o.timer-=dt; if(o.timer<=0){o.timer=BALL_TYPES[k].cd; fireBall(k);} }
@@ -1151,16 +1408,23 @@ function update(dt){
   for(var bi=state.balls.length-1;bi>=0;bi--){ var b=state.balls[bi]; b.life-=dt;
     if(b.trail.length>=7){var tp=b.trail.shift(); tp.x=b.x; tp.y=b.y; b.trail.push(tp);} else b.trail.push({x:b.x,y:b.y});
     var bsc=s; if(cb){ var adx=b.x-cb.x, ady=b.y-cb.y; if(adx*adx+ady*ady<14400) bsc=s*0.55; }   // aura lenta da Relojoeira (raio 120)
+    if(lb&&lb.lp===2){ var pdx=lb.x-b.x, pdy=lb.y-b.y, pd2=pdx*pdx+pdy*pdy;   // redemoinho da Latinha: puxa as balas num raio de 200
+      if(pd2<40000){ var pd=Math.sqrt(pd2)||1, bmx=BALL_TYPES[b.type].speed*1.25; b.vx+=pdx/pd*520*s; b.vy+=pdy/pd*520*s; var bsp=Math.hypot(b.vx,b.vy); if(bsp>bmx){b.vx*=bmx/bsp;b.vy*=bmx/bsp;} } }
     b.x+=b.vx*bsc; b.y+=b.vy*bsc;
-    if(b.x<b.r+3){b.x=b.r+3;b.vx=Math.abs(b.vx);sfx('ricochete',0.07,170,0.3);} if(b.x>W-b.r-3){b.x=W-b.r-3;b.vx=-Math.abs(b.vx);sfx('ricochete',0.07,170,0.3);}
-    if(b.y<b.r+3){b.y=b.r+3;b.vy=Math.abs(b.vy);sfx('ricochete',0.07,170,0.3);}
+    var wb=0;
+    if(b.x<b.r+3){b.x=b.r+3;b.vx=Math.abs(b.vx);sfx('ricochete',0.07,170,0.3);wb=1;} if(b.x>W-b.r-3){b.x=W-b.r-3;b.vx=-Math.abs(b.vx);sfx('ricochete',0.07,170,0.3);wb=1;}
+    if(b.y<b.r+3){b.y=b.r+3;b.vy=Math.abs(b.vy);sfx('ricochete',0.07,170,0.3);wb=2;}
+    if(wb&&CH.curved) arcBounce(b,wb);
+    if(free&&b.vy>0&&Math.abs(b.x-p.x)<p.r+b.r+6&&Math.abs(b.y-p.y)<p.r+b.r){ b.vy=-Math.abs(b.vy); sfx('ricochete',0.07,170,0.3); }   // fora da linha, a bala quica no cowboy em qualquer altura
     if(b.y>H-b.r-2){
       if(Math.abs(b.x-p.x)<44 && Math.abs(b.y-p.y)<30){ b.vy=-Math.abs(b.vy); b.y=p.y-20; sfx('ricochete',0.07,170,0.3); }
       else { b.y=H-b.r-2; b.vy=-Math.abs(b.vy); }
     }
-    for(var ei=0;ei<state.enemies.length;ei++){ var e=state.enemies[ei]; if(e.dead||e.ph===1) continue;   // ph===1: Escavadeira cavando (as balas passam)
+    for(var ei=0;ei<state.enemies.length;ei++){ var e=state.enemies[ei]; if(e.dead||e.ph===1||e.inv) continue;   // ph===1: Escavadeira cavando; inv: Lua menina (as balas passam)
       if(Math.hypot(b.x-e.x,b.y-e.y)<b.r+e.r){
+        var eat=e.type==='lua'&&e.lp===2;   // a Latinha engole a bala que acerta
         damageEnemy(e,b.dmg,b.x,b.y);
+        if(eat){ b.life=0; break; }
         if(b.type==='fire'){e.burn=2000; explode(b.x,b.y,52,b.dmg*0.5);}
         if(b.type==='ice'){e.slow=1600;}
         if(b.type==='poison'){e.poison=3000;}
@@ -1181,11 +1445,13 @@ function update(dt){
   for(var i=state.enemies.length-1;i>=0;i--){ var en=state.enemies[i];
     if(en.dead){state.enemies.splice(i,1); continue;}
     en.wob+=dt*0.005; en.hitFlash=Math.max(0,en.hitFlash-dt);
-    if(en.poison>0){en.poison-=dt; en.poisonTick-=dt; if(en.poisonTick<=0){en.poisonTick=500; en.hp-=4; if(en.hp<=0){killEnemy(en); continue;}}}
+    if(en.poison>0){en.poison-=dt; en.poisonTick-=dt; if(en.poisonTick<=0){en.poisonTick=500; en.hp-=4; if(en.hp<=0){ if(en.type==='lua'&&en.lp<3) luaPhase(en,en.lp+1); else {killEnemy(en); continue;} }}}
     if(en.burn>0){en.burn-=dt; if(Math.random()<0.06) state.parts.push({x:en.x+(Math.random()*16-8),y:en.y-8,vx:0,vy:-50,life:300,max:300,color:'#ff6b1a',r:3});}
     if(en.type==='drill'){ drillTick(en,dt,s); if(p.hp<=0){gameOver(); return;} continue; }
+    if(en.type==='g6'||en.type==='colonel'||en.type==='lua'){ (en.type==='g6'?g6Tick:en.type==='colonel'?colonelTick:luaTick)(en,dt,s); if(p.hp<=0){gameOver(); return;} continue; }
     var spd=en.speed*(en.slow>0?0.45:1)*(state.pull>0&&!isBoss(en)?1.4:1); en.slow=Math.max(0,en.slow-dt);   // pull: o Enxame acelera após pegar uma pepita
     en.y+=spd*s; en.x+=Math.sin(en.wob)*(en.type==='bat'?22:6)*s;
+    if(en.vx){ en.x+=en.vx*s; en.vx*=Math.max(0,1-s*0.9); if(Math.abs(en.vx)<4) en.vx=0; }   // Cap. 5: quem entra pela lateral desliza para dentro e perde o embalo
     if(state.pull>0&&!isBoss(en)) en.x+=Math.max(-50,Math.min(50,(p.x-en.x)*2))*s;
     if(state.nug.length&&!isBoss(en)){   // Pepitas vivas atraem os aliens; se um alcança a pepita, ela é devorada
       var ngT=null, ngD=1e9;
@@ -1273,7 +1539,8 @@ function revivePlayer(){
     FB.hasRevived=true;
     state.player.hp=Math.ceil(state.player.maxHp*0.5);
     state.enemies=state.enemies.filter(function(e){return e.y<180||isBoss(e);});   // chefes ficam (senão bossActive trava a partida); Batedora/Relojoeira baixos voltam ao topo
-    for(var ri=0;ri<state.enemies.length;ri++){ var re=state.enemies[ri]; if((re.type==='boss'||re.type==='clock')&&re.y>=180) bossRecoil(re); }
+    for(var ri=0;ri<state.enemies.length;ri++){ var re=state.enemies[ri]; if(re.type==='lua'){ re.lg=0; re.y=Math.min(re.y,bossHome(re,re.lp===3?96:118)); re.cd=2500; } else if(isBoss(re)&&re.type!=='drill'&&re.y>=180) bossRecoil(re); }
+    state.ebul.length=0;   // projéteis inimigos somem ao reviver
     state.over=false; state.running=true; overOverlay.hidden=true;
     last=0; if(raf)cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); draw();
     sfx('rebobinar',0.4,0,3); addText(W/2,150,'REVIVEU! +50% VIDA','#22c55e',20); addText(W/2,176,'A TEIMOSA NÃO DEIXOU VOCÊ IR','#ffd23f',14); updateHUD(); beep(760,0.15,'sine',0.07);
@@ -1303,16 +1570,49 @@ function buildBackground(chn){
   c.globalAlpha=B.moonA; c.fillStyle='#ece4cc'; c.beginPath(); c.arc(B.moonX,B.moonY,B.moonR,0,6.29); c.fill();
   c.fillStyle='rgba(120,108,90,.35)'; c.beginPath(); c.arc(B.moonX-B.moonR*0.3,B.moonY-B.moonR*0.2,B.moonR*0.22,0,6.29); c.arc(B.moonX+B.moonR*0.35,B.moonY+B.moonR*0.3,B.moonR*0.16,0,6.29); c.arc(B.moonX+B.moonR*0.1,B.moonY-B.moonR*0.5,B.moonR*0.12,0,6.29); c.fill();
   c.globalAlpha=1;
+  if(B.ark){ c.strokeStyle='#2b3a3f'; c.lineWidth=9; c.beginPath(); c.arc(B.moonX,B.moonY,B.moonR+8,0,6.29); c.stroke();   // Cap. 4: a lua vista por uma escotilha
+    c.strokeStyle='#5d6f75'; c.lineWidth=2; c.beginPath(); c.arc(B.moonX,B.moonY,B.moonR+12,0,6.29); c.stroke(); }
+  if(B.top){   // Cap. 6: a lua com dentes, a boca verde aberta no meio
+    var mw=c.createRadialGradient(B.moonX,B.moonY+52,6,B.moonX,B.moonY+52,92); mw.addColorStop(0,'#d9ff70'); mw.addColorStop(0.35,'#4f9e2a'); mw.addColorStop(1,'#0b1a05');
+    c.fillStyle=mw; c.beginPath(); c.ellipse(B.moonX,B.moonY+52,96,58,0,0,6.29); c.fill();
+    c.fillStyle='#f4efdc'; c.beginPath();
+    for(var tt=-88;tt<=72;tt+=20){ c.moveTo(B.moonX+tt,B.moonY+6+Math.abs(tt)*0.18); c.lineTo(B.moonX+tt+10,B.moonY+34); c.lineTo(B.moonX+tt+20,B.moonY+6+Math.abs(tt+20)*0.18); }
+    for(var tb=-80;tb<=64;tb+=20){ c.moveTo(B.moonX+tb,B.moonY+104-Math.abs(tb)*0.2); c.lineTo(B.moonX+tb+10,B.moonY+78); c.lineTo(B.moonX+tb+20,B.moonY+104-Math.abs(tb+20)*0.2); }
+    c.fill(); }
   // sun low on horizon
   var sg=c.createRadialGradient(W/2,300,10,W/2,300,120); sg.addColorStop(0,'rgba(255,210,63,'+B.sunA+')'); sg.addColorStop(1,'rgba(255,122,24,0)');
   c.fillStyle=sg; c.beginPath(); c.arc(W/2,300,120,0,6.29); c.fill();
-  if(!B.mine){ c.fillStyle='#fb8500'; c.beginPath(); c.arc(W/2,306,44,0,6.29); c.fill();
+  if(!B.mine&&!B.ark&&!B.top){ c.fillStyle='#fb8500'; c.beginPath(); c.arc(W/2,306,44,0,6.29); c.fill();
   c.fillStyle='#ffd23f'; c.beginPath(); c.arc(W/2,306,32,0,6.29); c.fill(); }
   // mesas silhouettes
   c.fillStyle='rgba(20,7,2,.88)';
+  if(!B.ark&&!B.top){
   c.fillRect(-12,238,118,92); c.fillRect(6,222,78,20);
-  c.fillRect(314,226,118,104); c.fillRect(332,210,80,20);
+  c.fillRect(314,226,118,104); c.fillRect(332,210,80,20); }
   c.fillRect(-12,318,W+24,14);
+  if(B.ark){   // Cap. 4: dentro da Arca. Costelas de metal curvas nas laterais, a cela verde no fundo e luzes de painel
+    c.strokeStyle='rgba(93,111,117,.75)'; c.lineWidth=7;
+    for(var ak=0;ak<4;ak++){ var ax=8+ak*16; c.beginPath(); c.moveTo(ax,H); c.quadraticCurveTo(ax+70-ak*8,H*0.42,ax+150-ak*18,-10); c.stroke();
+      c.beginPath(); c.moveTo(W-ax,H); c.quadraticCurveTo(W-ax-70+ak*8,H*0.42,W-ax-150+ak*18,-10); c.stroke(); }
+    var cg=c.createRadialGradient(W/2,290,6,W/2,290,120); cg.addColorStop(0,'rgba(140,255,110,.55)'); cg.addColorStop(1,'rgba(40,140,40,0)');
+    c.fillStyle=cg; c.beginPath(); c.arc(W/2,290,120,0,6.29); c.fill();
+    c.fillStyle='rgba(116,255,94,.16)'; c.fillRect(W/2-46,246,92,74);
+    c.strokeStyle='rgba(116,255,94,.85)'; c.lineWidth=2; c.strokeRect(W/2-46,246,92,74); c.beginPath();
+    for(var ab=W/2-34;ab<=W/2+34;ab+=17){ c.moveTo(ab,246); c.lineTo(ab,320); } c.stroke();
+    c.fillStyle='rgba(8,14,16,.95)'; c.fillRect(-12,300,120,32); c.fillRect(W-108,300,120,32);
+    c.fillStyle='#74ff5e'; for(var al=0;al<5;al++){ c.fillRect(14+al*18,310,6,3); c.fillRect(W-104+al*18,310,6,3); } }
+  if(B.city){   // Cap. 5: Santa Cinza em chamas. Casas em silhueta, janelas acesas, fogo e fumaça
+    var fg=c.createLinearGradient(0,200,0,330); fg.addColorStop(0,'rgba(255,90,20,0)'); fg.addColorStop(1,'rgba(255,110,30,.55)');
+    c.fillStyle=fg; c.fillRect(-12,200,W+24,130);
+    var hs=[[-12,262,70],[52,276,48],[96,250,56],[160,284,40],[236,270,54],[286,244,62],[344,266,88]];
+    for(var hi=0;hi<hs.length;hi++){ var hh=hs[hi]; c.fillStyle='rgba(14,4,2,.96)'; c.fillRect(hh[0],hh[1],hh[2],330-hh[1]);
+      c.beginPath(); c.moveTo(hh[0]-4,hh[1]); c.lineTo(hh[0]+hh[2]/2,hh[1]-16); c.lineTo(hh[0]+hh[2]+4,hh[1]); c.fill();
+      c.fillStyle='#ff7a18'; c.fillRect(hh[0]+8,hh[1]+12,6,8); c.fillRect(hh[0]+hh[2]-16,hh[1]+12,6,8);
+      c.fillStyle='rgba(255,140,40,.8)'; c.beginPath(); c.moveTo(hh[0]+hh[2]*0.3,hh[1]-4); c.quadraticCurveTo(hh[0]+hh[2]*0.45,hh[1]-34,hh[0]+hh[2]*0.6,hh[1]-4); c.fill(); }
+    c.fillStyle='rgba(40,30,30,.35)'; for(var sm=0;sm<6;sm++){ c.beginPath(); c.arc(40+sm*70,170-(sm%2)*30,46,0,6.29); c.fill(); } }
+  if(B.top){   // Cap. 6: o topo do cânion. Paredões ao longe e o rio verde lá embaixo
+    c.fillStyle='rgba(24,8,30,.95)'; c.fillRect(-12,262,96,70); c.fillRect(70,288,60,44); c.fillRect(300,272,132,60); c.fillRect(250,296,60,36);
+    c.strokeStyle='rgba(163,230,53,.6)'; c.lineWidth=3; c.beginPath(); c.moveTo(130,330); c.quadraticCurveTo(190,316,214,330); c.quadraticCurveTo(236,322,250,330); c.stroke(); }
   if(B.church){   // Cap. 2: a igreja (torre com cruz) e o poço, em silhueta
     c.fillStyle='rgba(12,4,2,.96)';
     c.fillRect(122,296,40,24); c.beginPath(); c.moveTo(118,296); c.lineTo(142,278); c.lineTo(166,296); c.fill();
@@ -1347,12 +1647,16 @@ function buildBackground(chn){
   c.beginPath(); c.ellipse(52,470,16,6,0,0,6.29); c.fill();
   c.beginPath(); c.ellipse(368,520,20,7,0,0,6.29); c.fill();
   c.beginPath(); c.ellipse(90,590,14,5,0,0,6.29); c.fill();
+  if(B.ark){ c.strokeStyle='rgba(116,255,94,.06)'; c.lineWidth=1; for(var gx=0;gx<=W;gx+=35){ c.beginPath(); c.moveTo(gx,336); c.lineTo(W/2+(gx-W/2)*1.6,H); c.stroke(); } }   // piso de metal da nave
   // cacti silhouettes
-  c.font='26px serif'; c.fillStyle='#0f2a12';
-  c.fillText('🌵',18,430); c.fillText('🌵',382,452); c.fillText('🌵',356,606);
-  // defense line
-  c.fillStyle='rgba(230,57,70,0.16)'; c.fillRect(0,H*0.52,W,3);
-  c.fillStyle='rgba(255,233,184,0.8)'; c.font='700 9px Oswald, system-ui'; c.fillText('— SUA LINHA, XERIFE —',10,H*0.52-6);
+  if(!B.ark){ c.font='26px serif'; c.fillStyle='#0f2a12';
+  c.fillText('🌵',18,430); c.fillText('🌵',382,452); c.fillText('🌵',356,606); }
+  // defense line (Caps. 5 e 6: rachada, o cowboy passa)
+  if(B.city||B.top){ c.strokeStyle='rgba(230,57,70,0.35)'; c.lineWidth=2; c.beginPath(); c.moveTo(0,H*0.52);
+    for(var lx=0;lx<=W;lx+=14){ if(lx%84===42){ c.moveTo(lx+10,H*0.52+3); continue; } c.lineTo(lx,H*0.52+((lx/14)%2?3:-2)); } c.stroke();
+    c.fillStyle='rgba(255,233,184,0.8)'; c.font='700 9px Oswald, system-ui'; c.fillText('— A LINHA RACHOU —',10,H*0.52-8); }
+  else { c.fillStyle='rgba(230,57,70,0.16)'; c.fillRect(0,H*0.52,W,3);
+  c.fillStyle='rgba(255,233,184,0.8)'; c.font='700 9px Oswald, system-ui'; c.fillText('— SUA LINHA, XERIFE —',10,H*0.52-6); }
   return cv;
 }
 // A fonte Oswald pode chegar depois do primeiro frame: regenera o fundo quando carregar.
@@ -1380,11 +1684,12 @@ try{ reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch
 function sprMk(){ var cv=document.createElement('canvas'); cv.width=SPR; cv.height=SPR; var c=cv.getContext('2d'); c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high'; c.drawImage(cowboyImg,0,0,SPR,SPR); return cv; }
 function sprTint(col,a){ var cv=sprMk(), c=cv.getContext('2d'); c.globalCompositeOperation='source-atop'; c.globalAlpha=a; c.fillStyle=col; c.fillRect(0,0,SPR,SPR); return cv; }
 cowboyImg.onload=function(){ try{
-  cowboySpr={n:sprMk(),f:sprTint('#fff',1),e:sprTint('#8fb8ff',0.6)};
+  cowboySpr={n:sprMk(),f:sprTint('#fff',1),e:sprTint('#8fb8ff',0.6),g:sprTint('#e5e7eb',0.5)};   // g: Guardião 6 (o Forasteiro gasto, desbotado)
 }catch(e){ cowboySpr=null; }
   if(state && !state.running) draw(); };
 cowboyImg.onerror=function(){};
 cowboyImg.src='assets/img/forasteiro-sprite.png';
+var luaImg=new Image(), luaOk=false; luaImg.onload=function(){ luaOk=true; }; luaImg.onerror=function(){}; luaImg.src='assets/img/retrato-lua.jpg';   // Lua menina (fase 1 do chefe final)
 
 function draw(){
   ctx.save();
@@ -1455,6 +1760,58 @@ function draw(){
         ctx.fillStyle='#bef264'; ctx.beginPath(); ctx.arc(0,-6,5,0,6.29); ctx.fill();
         ctx.fillStyle='#111'; ctx.beginPath(); ctx.arc(0,-6,2,0,6.29); ctx.fill();
       }
+    } else if(e.type==='g6'){
+      // Guardião 6: o próprio Forasteiro, mais velho e quebrado (sprite cinza, maior), com "VI" no peito e falhas de imagem
+      var gf=e.hitFlash>0, gj=reduceMotion?0:((state.time/70)|0)%9===0?3:0;
+      drawGlow('#e5e7eb',e.r+4,16,0,0);
+      if(cowboySpr){ ctx.drawImage(gf?cowboySpr.f:cowboySpr.g,-SPR*0.7+gj,-SPR*0.7,SPR*1.4,SPR*1.4); }
+      else { ctx.fillStyle=gf?'#fff':'#6b7280'; ctx.beginPath(); ctx.arc(0,0,e.r,0,6.29); ctx.fill(); ctx.fillStyle='#374151'; ctx.fillRect(-18,-14,36,5); }
+      ctx.fillStyle='#b91c1c'; ctx.font='700 11px "Special Elite", monospace'; ctx.textAlign='center'; ctx.fillText('VI',0,12);
+      ctx.strokeStyle='rgba(116,255,94,.7)'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(-10,-20); ctx.lineTo(-4,-8); ctx.lineTo(-9,2); ctx.moveTo(12,-4); ctx.lineTo(6,8); ctx.stroke();
+    } else if(e.type==='colonel'){
+      // O Coronel: terno branco e chapéu; a metade esquerda virou Enxame (tentáculos verdes) e pinga ouro
+      var cf=e.hitFlash>0, tw=reduceMotion?0:Math.sin(state.time/240)*3;
+      drawGlow('#a3e635',e.r,12,-8,0);
+      ctx.fillStyle=cf?'#fff':'#ece4cc'; ctx.beginPath(); ctx.ellipse(0,10,e.r*0.78,e.r*0.95,0,0,6.29); ctx.fill();
+      ctx.fillStyle=cf?'#fff':'#7c2d12'; ctx.fillRect(-2,-2,4,20);
+      ctx.fillStyle=cf?'#fff':'#e8c9a0'; ctx.beginPath(); ctx.arc(0,-14,11,0,6.29); ctx.fill();
+      ctx.fillStyle=cf?'#fff':'#f5ead6'; ctx.fillRect(-19,-25,38,4); ctx.beginPath(); ctx.ellipse(0,-26,11,7,0,3.14,6.29); ctx.fill();
+      ctx.fillStyle=cf?'#fff':'#4d7c0f'; ctx.beginPath(); ctx.ellipse(-9,4,e.r*0.5,e.r*0.9,0,0,6.29); ctx.fill(); ctx.beginPath(); ctx.arc(-5,-14,8,1.57,4.71); ctx.fill();
+      ctx.strokeStyle='#65a30d'; ctx.lineWidth=3; ctx.lineCap='round'; ctx.beginPath();
+      ctx.moveTo(-18,0); ctx.quadraticCurveTo(-34,-6+tw,-30,-22); ctx.moveTo(-18,12); ctx.quadraticCurveTo(-38,14-tw,-36,30); ctx.moveTo(-14,-18); ctx.quadraticCurveTo(-28,-30,-22,-38+tw); ctx.stroke(); ctx.lineCap='butt';
+      ctx.fillStyle='#d9ff70'; ctx.beginPath(); ctx.arc(-5,-15,2.6,0,6.29); ctx.fill(); ctx.fillStyle='#111'; ctx.beginPath(); ctx.arc(5,-15,1.6,0,6.29); ctx.fill();
+      ctx.fillStyle='#ffb703'; ctx.beginPath(); ctx.arc(8,30+((state.time/18)%14),2.4,0,6.29); ctx.arc(-14,32+((state.time/22)%12),2,0,6.29); ctx.fill();
+    } else if(e.type==='lua'){
+      var lf=e.hitFlash>0;
+      if(e.lp===1){   // a menina, com a latinha brilhando; escudo de servos (as balas passam por ela)
+        drawGlow('#a3e635',22,18,0,0);
+        ctx.strokeStyle='rgba(190,242,100,.45)'; ctx.setLineDash(DASH_AURA); ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(0,0,30,0,6.29); ctx.stroke(); ctx.setLineDash(DASH_NONE);
+        ctx.save(); ctx.beginPath(); ctx.arc(0,0,16,0,6.29); ctx.clip();
+        if(luaOk) ctx.drawImage(luaImg,-16,-16,32,32); else { ctx.fillStyle='#d6c4a8'; ctx.fillRect(-16,-16,32,32); ctx.font='20px serif'; ctx.textAlign='center'; ctx.fillText('👧',0,7); }
+        ctx.restore(); ctx.strokeStyle='#bef264'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(0,0,16,0,6.29); ctx.stroke();
+        ctx.fillStyle='#8a8f96'; ctx.fillRect(12,6,9,11); ctx.fillStyle='#bef264'; ctx.fillRect(12,4,9,3);
+      } else if(e.lp===2){   // a Latinha aberta: lata de ouro com redemoinho verde girando
+        var sp2=reduceMotion?0:state.time/300;
+        ctx.strokeStyle='rgba(190,242,100,.35)'; ctx.lineWidth=2; ctx.setLineDash(DASH_AURA); ctx.beginPath(); ctx.arc(0,0,200,0,6.29); ctx.stroke(); ctx.setLineDash(DASH_NONE);
+        ctx.strokeStyle='rgba(255,210,63,.75)'; ctx.lineWidth=2.5; ctx.beginPath();
+        for(var sw2=0;sw2<3;sw2++){ var a0=sp2+sw2*2.09; ctx.moveTo(Math.cos(a0)*30,Math.sin(a0)*30); ctx.quadraticCurveTo(Math.cos(a0+0.8)*58,Math.sin(a0+0.8)*58,Math.cos(a0+1.6)*80,Math.sin(a0+1.6)*80); } ctx.stroke();
+        drawGlow('#a3e635',28,16,0,0);
+        ctx.fillStyle=lf?'#fff':'#9aa0a8'; ctx.fillRect(-22,-18,44,46);
+        ctx.fillStyle=lf?'#fff':'#6b7178'; ctx.fillRect(-22,-2,44,3); ctx.fillRect(-22,14,44,3);
+        ctx.fillStyle='#bef264'; ctx.beginPath(); ctx.ellipse(0,-18,22,7,0,0,6.29); ctx.fill();
+        ctx.fillStyle='#ffd23f'; ctx.beginPath(); ctx.arc(-6,-26,3,0,6.29); ctx.arc(7,-32,2.5,0,6.29); ctx.fill();
+      } else {   // a Lua Faminta: boca de dentes; no bote, marca a coluna onde vai morder
+        if(e.lg===1){ ctx.fillStyle=((e.lt/110)|0)%2?'rgba(230,57,70,.22)':'rgba(255,175,60,.18)'; ctx.fillRect(-e.r,0,e.r*2,H*0.62-e.y+e.r); }
+        drawGlow('#bef264',e.r,20,0,0);
+        ctx.fillStyle=lf?'#fff':'#ece4cc'; ctx.beginPath(); ctx.arc(0,0,e.r,0,6.29); ctx.fill();
+        ctx.fillStyle='rgba(120,108,90,.35)'; ctx.beginPath(); ctx.arc(-26,-30,9,0,6.29); ctx.arc(30,-24,6,0,6.29); ctx.fill();
+        var mo=e.lg===2?1:0.6+(reduceMotion?0:Math.sin(state.time/260)*0.1);
+        ctx.fillStyle='#0f2a06'; ctx.beginPath(); ctx.ellipse(0,10,40,26*mo,0,0,6.29); ctx.fill();
+        drawGlow('#a3e635',14,12,0,10);
+        ctx.fillStyle='#f4efdc'; ctx.beginPath();
+        for(var tx2=-36;tx2<36;tx2+=12){ ctx.moveTo(tx2,10-22*mo); ctx.lineTo(tx2+6,10-6*mo); ctx.lineTo(tx2+12,10-22*mo); ctx.moveTo(tx2,10+22*mo); ctx.lineTo(tx2+6,10+6*mo); ctx.lineTo(tx2+12,10+22*mo); }
+        ctx.fill();
+      }
     } else if(e.type==='miner'){
       // Mineiro Esverdeado: humano infectado, chapéu de mina, olhos verdes brilhando e picareta
       var mf=e.hitFlash>0;
@@ -1486,9 +1843,10 @@ function draw(){
     if(e.slow>0){ctx.strokeStyle='#7dd3fc';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,e.r+4,0,6.29);ctx.stroke();}
     if(e.poison>0){ctx.fillStyle='rgba(163,230,53,.32)';ctx.beginPath();ctx.arc(0,0,e.r+3,0,6.29);ctx.fill();}
     ctx.restore();
-    var ib=isBoss(e), w=ib?W-40:e.r*2, bx=ib?20:e.x-e.r, by=ib?12:e.y-e.r-13;
+    var ib=isBoss(e), w=ib?W-40:e.r*2, bx=ib?20:e.x-e.r, by=ib?topSafe+8:e.y-e.r-13;   // barra do chefe logo abaixo do HUD
     ctx.fillStyle='#000a'; ctx.fillRect(bx,by,w,5);
-    ctx.fillStyle=ib?'#ffb703':'#74ff5e'; ctx.fillRect(bx,by,w*Math.max(0,e.hp/e.maxHp),5);
+    ctx.fillStyle=ib?(e.lp===1?'#bef264':'#ffb703'):'#74ff5e'; ctx.fillRect(bx,by,w*Math.max(0,e.hp/e.maxHp),5);
+    if(e.type==='lua'){ ctx.fillStyle='rgba(255,233,184,.9)'; ctx.font='700 9px Oswald, system-ui'; ctx.textAlign='center'; ctx.fillText(e.lp===1?'DERRUBE OS SERVOS · '+e.hp+' RESTANTES':e.lp===2?'A LATINHA · ELA ENGOLE AS BALAS':'A LUA FAMINTA',W/2,topSafe+24); }
   });
   // bullets / balls
   state.balls.forEach(function(b){
@@ -1499,6 +1857,8 @@ function draw(){
     ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.29);ctx.fill();
     ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(b.x-2,b.y-3,2.4,0,6.29);ctx.fill();
   });
+  // projéteis inimigos (Guardião 6, Coronel, Latinha)
+  for(var ebi=0;ebi<state.ebul.length;ebi++){ var eb=state.ebul[ebi]; drawGlow(eb.col,eb.r,10,eb.x,eb.y); ctx.fillStyle=eb.col; ctx.beginPath(); ctx.arc(eb.x,eb.y,eb.r,0,6.29); ctx.fill(); ctx.strokeStyle='rgba(0,0,0,.55)'; ctx.lineWidth=1.5; ctx.stroke(); }
   // particles
   state.parts.forEach(function(pt){ var a=Math.max(0,pt.life/pt.max);
     if(pt.ring){ctx.strokeStyle=pt.color;ctx.globalAlpha=a;ctx.lineWidth=3;ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r*(1.4-a*0.4),0,6.29);ctx.stroke();ctx.globalAlpha=1;}
@@ -1555,9 +1915,9 @@ function startGame(showCard){
   // Intersticial só ENTRE partidas (nunca na 1ª abertura) e respeitando 30s
   if(state && state.kills>0) showInterstitial('novo jogo após partida');
   FB.hasRevived=false;
-  reset(); state.running=true;
+  reset(); state.running=true; measureTopSafe();
   startOverlay.hidden=true; overOverlay.hidden=true; levelOverlay.hidden=true; pauseOverlay.hidden=true;
-  chapterOverlay.hidden=true; chapterEndOverlay.hidden=true; chapterEnd2Overlay.hidden=true; chapterEnd3Overlay.hidden=true; hideTelegram();
+  var so=document.querySelectorAll('.overlay.story'); for(var oi=0;oi<so.length;oi++) so[oi].hidden=true; hideTelegram();   // cartão, cenas de fim e finais
   var ao=document.getElementById('adOverlay'); if(ao) ao.hidden=true;
   if(showCard===true||selChapter!==lastCard){ lastCard=selChapter; fillChapterCard(state.chapter); openStory(chapterOverlay); }   // cartão: pelo menu ou ao mudar de capítulo
   last=0; if(raf)cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); draw();
@@ -1572,7 +1932,7 @@ function setPause(v){
 window.addEventListener('keydown',function(e){
   var k=e.key.toLowerCase();
   if(k==='escape'&&state&&state.story===chapterOverlay){ backToMenu(); e.preventDefault(); return; }
-  if(state&&state.story&&(k==='enter'||k===' ')){ if(!e.repeat) closeStory(); e.preventDefault(); return; }
+  if(state&&state.story&&(k==='enter'||k===' ')){ if(!e.repeat&&state.story.id!=='chapterEnd6Overlay'&&state.story.id!=='dawnOverlay') closeStory(); e.preventDefault(); return; }   // a escolha final e o Amanhecer só fecham pelos botões
   if(k==='arrowleft'||k==='a')keys.left=true; if(k==='arrowright'||k==='d')keys.right=true;
   if(k==='arrowup'||k==='w')keys.up=true; if(k==='arrowdown'||k==='s')keys.down=true;
   if(k==='p') setPause(!state.paused);
@@ -1599,6 +1959,15 @@ document.getElementById('chapterBackBtn').onclick=backToMenu;
 document.getElementById('chapterEndBtn').onclick=function(){closeStory();};
 document.getElementById('chapterEnd2Btn').onclick=function(){closeStory();};
 document.getElementById('chapterEnd3Btn').onclick=function(){closeStory();};
+document.getElementById('chapterEnd4Btn').onclick=function(){closeStory();};
+document.getElementById('chapterEnd5Btn').onclick=function(){closeStory();};
+// Final do Cap. 6. B (Noite Eterna): a partida continua, é o modo infinito. A (Amanhecer): a noite acaba e volta ao menu.
+document.getElementById('endNightBtn').onclick=function(){ closeStory(); addText(W/2,190,'A NOITE CONTINUA','#bef264',22); sendTelegram({from:'LUA',note:true,txt:'obrigada, moço. até amanhã. quer dizer... até hoje.'}); };
+document.getElementById('endDawnBtn').onclick=function(){ if(!state||!state.story) return; state.story.hidden=true; state.story=null; stopVoice(); openStory(document.getElementById('dawnOverlay')); beep(660,0.3,'sine',0.06); };
+document.getElementById('dawnBtn').onclick=function(){   // fim da noite: guarda pontos e ouro da partida e volta ao menu
+  if(!state) return; state.story&&(state.story.hidden=true); state.story=null; state.running=false; last=0;
+  if(raf){cancelAnimationFrame(raf); raf=0;}
+  saveNow(true); hideTelegram(); lastCard=0; musicMenu(true); startOverlay.hidden=false; startOverlay.scrollTop=0; refreshSaveLine(); draw(); };
 document.getElementById('menuBtn').onclick=function(){ stopVoice(); musicMenu(true); overOverlay.hidden=true; startOverlay.hidden=false; startOverlay.scrollTop=0; updateChapterSel(); };   // volta ao menu para trocar de capítulo
 document.getElementById('chapPrev').onclick=function(){pickChapter(-1);};
 document.getElementById('chapNext').onclick=function(){pickChapter(1);};
